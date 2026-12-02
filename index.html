@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nature: The Opal's Awakening — Arcade CYOA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Inline SVG Filters for Lea's 12-Color Mood Hair (100% file:// & http:// safe, preserves pixel shading) -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="lea-hair-filter-stage" color-interpolation-filters="sRGB">
+        <feFlood id="lea-hair-flood-stage" flood-color="#4CD97B" result="flood" />
+        <feComposite in="flood" in2="SourceAlpha" operator="in" result="coloredMask" />
+        <feBlend in="SourceGraphic" in2="coloredMask" mode="multiply" />
+      </filter>
+      <filter id="lea-hair-filter-title" color-interpolation-filters="sRGB">
+        <feFlood id="lea-hair-flood-title" flood-color="#FFE14D" result="flood" />
+        <feComposite in="flood" in2="SourceAlpha" operator="in" result="coloredMask" />
+        <feBlend in="SourceGraphic" in2="coloredMask" mode="multiply" />
+      </filter>
+      <filter id="lea-hair-filter-mirror" color-interpolation-filters="sRGB">
+        <feFlood id="lea-hair-flood-mirror" flood-color="#FFE14D" result="flood" />
+        <feComposite in="flood" in2="SourceAlpha" operator="in" result="coloredMask" />
+        <feBlend in="SourceGraphic" in2="coloredMask" mode="multiply" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="arcade-room">
+    <main class="arcade-cabinet" aria-label="Nature Retro Arcade Cabinet">
+      <!-- Arcade Marquee Header -->
+      <header class="cabinet-marquee">
+        <div class="marquee-screw" aria-hidden="true"></div>
+        <div class="marquee-title-wrap">
+          <span class="marquee-kicker" id="marquee-kicker">ANTIGRAVITY ARCADE • CHAPTER 1</span>
+          <h1 class="marquee-title">NATURE: THE OPAL'S AWAKENING</h1>
+        </div>
+        <div class="marquee-screw" aria-hidden="true"></div>
+      </header>
+
+      <!-- Top HUD Bar -->
+      <section class="hud-bar" aria-label="Game Status and Controls">
+        <div class="hud-left">
+          <div class="hud-chip location-chip" id="hud-location" title="Current Location">
+            NORMAL LAND
+          </div>
+          <div class="hud-chip mood-chip" id="hud-mood" title="Lea's Mood & Hair Color">
+            <span class="mood-swatch" id="hud-mood-swatch"></span>
+            <span id="hud-mood-label">RELAXED</span>
+          </div>
+          <div class="hud-chip pendant-chip" id="hud-pendant" title="Hevenzen Pendant">
+            <img id="hud-pendant-img" src="assets/item_pendant_white.png" alt="Hevenzen Pendant">
+            <span id="hud-score">SCORE: ---</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" class="hud-btn" id="btn-theme" aria-pressed="false" title="Switch between Light and Dark Mode">
+            ☀ LIGHT
+          </button>
+          <button type="button" class="hud-btn" id="btn-crt" aria-pressed="false" title="Toggle CRT Scanlines">
+            CRT: OFF
+          </button>
+          <button type="button" class="hud-btn" id="btn-sfx" aria-pressed="true" title="Toggle 8-bit Sound Effects">
+            SFX: ON
+          </button>
+          <button type="button" class="hud-btn bird-btn" id="btn-bird" title="Open Crystal Bird Menu (B)">
+            <img src="assets/item_bird.png" alt="" aria-hidden="true">
+            <span>BIRD</span>
+            <span class="bird-badge" id="bird-badge">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Storybook Viewport Frame -->
+      <section class="crt-bezel">
+        <div class="crt-screen" id="crt-screen">
+          <!-- Title Screen Overlay -->
+          <div class="title-overlay" id="title-overlay">
+            <div class="title-bubbles" aria-hidden="true"></div>
+            <div class="title-card">
+              <div class="title-badge">PIXEL CHOOSE-YOUR-OWN-ADVENTURE</div>
+              <h2 class="title-logo">NATURE</h2>
+              <p class="title-sub">Chapter 1: The Opal's Awakening</p>
+              <div class="title-preview-rig">
+                <div class="lea-rig" id="title-lea-rig" data-mood="happy" data-filter="title">
+                  <img class="lea-layer lea-hair-img lea-hair-title" src="assets/lea_hair_mask.png" alt="">
+                  <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
+                  <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="">
+                </div>
+              </div>
+              <p class="title-tagline">
+                Thirteen years in the Normal Land. One opalescent secret.<br>
+                Every choice shifts Lea's mood—and her destiny.
+              </p>
+              <div class="title-actions">
+                <button type="button" class="arcade-btn primary" id="btn-new-game">
+                  ▶ CHAPTER 1
+                </button>
+                <button type="button" class="arcade-btn primary" id="btn-play-ch2">
+                  ▶ CHAPTER 2: LINNET
+                </button>
+                <button type="button" class="arcade-btn secondary hidden" id="btn-continue">
+                  ↻ CONTINUE
+                </button>
+              </div>
+              <p class="title-hint">Controls: Click or [SPACE] Advance • [1-4] Choose • [B] Crystal Bird</p>
+            </div>
+          </div>
+
+          <!-- Active Visual Novel Stage -->
+          <div class="stage-viewport" id="stage-viewport">
+            <img class="stage-bg" id="stage-bg" src="assets/bg_normal_home.png" alt="Scene background">
+            <div class="stage-fx" id="stage-fx" aria-hidden="true"></div>
+
+            <!-- Character Standing Slots (Full-Body Sprites) -->
+            <div class="stage-characters" id="stage-characters">
+              <div class="char-slot slot-left" id="slot-left"></div>
+              <div class="char-slot slot-center" id="slot-center"></div>
+              <div class="char-slot slot-right" id="slot-right"></div>
+            </div>
+
+            <!-- Centered Item / Relic Reveal Card -->
+            <div class="item-reveal hidden" id="item-reveal" aria-live="polite">
+              <img id="item-reveal-img" src="assets/item_bird.png" alt="">
+              <span id="item-reveal-label"></span>
+            </div>
+
+            <!-- Achievement Toast -->
+            <div class="achievement-toast hidden" id="achievement-toast" role="status" aria-live="polite">
+              <img src="assets/item_pendant_opal.png" alt="" aria-hidden="true">
+              <div>
+                <div class="toast-kicker">ACHIEVEMENT UNLOCKED</div>
+                <div class="toast-title" id="toast-title"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue & Choices Box -->
+          <div class="dialogue-panel" id="dialogue-panel">
+            <div class="speaker-row">
+              <div class="speaker-tag hidden" id="speaker-tag">LEA</div>
+              <div class="mood-pill hidden" id="dialogue-mood-pill"></div>
+            </div>
+            <div class="dialogue-text-wrap" id="dialogue-click-area" tabindex="0" role="button" aria-label="Advance dialogue">
+              <p class="dialogue-text" id="dialogue-text"></p>
+              <span class="advance-caret hidden" id="advance-caret" aria-hidden="true">▼</span>
+            </div>
+            <div class="choices-list" id="choices-list" role="group" aria-label="Story Choices"></div>
+          </div>
+
+          <!-- CRT Scanline Layer -->
+          <div class="crt-scanlines" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Arcade Control Deck Footer -->
+      <footer class="cabinet-deck">
+        <div class="deck-status">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span id="deck-hint">Press SPACE or click text to continue</span>
+        </div>
+        <div class="deck-actions">
+          <button type="button" class="deck-btn" id="btn-mood-demo" title="Preview Lea's 12 Mood Hair Colors">
+            MOOD MIRROR
+          </button>
+          <button type="button" class="deck-btn" id="btn-restart" title="Restart Chapter 1">
+            RESET
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Crystal Bird Menu (<dialog>) -->
+  <dialog class="bird-dialog" id="bird-modal" aria-labelledby="bird-modal-title">
+    <div class="bird-shell">
+      <header class="bird-header">
+        <div class="bird-title-group">
+          <img src="assets/item_bird.png" alt="" class="bird-header-icon">
+          <div>
+            <h2 id="bird-modal-title">CRYSTAL BIRD PROJECTION</h2>
+            <p class="bird-subtitle">Thumbprint Authorized • Lea Tersen</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-bird" aria-label="Close Bird Menu">✕</button>
+      </header>
+
+      <nav class="bird-tabs" role="tablist" aria-label="Crystal Bird Sections">
+        <button type="button" class="bird-tab active" role="tab" aria-selected="true" data-tab="achievements">
+          ★ ACHIEVEMENTS
+        </button>
+        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="hooting">
+          ✉ HOOTING LOG
+        </button>
+        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="misting">
+          ☁ MISTING MAP
+        </button>
+      </nav>
+
+      <div class="bird-body">
+        <!-- Tab 1: Achievements & Pendant -->
+        <section class="bird-panel active" id="tab-achievements" role="tabpanel">
+          <div class="status-banner">
+            <img id="bird-pendant-img" src="assets/item_pendant_white.png" alt="Hevenzen Pendant" class="status-pendant">
+            <div class="status-grid">
+              <div><span class="stat-label">RANK</span><strong id="bird-rank">Newcomer</strong></div>
+              <div><span class="stat-label">TESTING SCORE</span><strong id="bird-score">Pending</strong></div>
+              <div><span class="stat-label">SCHOOL</span><strong id="bird-school">Unassigned</strong></div>
+              <div><span class="stat-label">TRAITS</span><strong id="bird-traits">Curious • Kind</strong></div>
+            </div>
+          </div>
+          <h3 class="panel-heading">UNLOCKED ACHIEVEMENTS (<span id="bird-ach-count">0</span>)</h3>
+          <ul class="achievement-list" id="bird-ach-list"></ul>
+        </section>
+
+        <!-- Tab 2: Hooting Log (Characters & Notes) -->
+        <section class="bird-panel" id="tab-hooting" role="tabpanel" hidden>
+          <p class="panel-intro">Naturals you have met in Chapter 1 appear here automatically.</p>
+          <div class="hooting-grid" id="bird-hooting-list"></div>
+        </section>
+
+        <!-- Tab 3: Misting Map (Scene Replay) -->
+        <section class="bird-panel" id="tab-misting" role="tabpanel" hidden>
+          <p class="panel-intro">Press your thumb to Mist back to any visited Chapter 1 location.</p>
+          <div class="misting-grid" id="bird-misting-list"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Lea Mood Mirror Modal (Lets player test all 12 mood hair colors anytime!) -->
+  <dialog class="bird-dialog mood-dialog" id="mood-modal" aria-labelledby="mood-modal-title">
+    <div class="bird-shell">
+      <header class="bird-header">
+        <div class="bird-title-group">
+          <img src="assets/fx_bubble.png" alt="" class="bird-header-icon">
+          <div>
+            <h2 id="mood-modal-title">OPALESCENT HAIR MIRROR</h2>
+            <p class="bird-subtitle">Preview all 12 of Lea's mood hair colors & expressions</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-mood" aria-label="Close Mood Mirror">✕</button>
+      </header>
+      <div class="mood-mirror-body">
+        <div class="mirror-preview">
+          <div class="lea-rig mirror-rig" id="mirror-lea-rig" data-mood="happy" data-filter="mirror">
+            <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="">
+            <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
+            <img class="lea-layer lea-face-img" id="mirror-lea-face" src="assets/lea_face_happy.png" alt="">
+          </div>
+          <div class="mirror-caption" id="mirror-caption">HAPPY — Yellow</div>
+        </div>
+        <div class="mood-buttons-grid" id="mood-buttons-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/moods.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/story-ch1.js"></script>
+  <script src="js/story-ch2.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
