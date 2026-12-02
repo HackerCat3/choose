@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nature: The Opal's Awakening — Arcade CYOA</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=stats1">
 </head>
 <body>
   <!-- Inline SVG Filters for Lea's 12-Color Mood Hair (100% file:// & http:// safe, preserves pixel shading) -->
@@ -73,6 +73,24 @@
         </div>
       </section>
 
+      <!-- Lea Vitals Strip: Health & Confidence Bars -->
+      <section class="vitals-bar" aria-label="Lea Health and Confidence">
+        <div class="vital-item">
+          <span class="vital-label">♥ HEALTH</span>
+          <div class="vital-track">
+            <div class="vital-fill vital-health" id="vital-health-fill" style="width: 100%"></div>
+          </div>
+          <span class="vital-num" id="vital-health-num">100</span>
+        </div>
+        <div class="vital-item">
+          <span class="vital-label">★ CONFIDENCE</span>
+          <div class="vital-track">
+            <div class="vital-fill vital-confidence" id="vital-conf-fill" style="width: 75%"></div>
+          </div>
+          <span class="vital-num" id="vital-conf-num">75</span>
+        </div>
+      </section>
+
       <!-- Storybook Viewport Frame -->
       <section class="crt-bezel">
         <div class="crt-screen" id="crt-screen">
@@ -99,7 +117,10 @@
                   ▶ CHAPTER 1
                 </button>
                 <button type="button" class="arcade-btn primary" id="btn-play-ch2">
-                  ▶ CHAPTER 2: LINNET
+                  ▶ CHAPTER 2
+                </button>
+                <button type="button" class="arcade-btn primary" id="btn-play-ch3">
+                  ▶ CHAPTER 3
                 </button>
                 <button type="button" class="arcade-btn secondary hidden" id="btn-continue">
                   ↻ CONTINUE
@@ -162,6 +183,9 @@
           <span id="deck-hint">Press SPACE or click text to continue</span>
         </div>
         <div class="deck-actions">
+          <button type="button" class="deck-btn love-deck-btn" id="btn-love-chart" title="See who Lea likes most so far">
+            ♥ LOVE CHART
+          </button>
           <button type="button" class="deck-btn" id="btn-mood-demo" title="Preview Lea's 12 Mood Hair Colors">
             MOOD MIRROR
           </button>
@@ -197,6 +221,9 @@
         <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="misting">
           ☁ MISTING MAP
         </button>
+        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="love">
+          ♥ LOVE CHART
+        </button>
       </nav>
 
       <div class="bird-body">
@@ -223,8 +250,15 @@
 
         <!-- Tab 3: Misting Map (Scene Replay) -->
         <section class="bird-panel" id="tab-misting" role="tabpanel" hidden>
-          <p class="panel-intro">Press your thumb to Mist back to any visited Chapter 1 location.</p>
+          <p class="panel-intro">Press your thumb to Mist back to any visited Chapter 1–3 location.</p>
           <div class="misting-grid" id="bird-misting-list"></div>
+        </section>
+
+        <!-- Tab 4: Love Chart (Dynamic Boys Affection Meter) -->
+        <section class="bird-panel" id="tab-love" role="tabpanel" hidden>
+          <p class="panel-intro" id="love-chart-summary">Who does Lea like most so far? New boys appear here automatically as you meet them!</p>
+          <div class="askout-banner hidden" id="askout-banner" role="status" aria-live="polite"></div>
+          <div class="love-chart-list" id="love-chart-list"></div>
         </section>
       </div>
     </div>
@@ -257,10 +291,56 @@
     </div>
   </dialog>
 
-  <script src="js/moods.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/story-ch1.js"></script>
-  <script src="js/story-ch2.js"></script>
-  <script src="js/engine.js"></script>
+  <!-- Boy Asks Lea Out Popup (<dialog>) -->
+  <dialog class="bird-dialog askout-dialog" id="boy-asks-modal" aria-labelledby="boy-asks-title">
+    <div class="bird-shell">
+      <header class="bird-header">
+        <div class="bird-title-group">
+          <img id="boy-asks-avatar" src="assets/torrence.png" alt="" class="bird-header-icon">
+          <div>
+            <h2 id="boy-asks-title">SOMEONE WANTS TO ASK YOU OUT!</h2>
+            <p class="bird-subtitle" id="boy-asks-subtitle">A special moment in Nature</p>
+          </div>
+        </div>
+      </header>
+      <div class="bird-body">
+        <p class="boy-asks-text" id="boy-asks-text"></p>
+        <div class="boy-asks-actions">
+          <button type="button" class="arcade-btn primary" id="btn-boy-asks-yes">♥ Say Yes!</button>
+          <button type="button" class="arcade-btn secondary" id="btn-boy-asks-think">Think about it…</button>
+          <button type="button" class="arcade-btn secondary" id="btn-boy-asks-no">Not yet… (Stay Friends)</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Game Over / Forced Replay Modal (<dialog>) -->
+  <dialog class="bird-dialog gameover-dialog" id="gameover-modal" aria-labelledby="gameover-title">
+    <div class="bird-shell">
+      <header class="bird-header gameover-header">
+        <div class="bird-title-group">
+          <div>
+            <h2 id="gameover-title">OUT OF ENERGY!</h2>
+            <p class="bird-subtitle" id="gameover-subtitle">You must replay to continue Lea’s journey.</p>
+          </div>
+        </div>
+      </header>
+      <div class="bird-body">
+        <p class="boy-asks-text" id="gameover-text"></p>
+        <div class="boy-asks-actions">
+          <button type="button" class="arcade-btn primary" id="btn-gameover-replay-ch">↻ Replay Current Chapter</button>
+          <button type="button" class="arcade-btn secondary" id="btn-gameover-restart">↻ Restart from Chapter 1</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/moods.js?v=stats3"></script>
+  <script src="js/audio.js?v=stats3"></script>
+  <script src="js/romance-dialogue.js?v=stats3"></script>
+  <script src="js/story-ch1.js?v=stats3"></script>
+  <script src="js/story-ch2.js?v=stats3"></script>
+  <script src="js/story-ch3.js?v=stats3"></script>
+  <script src="js/engine.js?v=stats3"></script>
 </body>
 </html>

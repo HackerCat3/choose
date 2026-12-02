@@ -49,7 +49,7 @@ img {
    ================================ */
 .arcade-room {
   width: 100%;
-  max-width: 960px;
+  max-width: 820px;
 }
 
 .arcade-cabinet {
@@ -212,16 +212,13 @@ img {
 .crt-screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 68vh;
   margin: 0 auto;
   background: #020617;
-  border: 4px solid #334155;
-  border-radius: 10px;
+  border: 2px solid #334155;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.15) inset;
 }
 
 .crt-scanlines {
@@ -244,13 +241,15 @@ img {
   opacity: 1;
 }
 
-/* Stage Viewport */
+/* Stage Viewport — true 4:3 frame so full illustrations are NEVER cut off */
 .stage-viewport {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 60vh;
+  flex: 0 0 auto;
   overflow: hidden;
-  background: #0f172a;
+  background: #0b1120;
 }
 
 .stage-bg {
@@ -258,7 +257,8 @@ img {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   transition: opacity 0.35s ease;
@@ -274,8 +274,10 @@ img {
 
 .fx-particle {
   position: absolute;
+  top: 0;
+  opacity: 0;
   pointer-events: none;
-  animation: floatUp linear infinite;
+  animation: floatUp linear infinite both;
 }
 
 .fx-bubble {
@@ -664,8 +666,8 @@ img {
 .dialogue-panel {
   position: relative;
   z-index: 20;
-  flex: 0 0 215px;
-  height: 215px;
+  flex: 0 0 195px;
+  height: 195px;
   overflow-y: auto;
   background: var(--panel-bg);
   border-top: 2px solid rgba(125, 211, 252, 0.35);
@@ -1521,4 +1523,363 @@ img {
 :root[data-theme="light"] .mood-pick-btn.active {
   background: #e0f2fe;
   border-color: #0284c7;
+}
+
+/* ================================
+   LOVE CHART (DYNAMIC BOYS METER)
+   ================================ */
+.love-deck-btn {
+  border-color: rgba(244, 114, 182, 0.65);
+  color: #fbcfe8;
+}
+
+.love-chart-list {
+  display: grid;
+  gap: 12px;
+}
+
+.love-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: #162033;
+  border: 2px solid #334155;
+  border-radius: 10px;
+}
+
+.love-card.is-leader {
+  border-color: #f472b6;
+  box-shadow: 0 0 18px rgba(244, 114, 182, 0.25);
+}
+
+.love-avatar {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #0b1120;
+  border-radius: 8px;
+  border: 1.5px solid #475569;
+  flex-shrink: 0;
+}
+
+.love-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.love-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.love-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.love-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f43f5e;
+  color: #ffffff;
+}
+
+.love-hearts {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #fb7185;
+  margin-bottom: 6px;
+}
+
+.love-bar-track {
+  width: 100%;
+  height: 12px;
+  background: #0b1120;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid #334155;
+  margin-bottom: 4px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+/* ENTIRE bar track tinted with the relationship type's color! */
+.love-bar-track.rel-enemy { background: rgba(220, 38, 38, 0.38); border-color: #ef4444; }
+.love-bar-track.rel-acquaintance { background: rgba(100, 116, 139, 0.35); border-color: #94a3b8; }
+.love-bar-track.rel-friend { background: rgba(34, 197, 94, 0.32); border-color: #4ade80; }
+.love-bar-track.rel-close_friend { background: rgba(14, 165, 233, 0.32); border-color: #38bdf8; }
+.love-bar-track.rel-crush { background: rgba(244, 114, 182, 0.34); border-color: #f472b6; }
+.love-bar-track.rel-big_crush { background: rgba(225, 29, 72, 0.36); border-color: #fb7185; }
+.love-bar-track.rel-dating { background: linear-gradient(90deg, rgba(244, 63, 94, 0.45), rgba(253, 224, 71, 0.45)); border-color: #fde047; }
+
+.love-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f472b6, #f43f5e);
+  border-radius: 999px;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+/* Relationship-type bar colors */
+.love-bar-fill.rel-enemy { background: linear-gradient(90deg, #991b1b, #ef4444); }
+.love-bar-fill.rel-acquaintance { background: linear-gradient(90deg, #64748b, #94a3b8); }
+.love-bar-fill.rel-friend { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.love-bar-fill.rel-close_friend { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+.love-bar-fill.rel-crush { background: linear-gradient(90deg, #fb7185, #f472b6); }
+.love-bar-fill.rel-big_crush { background: linear-gradient(90deg, #e11d48, #db2777); }
+.love-bar-fill.rel-dating { background: linear-gradient(90deg, #f43f5e, #f472b6, #fde047); }
+
+.rel-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+}
+.rel-pill.rel-enemy { background: #dc2626; }
+.rel-pill.rel-acquaintance { background: #64748b; }
+.rel-pill.rel-friend { background: #16a34a; }
+.rel-pill.rel-close_friend { background: #0284c7; }
+.rel-pill.rel-crush { background: #ec4899; }
+.rel-pill.rel-big_crush { background: #e11d48; }
+.rel-pill.rel-dating { background: linear-gradient(90deg, #e11d48, #d97706); }
+
+.love-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 6px;
+  margin-bottom: 3px;
+}
+
+.boy-thought-bubble {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border-left: 3px solid #7dd3fc;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.love-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.askout-btn {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #f43f5e, #ec4899);
+  color: #ffffff;
+  border: 1.5px solid #fda4af;
+  border-radius: 8px;
+  font-family: var(--pixel-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.askout-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.askout-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.askout-chance {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.askout-banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1.5px solid #fb7185;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #ffe4e6;
+}
+
+.boy-asks-text {
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.boy-asks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:root[data-theme="light"] .love-meter-row { color: #334155; }
+:root[data-theme="light"] .boy-thought-bubble {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-left-color: #0284c7;
+}
+:root[data-theme="light"] .askout-banner {
+  background: #fff1f2;
+  color: #881337;
+  border-color: #fb7185;
+}
+:root[data-theme="light"] .askout-chance { color: #475569; }
+
+/* ================================
+   LEA VITALS BAR (HEALTH & CONFIDENCE) + BREAKUP BUTTON
+   ================================ */
+.vitals-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 7px 16px;
+  background: #0d1526;
+  border-bottom: 1px solid #1e293b;
+}
+
+.vital-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vital-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.vital-track {
+  flex: 1;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.vital-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.vital-health {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+
+.vital-health.low {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.vital-confidence {
+  background: linear-gradient(90deg, #d97706, #fde047);
+}
+
+.vital-confidence.low {
+  background: linear-gradient(90deg, #9333ea, #f43f5e);
+}
+
+.vital-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  min-width: 26px;
+  text-align: right;
+}
+
+.breakup-btn {
+  padding: 6px 12px;
+  background: #334155;
+  color: #fecdd3;
+  border: 1.5px solid #fb7185;
+  border-radius: 8px;
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.breakup-btn:hover {
+  background: #991b1b;
+  color: #ffffff;
+}
+
+.gameover-header h2 {
+  color: #fda4af;
+}
+
+:root[data-theme="light"] .vitals-bar {
+  background: #f1f5f9;
+  border-bottom-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .vital-label,
+:root[data-theme="light"] .vital-num {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .vital-track {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .breakup-btn {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fb7185;
+}
+
+.love-status {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .love-deck-btn {
+  color: #be185d;
+  border-color: #f472b6;
+  background: #fdf2f8;
+}
+
+:root[data-theme="light"] .love-card {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .love-card.is-leader {
+  background: #fdf2f8;
+  border-color: #ec4899;
+}
+
+:root[data-theme="light"] .love-avatar {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .love-name {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .love-status {
+  color: #475569;
 }

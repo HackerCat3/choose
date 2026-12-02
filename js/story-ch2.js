@@ -7,12 +7,14 @@ Object.assign(window.CHARACTERS, {
     bio: 'Ylera’s brother. Silver hair with dark blue ends, dark blue eyes, Wind Tidal with a Linnet score of 809 and eleven achievements. Locker 307—right next to Lea’s!',
     img: 'assets/torrence.png',
     pitch: 360,
+    isLoveInterest: true,
   },
   birkz: {
     name: 'Birkz Boston',
     bio: 'Torrence’s funny, curious best friend. Blond hair with brown streaks, dark brown eyes, and Gravity power—paired with Lea in Synergy Lab.',
     img: 'assets/birkz.png',
     pitch: 410,
+    isLoveInterest: true,
   },
   iezen: {
     name: 'Iezen Kushinatura',
@@ -40,28 +42,7 @@ Object.assign(window.CHARACTERS, {
   },
 });
 
-Object.assign(window.ACHIEVEMENTS, {
-  first_day_linnet: {
-    title: 'First Day at Linnet',
-    desc: 'Unlocked Linnet’s doors with your perfectly round 1000 Opal pendant.',
-  },
-  bubble_blast: {
-    title: 'Bubbling Awakened!',
-    desc: 'Accidentally blasted Professor Carlevity backwards with an energy-packed bubble in Energincia.',
-  },
-  polluted_clue: {
-    title: 'Something in the Water',
-    desc: 'Noticed the shocking pollution gap between Normal Land and Nature water samples.',
-  },
-  giant_bubble_lift: {
-    title: 'Sky-High Synergy',
-    desc: 'Lifted Birkz inside a giant bubble three times your size—and survived five bottles of energy!',
-  },
-  synergy_triumph: {
-    title: 'Synchronized Bubble-Gravity Glide',
-    desc: 'Listened to Birkz in Synergy Lab and pulled off an impossible controlled landing—no blackout!',
-  },
-});
+// Chapter 2 adds no new canonical achievements unless explicitly stated in the story.
 
 Object.assign(window.LOCATIONS, {
   linnet_hall: { name: 'Linnet — Lockers 307 & 308', startNode: 'ch2_linnet_arrive', desc: 'Surrealistic sky-spiked school and lockers next to Torrence.' },
@@ -187,12 +168,14 @@ Object.assign(window.STORY_CH1, {
         label: 'Take deep breaths to turn your hair calm green—pretend nothing happened!',
         mood: 'relaxed',
         trait: 'warm',
+        love: { torrence: 1 },
         next: 'ch2_torrence_react_calm',
       },
       {
         label: 'Laugh it off nervously—“Okay, let’s NEVER mention that color again!”',
         mood: 'embarrassed',
         trait: 'playful',
+        love: { torrence: 1 },
         next: 'ch2_torrence_react_laugh',
       },
     ],
@@ -243,7 +226,6 @@ Object.assign(window.STORY_CH1, {
     fx: 'sunlight',
     sfx: 'fanfare',
     mood: 'surprised',
-    achievement: 'first_day_linnet',
     item: { img: 'assets/item_pendant_opal.png', label: 'PERFECTLY ROUND 1000 PENDANT' },
     stage: [],
     speaker: 'torrence',
@@ -259,6 +241,9 @@ Object.assign(window.STORY_CH1, {
     stage: [],
     speaker: 'torrence',
     text: 'Torrence grabs your schedule and lights up: “Yes! Your locker is next to mine!” Before you can react, he takes your hand again and pulls you through the crowd to blue lockers 307 and 308. Ylera pants behind you: “Hey! No fair! My locker’s way over there!”',
+    datingText: {
+      torrence: 'Ylera rolls her eyes with a grin: “Oh great, now the cute couple gets neighboring lockers too!”',
+    },
     next: 'ch2_locker_books',
   },
   ch2_locker_books: {
@@ -275,12 +260,14 @@ Object.assign(window.STORY_CH1, {
         label: '“Thanks,” you say softly from under your hood. “I have Energincia first.”',
         mood: 'happy',
         trait: 'warm',
+        love: { torrence: 1 },
         next: 'ch2_locker_react_soft',
       },
       {
         label: 'Tease him—“Trying to show off your eleven-achievement muscles?”',
         mood: 'happy',
         trait: 'playful',
+        love: { torrence: 1 },
         next: 'ch2_locker_react_tease',
       },
     ],
@@ -332,7 +319,6 @@ Object.assign(window.STORY_CH1, {
     sfx: 'rumble',
     shake: true,
     mood: 'surprised',
-    achievement: 'bubble_blast',
     stage: [],
     speaker: 'prof_carlevity',
     text: 'Professor Carlevity puts a hand over his mouth in amazement and carefully pokes the bubble—BOOM!! A blast of energy sends him toppling backwards and you scream! Dusting himself off, he says calmly: “Well, Lea… looks like we may have to edit your schedule.”',
@@ -347,6 +333,10 @@ Object.assign(window.STORY_CH1, {
     stage: [],
     speaker: 'torrence',
     text: 'After Carlevity adds Bubbling to your schedule, Ylera cheers: “Your new power is BUBBLING! This is great!” But Torrence points to your dark-navy hair. “Don’t say nothing. You’re uncertain about something.” “This will start a lot of rumors,” you sigh. Torrence frowns: “Even I have rumors about me. Both of us are special, being Tidals and all.”',
+    datingText: {
+      torrence: 'He gives your hand a quiet, reassuring squeeze—making the rumors feel a lot less scary.',
+      birkz: 'You catch yourself smiling, already eager to tell Birkz how you accidentally blasted Professor Carlevity backwards.',
+    },
     next: 'ch2_normal_studies',
   },
 
@@ -359,7 +349,6 @@ Object.assign(window.STORY_CH1, {
     locationLabel: 'PERIOD 2 — NORMAL LAND STUDIES',
     fx: 'none',
     mood: 'stressed',
-    achievement: 'polluted_clue',
     stage: [{"id":"lea","x":26,"y":14,"scale":0.9,"pose":"sit","z":6}],
     speaker: null,
     text: 'In Normal Land Studies, you analyze samples of dirty water from Normal Land oceans, streams, ponds, and rivers against crystal-clear Nature water. The difference is shocking—why is the Normal Land so polluted while Nature isn’t? You resolve to ask Professor Boomsbale next class.',
@@ -380,6 +369,10 @@ Object.assign(window.STORY_CH1, {
     stage: [{"id":"torrence","x":22,"y":4,"scale":0.96,"pose":"stand","z":5},{"id":"lea","x":50,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"birkz","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'birkz',
     text: 'Ylera leads you into a huge gym where Torrence stands with a boy who has blond hair, brown streaks, and dark brown eyes. “This is Birkz.” “Hi,” you wave. Birkz grins: “Someone’s gotten shy.” You roll your eyes: “What would you say if you got introduced to someone who—” “Someone who what, Lea?”',
+    datingText: {
+      birkz: 'Birkz’s eyes brighten the instant he spots you, giving you a warm, secret smile.',
+      torrence: 'Torrence catches your eye and flashes you a quick, proud grin.',
+    },
     choices: [
       {
         label: 'Shake your head—saved by Coach Semenaia shouting for the class!',
@@ -446,6 +439,8 @@ Object.assign(window.STORY_CH1, {
         sfx: 'rumble',
         mood: 'stressed',
         trait: 'bold',
+        love: { birkz: 0 },
+        boyLove: { birkz: -3 },
         setFlags: { ch2Ending: 'infirmary' },
         next: 'ch2_blackout',
       },
@@ -455,8 +450,9 @@ Object.assign(window.STORY_CH1, {
         sfx: 'bubble',
         mood: 'relaxed',
         trait: 'warm',
+        love: { birkz: 3 },
+        boyLove: { birkz: 5 },
         setFlags: { ch2Ending: 'synergy_triumph' },
-        achievement: 'synergy_triumph',
         next: 'ch2_synergy_landing',
       },
     ],
@@ -512,18 +508,21 @@ Object.assign(window.STORY_CH1, {
       {
         label: 'Walk to Lunch with Torrence (your hair flashes pinkish-red!)',
         mood: 'in_love',
+        love: { torrence: 2, birkz: -1 },
         setFlags: { lunchPartner: 'torrence' },
         next: 'ch2_triumph_end_torrence',
       },
       {
         label: 'Walk to Lunch with Birkz (your Synergy partner!)',
         mood: 'happy',
+        love: { birkz: 2, torrence: -1 },
         setFlags: { lunchPartner: 'birkz' },
         next: 'ch2_triumph_end_birkz',
       },
       {
         label: 'Link arms with Ylera and tell BOTH boys to come along!',
         mood: 'happy',
+        love: { torrence: 1, birkz: 1 },
         setFlags: { lunchPartner: 'everyone' },
         next: 'ch2_triumph_end_all',
       },
@@ -540,10 +539,9 @@ Object.assign(window.STORY_CH1, {
     speaker: 'torrence',
     text: 'Torrence’s smile lights up the hallway as he falls into step beside you—his fingers brushing yours for a heartbeat. Birkz calls after you with a teasing wink. Lunch. Craziest time of the day. Bring it on! (CHAPTER 2 COMPLETE — SYNERGY TRIUMPH ROUTE!)',
     choices: [
+      { label: '▶ Continue to Chapter 3: Lunch & Power Studies!', sfx: 'fanfare', mood: 'happy', next: 'ch3_start' },
       { label: '★ Open Crystal Bird (Achievements, Hooting Log & Misting Map)', action: 'open_bird' },
-      { label: '✦ Open Opalescent Hair Mood Mirror', action: 'open_mood' },
       { label: '↻ Replay Chapter 2 (Try the Infirmary Route!)', action: 'start_ch2' },
-      { label: '↻ Replay from Chapter 1', action: 'restart' },
     ],
   },
   ch2_triumph_end_birkz: {
@@ -557,10 +555,9 @@ Object.assign(window.STORY_CH1, {
     speaker: 'birkz',
     text: 'Birkz does a tiny midair gravity-hop in celebration as you laugh and head toward the courtyard together, while Torrence watches with a surprised blink. Lunch. Craziest time of the day. Bring it on! (CHAPTER 2 COMPLETE — SYNERGY TRIUMPH ROUTE!)',
     choices: [
+      { label: '▶ Continue to Chapter 3: Lunch & Power Studies!', sfx: 'fanfare', mood: 'happy', next: 'ch3_start' },
       { label: '★ Open Crystal Bird (Achievements, Hooting Log & Misting Map)', action: 'open_bird' },
-      { label: '✦ Open Opalescent Hair Mood Mirror', action: 'open_mood' },
       { label: '↻ Replay Chapter 2 (Try the Infirmary Route!)', action: 'start_ch2' },
-      { label: '↻ Replay from Chapter 1', action: 'restart' },
     ],
   },
   ch2_triumph_end_all: {
@@ -574,10 +571,9 @@ Object.assign(window.STORY_CH1, {
     speaker: 'ylera',
     text: 'Ylera cheers as you loop your arm through hers—and both Torrence and Birkz laugh and race to keep up on either side of you! Lunch. Craziest time of the day. Bring it on! (CHAPTER 2 COMPLETE — SYNERGY TRIUMPH ROUTE!)',
     choices: [
+      { label: '▶ Continue to Chapter 3: Lunch & Power Studies!', sfx: 'fanfare', mood: 'happy', next: 'ch3_start' },
       { label: '★ Open Crystal Bird (Achievements, Hooting Log & Misting Map)', action: 'open_bird' },
-      { label: '✦ Open Opalescent Hair Mood Mirror', action: 'open_mood' },
       { label: '↻ Replay Chapter 2 (Try the Infirmary Route!)', action: 'start_ch2' },
-      { label: '↻ Replay from Chapter 1', action: 'restart' },
     ],
   },
   ch2_blackout: {
@@ -587,6 +583,8 @@ Object.assign(window.STORY_CH1, {
     fx: 'bubbles',
     sfx: 'rumble',
     shake: true,
+    health: -45,
+    confidence: -12,
     mood: 'stressed',
     stage: [],
     speaker: null,
@@ -604,12 +602,16 @@ Object.assign(window.STORY_CH1, {
     locationLabel: 'LINNET INFIRMARY',
     fx: 'sunlight',
     mood: 'sad',
-    achievement: 'giant_bubble_lift',
+    health: 40,
     meet: ['doctor_leazi'],
     item: { img: 'assets/item_energy_bottle.png', label: '5 BOTTLES OF ENERGY!' },
     stage: [{"id":"birkz","x":24,"y":10,"scale":0.9,"pose":"sit","z":6},{"id":"lea","x":50,"y":14,"scale":0.88,"pose":"bed","z":8},{"id":"doctor_leazi","x":78,"y":4,"scale":0.96,"pose":"stand","z":7}],
     speaker: 'doctor_leazi',
     text: 'You wake on a cot with a young woman standing over you. “Lea? I’m Doctor Leazi.” Beside you, Birkz is holding one of your hands: “I tried to tell you to stop.” Leazi explains gently: “You drew way too much energy at once. Luckily you only blacked out.”',
+    datingText: {
+      birkz: 'By the look on Birkz’s face, he hasn’t let go of your hand for a single second since carrying you here.',
+      torrence: 'Ylera whispers softly that Torrence practically sprinted across Linnet the instant he heard you fainted.',
+    },
     next: 'ch2_both_hands',
   },
   ch2_both_hands: {
@@ -626,12 +628,20 @@ Object.assign(window.STORY_CH1, {
         label: 'Look at Birkz first—“I’m sorry I scared you up in that bubble.”',
         mood: 'embarrassed',
         trait: 'warm',
+        confidence: 6,
+        love: { birkz: 2 },
+        setRel: { birkz: 'friend' },
+        setBoyRel: { birkz: 'friend' },
         next: 'ch2_infirmary_birkz',
       },
       {
         label: 'Look at Torrence first—“Hey, I’m okay… thanks for being here.”',
         mood: 'in_love',
         trait: 'warm',
+        confidence: 6,
+        love: { torrence: 2 },
+        setRel: { torrence: 'friend' },
+        setBoyRel: { torrence: 'friend' },
         next: 'ch2_infirmary_torrence',
       },
     ],
@@ -670,20 +680,18 @@ Object.assign(window.STORY_CH1, {
     text: '“Go to lunch. You’re better,” Leazi smiles. As you step off the cot, you wobble—and Torrence rushes right over to steady you. “Is this better?” You smile and nod. Lunch. Craziest time of the day. Bring it on! (CHAPTER 2 COMPLETE!)',
     choices: [
       {
+        label: '▶ Continue to Chapter 3: Lunch & Power Studies!',
+        sfx: 'fanfare',
+        mood: 'happy',
+        next: 'ch3_start',
+      },
+      {
         label: '★ Open Crystal Bird (Achievements, Hooting Log & Misting Map)',
         action: 'open_bird',
       },
       {
-        label: '✦ Open Opalescent Hair Mood Mirror',
-        action: 'open_mood',
-      },
-      {
         label: '↻ Replay Chapter 2 (Try Different Choices)',
         action: 'start_ch2',
-      },
-      {
-        label: '↻ Replay from Chapter 1',
-        action: 'restart',
       },
     ],
   },

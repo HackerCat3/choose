@@ -8,6 +8,7 @@
     marqueeKicker: document.getElementById('marquee-kicker'),
     btnNewGame: document.getElementById('btn-new-game'),
     btnPlayCh2: document.getElementById('btn-play-ch2'),
+    btnPlayCh3: document.getElementById('btn-play-ch3'),
     btnContinue: document.getElementById('btn-continue'),
     crtScreen: document.getElementById('crt-screen'),
     stageViewport: document.getElementById('stage-viewport'),
@@ -38,6 +39,7 @@
     btnCrt: document.getElementById('btn-crt'),
     btnSfx: document.getElementById('btn-sfx'),
     btnBird: document.getElementById('btn-bird'),
+    btnLoveChart: document.getElementById('btn-love-chart'),
     btnMoodDemo: document.getElementById('btn-mood-demo'),
     btnRestart: document.getElementById('btn-restart'),
     birdModal: document.getElementById('bird-modal'),
@@ -51,6 +53,26 @@
     birdAchList: document.getElementById('bird-ach-list'),
     birdHootingList: document.getElementById('bird-hooting-list'),
     birdMistingList: document.getElementById('bird-misting-list'),
+    loveChartSummary: document.getElementById('love-chart-summary'),
+    loveChartList: document.getElementById('love-chart-list'),
+    askoutBanner: document.getElementById('askout-banner'),
+    boyAsksModal: document.getElementById('boy-asks-modal'),
+    boyAsksAvatar: document.getElementById('boy-asks-avatar'),
+    boyAsksTitle: document.getElementById('boy-asks-title'),
+    boyAsksSubtitle: document.getElementById('boy-asks-subtitle'),
+    boyAsksText: document.getElementById('boy-asks-text'),
+    btnBoyAsksYes: document.getElementById('btn-boy-asks-yes'),
+    btnBoyAsksThink: document.getElementById('btn-boy-asks-think'),
+    btnBoyAsksNo: document.getElementById('btn-boy-asks-no'),
+    vitalHealthFill: document.getElementById('vital-health-fill'),
+    vitalHealthNum: document.getElementById('vital-health-num'),
+    vitalConfFill: document.getElementById('vital-conf-fill'),
+    vitalConfNum: document.getElementById('vital-conf-num'),
+    gameoverModal: document.getElementById('gameover-modal'),
+    gameoverTitle: document.getElementById('gameover-title'),
+    gameoverText: document.getElementById('gameover-text'),
+    btnGameoverReplayCh: document.getElementById('btn-gameover-replay-ch'),
+    btnGameoverRestart: document.getElementById('btn-gameover-restart'),
     moodModal: document.getElementById('mood-modal'),
     btnCloseMood: document.getElementById('btn-close-mood'),
     mirrorLeaRig: document.getElementById('mirror-lea-rig'),
@@ -71,6 +93,15 @@
       visitedLocations: ['normal_home'],
       traits: { bold: 0, curious: 0, warm: 0, playful: 0 },
       flags: {},
+      love: {},
+      boyLove: {},
+      leaRel: {},
+      boyRel: {},
+      dating: null,
+      askedByBoy: {},
+      thinkingAbout: {},
+      health: 100,
+      confidence: 75,
     };
   }
 
@@ -129,6 +160,52 @@
     }
 
     els.birdBadge.textContent = String(state.achievements.length);
+
+    // Update Lea's Health & Confidence bars
+    const hp = Math.max(0, Math.min(100, state.health ?? 100));
+    const conf = Math.max(0, Math.min(100, state.confidence ?? 75));
+    if (els.vitalHealthFill && els.vitalHealthNum) {
+      els.vitalHealthFill.style.width = `${hp}%`;
+      els.vitalHealthFill.classList.toggle('low', hp <= 25);
+      els.vitalHealthNum.textContent = String(hp);
+    }
+    if (els.vitalConfFill && els.vitalConfNum) {
+      els.vitalConfFill.style.width = `${conf}%`;
+      els.vitalConfFill.classList.toggle('low', conf <= 25);
+      els.vitalConfNum.textContent = String(conf);
+    }
+  }
+
+  function applyVitalsDelta(healthDelta = 0, confDelta = 0) {
+    if (healthDelta) state.health = Math.max(0, Math.min(100, (state.health ?? 100) + healthDelta));
+    if (confDelta) state.confidence = Math.max(0, Math.min(100, (state.confidence ?? 75) + confDelta));
+    updateHud();
+    if (state.health <= 0) {
+      triggerGameOver('health');
+      return true;
+    }
+    if (state.confidence <= 0) {
+      triggerGameOver('confidence');
+      return true;
+    }
+    return false;
+  }
+
+  function triggerGameOver(reason) {
+    if (!els.gameoverModal) return;
+    window.ArcadeAudio.rumble();
+    if (els.birdModal && els.birdModal.open) els.birdModal.close();
+    if (els.moodModal && els.moodModal.open) els.moodModal.close();
+    if (els.boyAsksModal && els.boyAsksModal.open) els.boyAsksModal.close();
+
+    if (reason === 'health') {
+      els.gameoverTitle.textContent = 'LEA RAN OUT OF HEALTH!';
+      els.gameoverText.textContent = 'Lea pushed her body and energy way too far and collapsed. You must replay the chapter to keep her safe!';
+    } else {
+      els.gameoverTitle.textContent = 'LEA LOST ALL CONFIDENCE!';
+      els.gameoverText.textContent = 'Overwhelmed and doubting herself, Lea couldn’t keep going. You must replay the chapter and rebuild her confidence!';
+    }
+    if (!els.gameoverModal.open) els.gameoverModal.showModal();
   }
 
   function getRankTitle(count) {
@@ -152,20 +229,13 @@
   // --- Ambient Stage FX ---
   function renderFx(type) {
     els.stageFx.innerHTML = '';
-    if (!type || type === 'none') return;
-    const count = type === 'bubbles' ? 8 : 12;
+    if (!type || type === 'none' || type === 'bubbles') return;
+    const count = 10;
     for (let i = 0; i < count; i++) {
-      let node;
-      if (type === 'bubbles') {
-        node = document.createElement('img');
-        node.src = 'assets/fx_bubble.png';
-        node.className = 'fx-particle fx-bubble';
-      } else {
-        node = document.createElement('div');
-        node.className = `fx-particle ${type === 'snow' ? 'fx-snow' : 'fx-mote'}`;
-      }
+      const node = document.createElement('div');
+      node.className = `fx-particle ${type === 'snow' ? 'fx-snow' : 'fx-mote'}`;
       node.style.left = `${(i * 13 + 7) % 92}%`;
-      node.style.animationDuration = `${3.5 + (i % 4) * 1.1}s`;
+      node.style.animationDuration = `${4 + (i % 4) * 1.1}s`;
       node.style.animationDelay = `${(i % 5) * 0.6}s`;
       els.stageFx.appendChild(node);
     }
@@ -331,7 +401,42 @@
     if (choice.setFlags) {
       state.flags = { ...(state.flags || {}), ...choice.setFlags };
     }
+    if (choice.love || choice.boyLove || choice.setRel || choice.setBoyRel) {
+      state.love = { ...(state.love || {}) };
+      state.boyLove = { ...(state.boyLove || {}) };
+      state.leaRel = { ...(state.leaRel || {}) };
+      state.boyRel = { ...(state.boyRel || {}) };
+      const starts = (window.ROMANCE_DATA && window.ROMANCE_DATA.startingBoyLove) || {};
+      if (choice.love) {
+        for (const [boyId, pts] of Object.entries(choice.love)) {
+          state.love[boyId] = Math.max(0, Math.min(100, (state.love[boyId] || 0) + pts));
+          if (!choice.boyLove || choice.boyLove[boyId] === undefined) {
+            const curBoy = state.boyLove[boyId] !== undefined ? state.boyLove[boyId] : (starts[boyId] || 8);
+            state.boyLove[boyId] = Math.max(0, Math.min(100, curBoy + pts));
+          }
+        }
+      }
+      if (choice.boyLove) {
+        for (const [boyId, pts] of Object.entries(choice.boyLove)) {
+          const curBoy = state.boyLove[boyId] !== undefined ? state.boyLove[boyId] : (starts[boyId] || 8);
+          state.boyLove[boyId] = Math.max(0, Math.min(100, curBoy + pts));
+        }
+      }
+      if (choice.setRel) {
+        for (const [boyId, rel] of Object.entries(choice.setRel)) {
+          if (state.dating !== boyId) state.leaRel[boyId] = rel;
+        }
+      }
+      if (choice.setBoyRel) {
+        for (const [boyId, rel] of Object.entries(choice.setBoyRel)) {
+          if (state.dating !== boyId) state.boyRel[boyId] = rel;
+        }
+      }
+    }
     if (choice.achievement) unlockAchievement(choice.achievement);
+    if (choice.health || choice.confidence) {
+      if (applyVitalsDelta(choice.health || 0, choice.confidence || 0)) return;
+    }
 
     if (choice.action === 'open_bird') {
       openBirdModal();
@@ -347,6 +452,10 @@
     }
     if (choice.action === 'start_ch2') {
       startChapter2();
+      return;
+    }
+    if (choice.action === 'start_ch3') {
+      startChapter3();
       return;
     }
     const targetNext = resolveNextNode(choice);
@@ -384,9 +493,11 @@
     els.stageBg.src = node.bg;
     els.hudLocation.textContent = node.locationLabel || 'NATURE';
     if (els.marqueeKicker) {
-      els.marqueeKicker.textContent = node.chapter === 2
-        ? 'ANTIGRAVITY ARCADE • CHAPTER 2: FIRST DAY AT LINNET'
-        : 'ANTIGRAVITY ARCADE • CHAPTER 1: THE OPAL\'S AWAKENING';
+      els.marqueeKicker.textContent = node.chapter === 3
+        ? 'NATURE • CHAPTER 3: LUNCH, POWER STUDIES & PURPLE PETALS'
+        : node.chapter === 2
+          ? 'NATURE • CHAPTER 2: FIRST DAY AT LINNET'
+          : 'NATURE • CHAPTER 1: THE OPAL\'S AWAKENING';
     }
     renderFx(node.fx);
     renderStageCharacters(node.stage, node.speaker);
@@ -429,12 +540,24 @@
     els.dialogueMoodPill.classList.remove('hidden');
 
     updateHud();
+    if (node.health || node.confidence) {
+      if (applyVitalsDelta(node.health || 0, node.confidence || 0)) return;
+    }
     saveState();
+
+    // Subtle storyline shift when Lea is currently dating someone!
+    let finalDialogueText = node.text;
+    if (state.dating && node.datingText && node.datingText[state.dating]) {
+      finalDialogueText = `${node.text} ${node.datingText[state.dating]}`;
+    }
 
     const pitch = node.speaker && window.CHARACTERS[node.speaker]
       ? window.CHARACTERS[node.speaker].pitch
       : 430;
-    typeText(node.text, pitch);
+    typeText(finalDialogueText, pitch);
+
+    // Check if a boy on stage wants to spontaneously ask Lea out!
+    maybeTriggerBoyAsksLeaOut(node);
   }
 
   function advanceDialogue() {
@@ -516,11 +639,321 @@
       });
       els.birdMistingList.appendChild(btn);
     });
+
+    // Love Chart (auto-discovers every met character marked isLoveInterest: true!)
+    renderLoveChart();
   }
 
-  function openBirdModal() {
+  const REL_LABELS = {
+    enemy: 'Enemy',
+    acquaintance: 'Just Met',
+    friend: 'Friend',
+    close_friend: 'Close Friend',
+    crush: 'Crush',
+    big_crush: 'Big Crush',
+    dating: 'Boyfriend ♥',
+  };
+
+  function getBoyLovePoints(boyId) {
+    const starts = (window.ROMANCE_DATA && window.ROMANCE_DATA.startingBoyLove) || {};
+    if (state.boyLove && state.boyLove[boyId] !== undefined) return state.boyLove[boyId];
+    return starts[boyId] !== undefined ? starts[boyId] : 8;
+  }
+
+  function getLeaRelType(boyId) {
+    if (state.dating === boyId) return 'dating';
+    const starts = (window.ROMANCE_DATA && window.ROMANCE_DATA.startingLeaRel) || {};
+    if (state.leaRel && state.leaRel[boyId]) return state.leaRel[boyId];
+    return starts[boyId] || 'acquaintance';
+  }
+
+  function getBoyRelType(boyId) {
+    if (state.dating === boyId) return 'dating';
+    const starts = (window.ROMANCE_DATA && window.ROMANCE_DATA.startingBoyRel) || {};
+    if (state.boyRel && state.boyRel[boyId]) return state.boyRel[boyId];
+    return starts[boyId] || 'acquaintance';
+  }
+
+  function isCrushRel(relKey) {
+    return relKey === 'crush' || relKey === 'big_crush';
+  }
+
+  function getAskOutAcceptChance(leaPts, boyPts, leaRel, boyRel) {
+    if (boyRel === 'enemy') return 0;
+    // Very low chance if his bar is under 50!
+    if (boyPts < 50) {
+      const tiny = 1 + boyPts * 0.11 + (isCrushRel(boyRel) ? 2 : 0) + (leaPts >= 50 ? 1 : 0);
+      return Math.max(1, Math.min(8, Math.round(tiny)));
+    }
+    // 50+ climbs strongly, especially when his bar is Crush and Lea likes him too!
+    const crushBonus = isCrushRel(boyRel) ? 22 : 0;
+    const mutualBonus = isCrushRel(leaRel) ? 10 : 0;
+    const raw = 22 + crushBonus + mutualBonus + (boyPts - 50) * 0.75 + Math.max(0, leaPts) * 0.14;
+    return Math.max(15, Math.min(96, Math.round(raw)));
+  }
+
+  function getBoyAsksOutChance(leaPts, boyPts, leaRel, boyRel) {
+    if (boyRel === 'enemy') return 0;
+    // Very low chance if his bar is under 50 (0% below 30, only 1% from 30-49)!
+    if (boyPts < 30) return 0;
+    if (boyPts < 50) return isCrushRel(boyRel) ? 2 : 1;
+    // 50+ — much higher if his bar is Crush, and even higher if Lea's bar is also Crush!
+    if (!isCrushRel(boyRel)) return 3;
+    const mutualBonus = isCrushRel(leaRel) ? 8 : 0;
+    const raw = 6 + mutualBonus + (boyPts - 50) * 0.45 + Math.max(0, leaPts) * 0.08;
+    return Math.max(4, Math.min(38, Math.round(raw)));
+  }
+
+  function getBoyThought(boyId, tierKey) {
+    const allThoughts = (window.ROMANCE_DATA && window.ROMANCE_DATA.thoughts) || {};
+    const pack = allThoughts[boyId] || allThoughts._default || {};
+    return pack[tierKey] || pack.friend || '“Lea is pretty interesting.”';
+  }
+
+  function getAskOutLines(boyId) {
+    const all = (window.ROMANCE_DATA && window.ROMANCE_DATA.askOut) || {};
+    return all[boyId] || all._default || {
+      accept: '“Yes! I would love to go out with you, Lea.”',
+      decline: '“Maybe let’s get to know each other a bit better first?”',
+      boyAsksLea: '“Hey Lea… I really like you. Would you go out with me?”',
+    };
+  }
+
+  function handleBreakUp(boyId) {
+    const char = window.CHARACTERS[boyId];
+    if (!char || state.dating !== boyId) return;
+    window.ArcadeAudio.click();
+    state.dating = null;
+    state.leaRel = { ...(state.leaRel || {}), [boyId]: 'friend' };
+    state.boyRel = { ...(state.boyRel || {}), [boyId]: 'acquaintance' };
+    state.boyLove[boyId] = Math.max(0, getBoyLovePoints(boyId) - 12);
+    state.mood = 'sad';
+    const lines = getAskOutLines(boyId);
+    if (els.askoutBanner) {
+      els.askoutBanner.innerHTML = `<strong>💔 You broke up with ${char.name}.</strong><br>${lines.breakup || 'He nods quietly, looking hurt.'}`;
+      els.askoutBanner.classList.remove('hidden');
+    }
+    if (applyVitalsDelta(0, -8)) return;
+    saveState();
+    renderLoveChart();
+  }
+
+  function handleLeaAsksBoyOut(boyId) {
+    const char = window.CHARACTERS[boyId];
+    if (!char) return;
+    const leaPts = (state.love && state.love[boyId]) || 0;
+    const boyPts = getBoyLovePoints(boyId);
+    const leaRel = getLeaRelType(boyId);
+    const boyRel = getBoyRelType(boyId);
+    const chance = getAskOutAcceptChance(leaPts, boyPts, leaRel, boyRel);
+    const roll = Math.random() * 100;
+    const lines = getAskOutLines(boyId);
+    const previousPartner = state.dating && state.dating !== boyId ? state.dating : null;
+
+    const thinkWindow = boyPts >= 30 ? 18 : 8;
+    if (roll < chance) {
+      window.ArcadeAudio.fanfare();
+      let breakupNote = '';
+      if (previousPartner && window.CHARACTERS[previousPartner]) {
+        const exName = window.CHARACTERS[previousPartner].name;
+        state.leaRel = { ...(state.leaRel || {}), [previousPartner]: 'acquaintance' };
+        state.boyRel = { ...(state.boyRel || {}), [previousPartner]: 'enemy' };
+        state.boyLove[previousPartner] = Math.max(0, getBoyLovePoints(previousPartner) - 20);
+        breakupNote = `<em>(You broke up with ${exName} first—he looks heartbroken!)</em><br>`;
+      }
+      state.dating = boyId;
+      state.leaRel = { ...(state.leaRel || {}), [boyId]: 'dating' };
+      state.boyRel = { ...(state.boyRel || {}), [boyId]: 'dating' };
+      state.mood = 'in_love';
+      state.love[boyId] = Math.min(100, leaPts + 6);
+      state.boyLove[boyId] = Math.min(100, boyPts + 6);
+      if (els.askoutBanner) {
+        els.askoutBanner.innerHTML = `${breakupNote}<strong>♥ ${char.name} said YES! (${chance}% chance)</strong><br>${lines.accept}`;
+        els.askoutBanner.classList.remove('hidden');
+      }
+      if (applyVitalsDelta(0, 12)) return;
+    } else if (roll < chance + thinkWindow) {
+      window.ArcadeAudio.click();
+      state.mood = 'nervous';
+      if (els.askoutBanner) {
+        els.askoutBanner.innerHTML = `<strong>${char.name} wants to think about it… (${chance}% accept chance)</strong><br>${lines.thinkAboutIt || '“Can I think about it for a bit, Lea?”'}`;
+        els.askoutBanner.classList.remove('hidden');
+      }
+      if (applyVitalsDelta(0, 2)) return;
+    } else {
+      window.ArcadeAudio.click();
+      state.mood = 'embarrassed';
+      state.boyLove[boyId] = Math.max(0, boyPts - 2);
+      if (els.askoutBanner) {
+        els.askoutBanner.innerHTML = `<strong>Not quite yet… (${chance}% chance)</strong><br>${lines.decline}`;
+        els.askoutBanner.classList.remove('hidden');
+      }
+      if (applyVitalsDelta(0, -10)) return;
+    }
+    updateHud();
+    saveState();
+    renderLoveChart();
+  }
+
+  let pendingBoyAskerId = null;
+
+  function maybeTriggerBoyAsksLeaOut(node) {
+    if (!els.boyAsksModal || state.dating) return;
+    if (!node || !node.stage) return;
+    const stageIds = Array.isArray(node.stage)
+      ? node.stage.map((a) => a.id)
+      : Object.values(node.stage).map((v) => (typeof v === 'string' ? v : v && v.id));
+
+    state.askedByBoy = state.askedByBoy || {};
+    for (const boyId of stageIds) {
+      const c = window.CHARACTERS[boyId];
+      if (!c || !c.isLoveInterest || !state.met.includes(boyId)) continue;
+      if (state.askedByBoy[boyId]) continue;
+      const leaPts = (state.love && state.love[boyId]) || 0;
+      const boyPts = getBoyLovePoints(boyId);
+      const chance = getBoyAsksOutChance(leaPts, boyPts, getLeaRelType(boyId), getBoyRelType(boyId));
+      if (chance > 0 && Math.random() * 100 < chance) {
+        state.askedByBoy[boyId] = true;
+        saveState();
+        pendingBoyAskerId = boyId;
+        const lines = getAskOutLines(boyId);
+        els.boyAsksAvatar.src = c.img;
+        els.boyAsksTitle.textContent = `${c.name.toUpperCase()} WANTS TO ASK YOU OUT!`;
+        els.boyAsksSubtitle.textContent = `His feelings for you are growing strong…`;
+        els.boyAsksText.textContent = lines.boyAsksLea;
+        if (!els.boyAsksModal.open) els.boyAsksModal.showModal();
+        break;
+      }
+    }
+  }
+
+  function renderLoveChart() {
+    if (!els.loveChartList) return;
+    const loveMap = state.love || {};
+    const metBoys = Object.entries(window.CHARACTERS)
+      .filter(([id, c]) => c && c.isLoveInterest && state.met.includes(id))
+      .map(([id, c]) => ({
+        id,
+        char: c,
+        leaPts: loveMap[id] || 0,
+        boyPts: getBoyLovePoints(id),
+        isDating: state.dating === id,
+      }))
+      .sort((a, b) => (b.isDating ? 1 : 0) - (a.isDating ? 1 : 0) || b.leaPts - a.leaPts);
+
+    els.loveChartList.innerHTML = '';
+    if (metBoys.length === 0) {
+      if (els.loveChartSummary) {
+        els.loveChartSummary.textContent = 'You haven’t met any boys yet—keep playing and they’ll appear here automatically!';
+      }
+      return;
+    }
+
+    const maxLeaPts = Math.max(...metBoys.map((b) => b.leaPts));
+    const leaders = metBoys.filter((b) => b.leaPts === maxLeaPts && maxLeaPts > 0);
+    if (els.loveChartSummary) {
+      if (state.dating && window.CHARACTERS[state.dating]) {
+        els.loveChartSummary.textContent = `♥ Lea is currently dating ${window.CHARACTERS[state.dating].name}!`;
+      } else if (maxLeaPts <= 0) {
+        els.loveChartSummary.textContent = 'Make choices to see how Lea’s feelings—and each boy’s thoughts of her—evolve!';
+      } else if (leaders.length > 1) {
+        els.loveChartSummary.textContent = `It’s a tie between ${leaders.map((l) => l.char.name.split(' ')[0]).join(' & ')}!`;
+      } else {
+        els.loveChartSummary.textContent = `Lea currently likes ${leaders[0].char.name} the most!`;
+      }
+    }
+
+    const scaleMax = 100;
+    metBoys.forEach((entry) => {
+      const leaRelKey = getLeaRelType(entry.id);
+      const boyRelKey = getBoyRelType(entry.id);
+      const leaLabel = REL_LABELS[leaRelKey] || 'Friend';
+      const boyLabel = REL_LABELS[boyRelKey] || 'Friend';
+      const leaPct = Math.min(100, Math.round((Math.max(0, entry.leaPts) / scaleMax) * 100));
+      const boyPct = Math.min(100, Math.round((Math.max(0, entry.boyPts) / scaleMax) * 100));
+      const acceptChance = getAskOutAcceptChance(entry.leaPts, entry.boyPts, leaRelKey, boyRelKey);
+      const thought = getBoyThought(entry.id, boyRelKey);
+      const isLeader = entry.isDating || (maxLeaPts > 0 && entry.leaPts === maxLeaPts);
+
+      const card = document.createElement('div');
+      card.className = isLeader ? 'love-card is-leader' : 'love-card';
+      card.innerHTML = `
+        <img class="love-avatar" src="${entry.char.img}" alt="${entry.char.name}">
+        <div class="love-info">
+          <div class="love-top-row">
+            <span class="love-name">${entry.char.name}</span>
+            <span class="rel-pill rel-${leaRelKey}">${leaLabel}</span>
+          </div>
+
+          <div class="love-meter-row">
+            <span>Lea’s feelings</span>
+            <strong>${leaLabel} (${entry.leaPts}/100)</strong>
+          </div>
+          <div class="love-bar-track rel-${leaRelKey}"><div class="love-bar-fill rel-${leaRelKey}" style="width:${leaPct}%"></div></div>
+
+          <div class="love-meter-row">
+            <span>${entry.char.name.split(' ')[0]}’s feelings for Lea</span>
+            <strong>${boyLabel} (${entry.boyPts}/100)</strong>
+          </div>
+          <div class="love-bar-track rel-${boyRelKey}"><div class="love-bar-fill rel-${boyRelKey}" style="width:${boyPct}%"></div></div>
+
+          <div class="boy-thought-bubble">${thought}</div>
+
+          <div class="love-card-footer">
+            ${entry.isDating
+              ? `<button type="button" class="breakup-btn" data-breakup="${entry.id}">💔 BREAK UP</button>`
+              : (state.thinkingAbout && state.thinkingAbout[entry.id])
+                ? `<button type="button" class="askout-btn" data-answer-yes="${entry.id}">♥ SAY YES TO HIM</button>`
+                : `<button type="button" class="askout-btn" data-askout="${entry.id}">${state.dating ? '♥ ASK OUT (SWITCH)' : '♥ ASK OUT'}</button>`}
+            <span class="askout-chance">
+              ${entry.isDating ? 'Boyfriend & Girlfriend!' : (state.thinkingAbout && state.thinkingAbout[entry.id]) ? 'He asked you out — you’re thinking about it!' : `Accept chance: ${acceptChance}%`}
+            </span>
+          </div>
+        </div>
+      `;
+      const askBtn = card.querySelector('[data-askout]');
+      if (askBtn) {
+        askBtn.addEventListener('click', () => handleLeaAsksBoyOut(entry.id));
+      }
+      const answerYesBtn = card.querySelector('[data-answer-yes]');
+      if (answerYesBtn) {
+        answerYesBtn.addEventListener('click', () => {
+          window.ArcadeAudio.fanfare();
+          state.thinkingAbout[entry.id] = false;
+          state.dating = entry.id;
+          state.leaRel = { ...(state.leaRel || {}), [entry.id]: 'dating' };
+          state.boyRel = { ...(state.boyRel || {}), [entry.id]: 'dating' };
+          state.mood = 'in_love';
+          updateHud();
+          saveState();
+          renderLoveChart();
+        });
+      }
+      const breakupBtn = card.querySelector('.breakup-btn');
+      if (breakupBtn) {
+        breakupBtn.addEventListener('click', () => handleBreakUp(entry.id));
+      }
+      els.loveChartList.appendChild(card);
+    });
+  }
+
+  function selectBirdTab(target) {
+    document.querySelectorAll('.bird-tab').forEach((t) => {
+      const active = t.dataset.tab === target;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.bird-panel').forEach((panel) => {
+      const active = panel.id === `tab-${target}`;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+  }
+
+  function openBirdModal(initialTab = null) {
     window.ArcadeAudio.click();
     renderBirdModal();
+    if (initialTab) selectBirdTab(initialTab);
     if (!els.birdModal.open) els.birdModal.showModal();
   }
 
@@ -593,6 +1026,33 @@
     goToNode('ch2_start');
   }
 
+  function startChapter3() {
+    window.ArcadeAudio.click();
+    state = {
+      ...defaultState(),
+      nodeId: 'ch3_start',
+      mood: 'nervous',
+      score: 1000,
+      school: 'Linnet',
+      opalUnlocked: true,
+      achievements: [
+        'coming_to_nature',
+        'becoming_natural',
+        'power_1',
+        'power_2',
+        'power_3',
+        'becoming_tidal',
+        'becoming_elemental',
+        'unsurpassed_score',
+      ],
+      met: ['lea', 'marza', 'dawen', 'lezel', 'colper', 'inde', 'lotus_hamphley', 'lotus_depaitiea', 'lotus_gienza', 'lotus_rokunze', 'lotus_merabel', 'niesea', 'ylera', 'torrence', 'birkz', 'iezen', 'prof_carlevity', 'coach_semenaia', 'doctor_leazi'],
+      visitedLocations: ['normal_home', 'tersen_mansion', 'bloom', 'inde_hall', 'testing', 'plaza', 'bedroom', 'mist_house', 'linnet_hall', 'energincia', 'synergy_gym', 'infirmary'],
+    };
+    saveState();
+    els.titleOverlay.classList.add('hidden');
+    goToNode('ch3_start');
+  }
+
   function continueSavedGame() {
     const saved = loadSavedState();
     if (!saved) {
@@ -608,6 +1068,7 @@
   // --- Event Listeners ---
   els.btnNewGame.addEventListener('click', startNewGame);
   if (els.btnPlayCh2) els.btnPlayCh2.addEventListener('click', startChapter2);
+  if (els.btnPlayCh3) els.btnPlayCh3.addEventListener('click', startChapter3);
   els.btnContinue.addEventListener('click', continueSavedGame);
   els.dialogueClickArea.addEventListener('click', advanceDialogue);
 
@@ -648,7 +1109,67 @@
     if (nextVal) window.ArcadeAudio.click();
   });
 
-  els.btnBird.addEventListener('click', openBirdModal);
+  els.btnBird.addEventListener('click', () => openBirdModal('achievements'));
+  if (els.btnLoveChart) els.btnLoveChart.addEventListener('click', () => {
+    if (els.askoutBanner) els.askoutBanner.classList.add('hidden');
+    openBirdModal('love');
+  });
+  if (els.btnBoyAsksYes) {
+    els.btnBoyAsksYes.addEventListener('click', () => {
+      if (pendingBoyAskerId) {
+        window.ArcadeAudio.fanfare();
+        state.dating = pendingBoyAskerId;
+        state.mood = 'in_love';
+        state.love[pendingBoyAskerId] = Math.min(25, ((state.love && state.love[pendingBoyAskerId]) || 0) + 3);
+        state.boyLove[pendingBoyAskerId] = Math.min(25, getBoyLovePoints(pendingBoyAskerId) + 3);
+        updateHud();
+        saveState();
+      }
+      els.boyAsksModal.close();
+      openBirdModal('love');
+    });
+  }
+  if (els.btnBoyAsksThink) {
+    els.btnBoyAsksThink.addEventListener('click', () => {
+      window.ArcadeAudio.click();
+      if (pendingBoyAskerId) {
+        state.thinkingAbout = { ...(state.thinkingAbout || {}), [pendingBoyAskerId]: true };
+        state.mood = 'nervous';
+        updateHud();
+        saveState();
+      }
+      els.boyAsksModal.close();
+    });
+  }
+  if (els.btnBoyAsksNo) {
+    els.btnBoyAsksNo.addEventListener('click', () => {
+      window.ArcadeAudio.click();
+      if (pendingBoyAskerId) {
+        state.boyLove[pendingBoyAskerId] = Math.max(-10, getBoyLovePoints(pendingBoyAskerId) - 2);
+        saveState();
+      }
+      els.boyAsksModal.close();
+    });
+  }
+  if (els.btnGameoverReplayCh) {
+    els.btnGameoverReplayCh.addEventListener('click', () => {
+      const curNode = window.STORY_CH1[state.nodeId];
+      const ch = curNode && curNode.chapter ? curNode.chapter : 1;
+      els.gameoverModal.close();
+      if (ch === 3) startChapter3();
+      else if (ch === 2) startChapter2();
+      else startNewGame();
+    });
+  }
+  if (els.btnGameoverRestart) {
+    els.btnGameoverRestart.addEventListener('click', () => {
+      els.gameoverModal.close();
+      startNewGame();
+    });
+  }
+  if (els.gameoverModal) {
+    els.gameoverModal.addEventListener('cancel', (e) => e.preventDefault());
+  }
   els.btnCloseBird.addEventListener('click', () => els.birdModal.close());
   els.birdModal.addEventListener('click', (e) => {
     if (e.target === els.birdModal) els.birdModal.close();
@@ -669,17 +1190,7 @@
   document.querySelectorAll('.bird-tab').forEach((tabBtn) => {
     tabBtn.addEventListener('click', () => {
       window.ArcadeAudio.click();
-      const target = tabBtn.dataset.tab;
-      document.querySelectorAll('.bird-tab').forEach((t) => {
-        const active = t === tabBtn;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.bird-panel').forEach((panel) => {
-        const active = panel.id === `tab-${target}`;
-        panel.classList.toggle('active', active);
-        panel.hidden = !active;
-      });
+      selectBirdTab(tabBtn.dataset.tab);
     });
   });
 
