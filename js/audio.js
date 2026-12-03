@@ -57,6 +57,10 @@ window.ArcadeAudio = (() => {
       tone(95, 0.25, 'sawtooth', 0.07);
       tone(72, 0.25, 'sawtooth', 0.06, 0.12);
     },
+    chime() {
+      tone(587.33, 0.09, 'sine', 0.06);
+      tone(880, 0.14, 'triangle', 0.06, 0.07);
+    },
     fanfare() {
       const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((n, idx) => tone(n, 0.16, 'triangle', 0.07, idx * 0.09));

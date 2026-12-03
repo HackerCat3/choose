@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nature: The Opal's Awakening — Arcade CYOA</title>
-  <link rel="stylesheet" href="styles.css?v=stats1">
+  <link rel="stylesheet" href="styles.css?v=wardrobe2">
 </head>
 <body>
   <!-- Inline SVG Filters for Lea's 12-Color Mood Hair (100% file:// & http:// safe, preserves pixel shading) -->
@@ -101,16 +101,28 @@
               <div class="title-badge">PIXEL CHOOSE-YOUR-OWN-ADVENTURE</div>
               <h2 class="title-logo">NATURE</h2>
               <p class="title-sub">Chapter 1: The Opal's Awakening</p>
-              <div class="title-preview-rig">
+              <div class="title-preview-rig" id="title-preview-rig">
                 <div class="lea-rig" id="title-lea-rig" data-mood="happy" data-filter="title">
                   <img class="lea-layer lea-hair-img lea-hair-title" src="assets/lea_hair_mask.png" alt="">
                   <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
                   <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="">
                 </div>
+                <img class="title-other-sprite hidden" id="title-other-sprite" src="assets/torrence.png" alt="Selected character">
+                <div class="outfit-overlay-layer" id="title-outfit-overlay" aria-hidden="true"></div>
               </div>
-              <p class="title-tagline">
+              <div class="char-sampler-wrap">
+                <div class="char-sampler-header">
+                  <span class="char-sampler-title">STEP 1: CHOOSE YOUR CHARACTER</span>
+                  <span class="char-sampler-meta" id="char-sampler-meta">Lea Tersen • Bubbling / Water / Opal</span>
+                </div>
+                <div class="char-sampler-grid" id="char-sampler-grid" role="radiogroup" aria-label="Choose your character"></div>
+                <button type="button" class="arcade-btn wardrobe-cta-btn" id="btn-open-wardrobe-title">
+                  ✦ STEP 2: DRESS YOUR CHARACTER (CAPES, TUNICS, DRESSES, BOOTS &amp; MORE)
+                </button>
+              </div>
+              <p class="title-tagline" id="title-tagline">
                 Thirteen years in the Normal Land. One opalescent secret.<br>
-                Every choice shifts Lea's mood—and her destiny.
+                Pick your character, style their outfit, and jump into Nature!
               </p>
               <div class="title-actions">
                 <button type="button" class="arcade-btn primary" id="btn-new-game">
@@ -121,6 +133,15 @@
                 </button>
                 <button type="button" class="arcade-btn primary" id="btn-play-ch3">
                   ▶ CHAPTER 3
+                </button>
+                <button type="button" class="arcade-btn primary" id="btn-play-ch4">
+                  ▶ CHAPTER 4
+                </button>
+                <button type="button" class="arcade-btn primary" id="btn-play-ch5">
+                  ▶ CHAPTER 5
+                </button>
+                <button type="button" class="arcade-btn primary" id="btn-play-ch6">
+                  ▶ CHAPTER 6
                 </button>
                 <button type="button" class="arcade-btn secondary hidden" id="btn-continue">
                   ↻ CONTINUE
@@ -160,8 +181,9 @@
 
           <!-- Dialogue & Choices Box -->
           <div class="dialogue-panel" id="dialogue-panel">
+            <div class="romance-cue-banner hidden" id="romance-cue-banner" aria-live="polite"></div>
             <div class="speaker-row">
-              <div class="speaker-tag hidden" id="speaker-tag">LEA</div>
+              <div class="speaker-tag hidden" id="speaker-tag">YOU (LEA)</div>
               <div class="mood-pill hidden" id="dialogue-mood-pill"></div>
             </div>
             <div class="dialogue-text-wrap" id="dialogue-click-area" tabindex="0" role="button" aria-label="Advance dialogue">
@@ -183,11 +205,20 @@
           <span id="deck-hint">Press SPACE or click text to continue</span>
         </div>
         <div class="deck-actions">
-          <button type="button" class="deck-btn love-deck-btn" id="btn-love-chart" title="See who Lea likes most so far">
-            ♥ LOVE CHART
+          <button type="button" class="deck-btn call-deck-btn" id="btn-bird-call" title="Call someone on your Crystal Bird">
+            📞 BIRD CALL
+          </button>
+          <button type="button" class="deck-btn love-deck-btn" id="btn-love-chart" title="View Lea's Relationships">
+            ♥ RELATIONSHIPS
+          </button>
+          <button type="button" class="deck-btn wardrobe-deck-btn" id="btn-wardrobe" title="Switch Character & Dress Up">
+            ✦ WARDROBE
           </button>
           <button type="button" class="deck-btn" id="btn-mood-demo" title="Preview Lea's 12 Mood Hair Colors">
             MOOD MIRROR
+          </button>
+          <button type="button" class="deck-btn" id="btn-dev-cheat" title="Developer Relationship Cheat Tool">
+            ⚙ DEV
           </button>
           <button type="button" class="deck-btn" id="btn-restart" title="Restart Chapter 1">
             RESET
@@ -222,7 +253,10 @@
           ☁ MISTING MAP
         </button>
         <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="love">
-          ♥ LOVE CHART
+          ♥ RELATIONSHIPS
+        </button>
+        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="call">
+          📞 CALL
         </button>
       </nav>
 
@@ -254,11 +288,86 @@
           <div class="misting-grid" id="bird-misting-list"></div>
         </section>
 
-        <!-- Tab 4: Love Chart (Dynamic Boys Affection Meter) -->
+        <!-- Tab 4: Relationships (Recurring Characters Organized by Filter Pills) -->
         <section class="bird-panel" id="tab-love" role="tabpanel" hidden>
-          <p class="panel-intro" id="love-chart-summary">Who does Lea like most so far? New boys appear here automatically as you meet them!</p>
+          <p class="panel-intro" id="love-chart-summary">Track Lea’s relationships with recurring people across Nature.</p>
+          <div class="rel-filter-bar" id="rel-filter-bar" role="group" aria-label="Filter relationships">
+            <button type="button" class="rel-filter-btn active" data-rel-filter="all">All</button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="boy">♥ Boys</button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="girl">✦ Girls</button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="family">✿ Family</button>
+            <button type="button" class="rel-filter-btn" data-rel-filter="pair">🔍 Any Two</button>
+          </div>
+          <div class="pair-lookup-panel hidden" id="pair-lookup-panel">
+            <p class="panel-intro">Type any two names in Nature to see how they feel about each other!</p>
+            <form class="pair-lookup-form" id="pair-lookup-form">
+              <input type="text" id="pair-name-a" class="dev-input pair-input" list="pair-char-datalist" placeholder="First name (e.g. Torrence)" autocomplete="off">
+              <span class="pair-and" aria-hidden="true">↔</span>
+              <input type="text" id="pair-name-b" class="dev-input pair-input" list="pair-char-datalist" placeholder="Second name (e.g. Iezen)" autocomplete="off">
+              <button type="submit" class="arcade-btn primary pair-check-btn">Check</button>
+              <datalist id="pair-char-datalist"></datalist>
+            </form>
+            <div class="pair-quick-chips" id="pair-quick-chips">
+              <button type="button" class="call-chip" data-pair-a="Torrence" data-pair-b="Iezen">Torrence &amp; Iezen</button>
+              <button type="button" class="call-chip" data-pair-a="Birkz" data-pair-b="Ylera">Birkz &amp; Ylera</button>
+              <button type="button" class="call-chip" data-pair-a="Torrence" data-pair-b="Birkz">Torrence &amp; Birkz</button>
+              <button type="button" class="call-chip" data-pair-a="Torrence" data-pair-b="Ylera">Torrence &amp; Ylera</button>
+              <button type="button" class="call-chip" data-pair-a="Lea" data-pair-b="Torrence">Lea &amp; Torrence</button>
+            </div>
+            <div class="pair-lookup-result" id="pair-lookup-result" aria-live="polite"></div>
+          </div>
           <div class="askout-banner hidden" id="askout-banner" role="status" aria-live="polite"></div>
+          <div class="linnet-couples-box hidden" id="linnet-couples-box" aria-live="polite"></div>
           <div class="love-chart-list" id="love-chart-list"></div>
+        </section>
+
+        <!-- Tab 5: Crystal Bird Live Call (In-Browser LLM!) -->
+        <section class="bird-panel" id="tab-call" role="tabpanel" hidden>
+          <div class="call-top-bar">
+            <label class="call-picker-wrap">
+              <span class="call-picker-label">Call on Bird:</span>
+              <select id="call-char-select" class="dev-input call-select"></select>
+            </label>
+            <div class="call-llm-controls">
+              <select id="call-model-select" class="dev-input call-model-select" title="In-browser LLM model">
+                <option value="Llama-3.2-1B-Instruct-q4f32_1-MLC">Llama 3.2 1B (Best Teen Chat)</option>
+                <option value="Qwen2.5-1.5B-Instruct-q4f32_1-MLC">Qwen2.5 1.5B (Smart Roleplay)</option>
+                <option value="Qwen2.5-0.5B-Instruct-q4f32_1-MLC">Qwen2.5 0.5B (Lightest)</option>
+              </select>
+              <button type="button" class="arcade-btn secondary call-load-btn" id="btn-call-load-llm">
+                ⚡ Load Browser LLM
+              </button>
+            </div>
+          </div>
+
+          <div class="call-llm-status" id="call-llm-status">
+            <span class="call-status-dot" id="call-status-dot"></span>
+            <span id="call-status-text">Checking in-browser AI…</span>
+          </div>
+
+          <div class="call-contact-card" id="call-contact-card">
+            <img id="call-contact-avatar" src="assets/torrence.png" alt="" class="call-avatar">
+            <div class="call-contact-info">
+              <div class="call-contact-name" id="call-contact-name">Torrence Ioe</div>
+              <div class="call-contact-rels" id="call-contact-rels">Lea → Torrence: Crush • Torrence → Lea: Friend</div>
+            </div>
+            <button type="button" class="deck-btn call-clear-btn" id="btn-call-clear" title="Clear this call conversation">
+              Clear
+            </button>
+          </div>
+
+          <div class="call-messages" id="call-messages" aria-live="polite"></div>
+
+          <div class="call-quick-chips" id="call-quick-chips">
+            <button type="button" class="call-chip" data-msg="Hey! What are you up to right now?">Hey! What are you up to?</button>
+            <button type="button" class="call-chip" data-msg="Have you heard anything new about the Techies or Jezzy?">Any news on the Techies?</button>
+            <button type="button" class="call-chip" data-msg="Be honest... what do you really think of me?">What do you think of me?</button>
+          </div>
+
+          <form class="call-input-row" id="call-form">
+            <input type="text" id="call-input" class="dev-input call-input" placeholder="Type what you want to say on your Crystal Bird…" autocomplete="off" maxlength="260">
+            <button type="submit" class="arcade-btn primary call-send-btn" id="btn-call-send">Send</button>
+          </form>
         </section>
       </div>
     </div>
@@ -314,6 +423,29 @@
     </div>
   </dialog>
 
+  <!-- Boy Breaks Up With Lea Popup (<dialog>) -->
+  <dialog class="bird-dialog breakup-dialog" id="boy-breakup-modal" aria-labelledby="boy-breakup-title">
+    <div class="bird-shell">
+      <header class="bird-header breakup-header">
+        <div class="bird-title-group">
+          <img id="boy-breakup-avatar" src="assets/torrence.png" alt="" class="bird-header-icon">
+          <div>
+            <h2 id="boy-breakup-title">💔 WE NEED TO TALK…</h2>
+            <p class="bird-subtitle" id="boy-breakup-subtitle">Heartbreak at Linnet</p>
+          </div>
+        </div>
+      </header>
+      <div class="bird-body">
+        <p class="boy-asks-text" id="boy-breakup-text"></p>
+        <div class="boy-asks-actions">
+          <button type="button" class="arcade-btn primary" id="btn-boy-breakup-friends">Try to stay friends</button>
+          <button type="button" class="arcade-btn secondary" id="btn-boy-breakup-understand">I understand…</button>
+          <button type="button" class="arcade-btn secondary" id="btn-boy-breakup-angry">Walk away hurt</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Game Over / Forced Replay Modal (<dialog>) -->
   <dialog class="bird-dialog gameover-dialog" id="gameover-modal" aria-labelledby="gameover-title">
     <div class="bird-shell">
@@ -335,12 +467,148 @@
     </div>
   </dialog>
 
-  <script src="js/moods.js?v=stats3"></script>
-  <script src="js/audio.js?v=stats3"></script>
-  <script src="js/romance-dialogue.js?v=stats3"></script>
-  <script src="js/story-ch1.js?v=stats3"></script>
-  <script src="js/story-ch2.js?v=stats3"></script>
-  <script src="js/story-ch3.js?v=stats3"></script>
-  <script src="js/engine.js?v=stats3"></script>
+  <!-- Developer Cheat Modal (<dialog>) -->
+  <dialog class="bird-dialog dev-dialog" id="dev-modal" aria-labelledby="dev-modal-title">
+    <div class="bird-shell">
+      <header class="bird-header">
+        <div class="bird-title-group">
+          <div>
+            <h2 id="dev-modal-title">⚙ DEVELOPER CHEAT — RELATIONSHIPS</h2>
+            <p class="bird-subtitle">Adjust anyone’s feelings, relationship type, or jump to max chapter score</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-dev" aria-label="Close Developer Cheat">✕</button>
+      </header>
+      <div class="bird-body dev-body">
+        <label class="dev-field">
+          <span>Character</span>
+          <select id="dev-char-select" class="dev-input"></select>
+        </label>
+
+        <div class="dev-grid">
+          <div class="dev-box">
+            <label class="dev-field">
+              <span>Lea’s feelings: <strong id="dev-lea-val">0</strong>/100</span>
+              <input type="range" id="dev-lea-range" min="0" max="100" value="0">
+            </label>
+            <label class="dev-field">
+              <span>Lea’s relationship type</span>
+              <select id="dev-lea-rel" class="dev-input"></select>
+            </label>
+          </div>
+
+          <div class="dev-box">
+            <label class="dev-field">
+              <span id="dev-other-label">Their feelings for Lea: <strong id="dev-other-val">0</strong>/100</span>
+              <input type="range" id="dev-other-range" min="0" max="100" value="0">
+            </label>
+            <label class="dev-field">
+              <span>Their relationship type</span>
+              <select id="dev-other-rel" class="dev-input"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="dev-actions">
+          <button type="button" class="arcade-btn primary" id="btn-dev-apply">✓ Apply Changes</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-max-ch">★ Do highest possible based on chapters for Torrence</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-full-vitals">♥ Max Health & Confidence</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-boy-breakup">💔 Trigger Boy Breakup</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-npc-date">💞 Start Another Boy Dating</button>
+        </div>
+        <p class="dev-status" id="dev-status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Character Sampler & Pixel-Art Wardrobe Dress-Up Studio (<dialog>) -->
+  <dialog class="bird-dialog wardrobe-dialog" id="wardrobe-modal" aria-labelledby="wardrobe-modal-title">
+    <div class="bird-shell wardrobe-shell">
+      <header class="bird-header">
+        <div class="bird-title-group">
+          <img src="assets/item_pendant_opal.png" alt="" class="bird-header-icon">
+          <div>
+            <h2 id="wardrobe-modal-title">PIXEL-ART WARDROBE STUDIO</h2>
+            <p class="bird-subtitle" id="wardrobe-subtitle">Dress up your character with capes, tunics, dresses, jerkins, cuffed shirts, boots &amp; heels!</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-wardrobe" aria-label="Close Wardrobe Studio">✕</button>
+      </header>
+
+      <div class="wardrobe-body">
+        <div class="wardrobe-char-strip" id="wardrobe-char-strip" role="group" aria-label="Switch character"></div>
+
+        <div class="wardrobe-layout">
+          <div class="wardrobe-stage-card">
+            <div class="wardrobe-preview-stage" id="wardrobe-preview-stage">
+              <div class="lea-rig wardrobe-lea-rig" id="wardrobe-lea-rig" data-mood="happy" data-filter="mirror">
+                <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="">
+                <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
+                <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="">
+              </div>
+              <img class="wardrobe-other-sprite hidden" id="wardrobe-other-sprite" src="assets/torrence.png" alt="Character preview">
+              <div class="outfit-overlay-layer" id="wardrobe-outfit-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="wardrobe-char-badge" id="wardrobe-char-badge">
+              <strong id="wardrobe-char-name">Lea Tersen</strong>
+              <span id="wardrobe-char-power">Bubbling • Water • Opal</span>
+            </div>
+            <div class="wardrobe-preview-actions">
+              <button type="button" class="deck-btn" id="btn-wardrobe-random">🎲 Randomize</button>
+              <button type="button" class="deck-btn" id="btn-wardrobe-reset">↺ Default</button>
+            </div>
+          </div>
+
+          <div class="wardrobe-controls">
+            <div class="wardrobe-group">
+              <h3 class="wardrobe-group-title">CAPES &amp; CLOAKS</h3>
+              <div class="wardrobe-pill-grid" id="wardrobe-capes"></div>
+            </div>
+            <div class="wardrobe-group">
+              <h3 class="wardrobe-group-title">TUNICS, DRESSES, JERKINS &amp; SHIRTS</h3>
+              <div class="wardrobe-pill-grid" id="wardrobe-tops"></div>
+            </div>
+            <div class="wardrobe-group">
+              <h3 class="wardrobe-group-title">BOOTS, HEELS &amp; FOOTWEAR</h3>
+              <div class="wardrobe-pill-grid" id="wardrobe-shoes"></div>
+            </div>
+            <div class="wardrobe-group">
+              <h3 class="wardrobe-group-title">ACCESSORIES</h3>
+              <div class="wardrobe-pill-grid" id="wardrobe-accessories"></div>
+            </div>
+            <div class="wardrobe-group">
+              <h3 class="wardrobe-group-title">OUTFIT COLOR PALETTE</h3>
+              <div class="wardrobe-palette-row" id="wardrobe-palettes"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wardrobe-footer">
+          <button type="button" class="arcade-btn primary wardrobe-confirm-btn" id="btn-wardrobe-confirm">
+            ▶ START ADVENTURE AS LEA
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/moods.js?v=pov1"></script>
+  <script src="js/audio.js?v=pov1"></script>
+  <script src="js/romance-dialogue.js?v=pov1"></script>
+  <script src="js/wardrobe.js?v=wardrobe2"></script>
+  <script src="js/story-ch1.js?v=pov1"></script>
+  <script src="js/story-ch2.js?v=pov1"></script>
+  <script src="js/story-ch3.js?v=pov1"></script>
+  <script src="js/story-ch4.js?v=pov1"></script>
+  <script src="js/story-ch5.js?v=pov1"></script>
+  <script src="js/story-ch6.js?v=pov1"></script>
+  <script src="js/story-pov.js?v=pov2"></script>
+  <script src="js/pov-torrence.js?v=pov2"></script>
+  <script src="js/pov-birkz.js?v=pov2"></script>
+  <script src="js/pov-weliem.js?v=pov2"></script>
+  <script src="js/pov-ylera.js?v=pov2"></script>
+  <script src="js/pov-iezen.js?v=pov2"></script>
+  <script src="js/engine.js?v=pov4"></script>
+  <script type="module" src="js/bird-call.js?v=pov2"></script>
 </body>
 </html>

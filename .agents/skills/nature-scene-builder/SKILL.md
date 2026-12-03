@@ -34,10 +34,10 @@ so characters sit, stand, hug, cast powers, and interact naturally inside rich e
 3. **Run the Mandatory Style-Drift Audit** (from `style-bible.md`):
    - Inspect every generated scene with `read_file` alongside `resources/lea_style_ref.png`.
    - Reject and regenerate any scene that drifts into Western comic faces, realistic noses, thin delicate lines, or soft painterly/airbrushed lighting.
-4. **Pixelate each approved CG to 480×360** using [SpritePixelator.cs](../../sprite-pixelator/scripts/SpritePixelator.cs):
+4. **Pixelate each approved CG to 240×180** (chunky, unmistakable retro SNES/GBA pixel art that stays razor-sharp when scaled up in the arcade CRT viewport with `image-rendering: pixelated;`) using [SpritePixelator.cs](../../sprite-pixelator/scripts/SpritePixelator.cs):
    ```powershell
    Add-Type -Path '.\.agents\skills\sprite-pixelator\scripts\SpritePixelator.cs' -ReferencedAssemblies System.Drawing
-   [SpritePixelator]::PixelateBackground($rawSceneJpg, 'assets\scene_ch<N>_<name>.png', 480, 360)
+   [SpritePixelator]::PixelateBackground($rawSceneJpg, 'assets\scene_ch<N>_<name>.png', 240, 180)
    ```
 5. **Scene-to-Picture Accuracy Rule (CRITICAL)**:
    - **NEVER blindly bulk-replace a location background with a character-filled CG** across unrelated beats!
