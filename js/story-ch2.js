@@ -188,6 +188,16 @@ Object.assign(window.STORY_CH1, {
         love: { torrence: 1 },
         next: 'ch2_torrence_react_laugh',
       },
+      {
+        label: 'Blush and smile right back—“Okay, you’re kinda cute too, Torrence.”',
+        minRomance: 8,
+        mood: 'in_love',
+        trait: 'bold',
+        love: { torrence: 6 },
+        boyLove: { torrence: 5 },
+        setRel: { torrence: 'crush' },
+        next: 'ch2_torrence_react_laugh',
+      },
     ],
   },
   ch2_torrence_react_calm: {

@@ -2838,3 +2838,81 @@ img {
   padding: 11px 16px !important;
   font-size: 13px !important;
 }
+
+/* =========================================================
+   ROMANCE LEVEL (0-10) SELECTOR ON TITLE SCREEN
+   ========================================================= */
+.romance-level-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(244, 114, 182, 0.4);
+}
+:root[data-theme="light"] .romance-level-box {
+  background: #fff1f2;
+  border-color: #fda4af;
+}
+
+.romance-level-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.romance-level-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ec4899, #f43f5e);
+}
+
+.romance-level-slider {
+  width: 100%;
+  accent-color: #ec4899;
+  cursor: pointer;
+}
+
+.romance-level-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+:root[data-theme="light"] .romance-level-ticks { color: #9f1239; }
+
+/* Full Romance (9-10/10) Quick Romantic Actions Bar */
+.romance-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 0 2px;
+}
+
+.rom-quick-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #f472b6;
+  background: linear-gradient(90deg, rgba(219, 39, 119, 0.85), rgba(244, 63, 94, 0.85));
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.rom-quick-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+:root[data-theme="light"] .rom-quick-btn {
+  background: linear-gradient(90deg, #ec4899, #f43f5e);
+  border-color: #be185d;
+  color: #ffffff;
+}

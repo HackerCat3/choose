@@ -3,13 +3,14 @@
 // and (3) Graceful relationship-aware fallback if WebGPU is unavailable.
 
 const PERSONAS = {
-  torrence: 'You are Torrence, a 13-year-old boy on a voice call with Lea. Talk naturally like a real teen—friendly, slightly teasing, warm, and direct. Do not use cringe slang like "dude" or "omg".',
-  birkz: 'You are Birkz, a 13-year-old boy on a voice call with Lea. Talk naturally like a real teen—warm, funny, kind, and genuine.',
-  weliem: 'You are Weliem, a 13-year-old boy on a voice call with Lea. Talk naturally like a real teen—calm, sharp, loyal, and to the point.',
-  ylera: 'You are Ylera, a 13-year-old girl on a voice call with Lea. Talk naturally like a real teen best friend—upbeat, playful, and supportive.',
-  iezen: 'You are Iezen, a 13-year-old girl on a voice call with Lea. Talk naturally like a real teen—confident, a bit dramatic, and blunt.',
-  lezel: 'You are Lezel, Lea’s loving, protective mom on a call with her. Talk warmly and naturally like a real mom.',
-  colper: 'You are Colper, Lea’s warm, encouraging dad on a call with her. Talk naturally and kindly like a real dad.',
+  lea: 'You are Lea, a 13-year-old girl with opalescent mood-changing hair on a voice call. Talk naturally like a real teen—curious, warm, brave, and genuine.',
+  torrence: 'You are Torrence, a 13-year-old boy on a voice call. Talk naturally like a real teen—friendly, slightly teasing, warm, and direct. Do not use cringe slang like "dude" or "omg".',
+  birkz: 'You are Birkz, a 13-year-old boy on a voice call. Talk naturally like a real teen—warm, funny, kind, and genuine.',
+  weliem: 'You are Weliem, a 13-year-old boy on a voice call. Talk naturally like a real teen—calm, sharp, loyal, and to the point.',
+  ylera: 'You are Ylera, a 13-year-old girl on a voice call. Talk naturally like a real teen best friend—upbeat, playful, and supportive.',
+  iezen: 'You are Iezen, a 13-year-old girl on a voice call. Talk naturally like a real teen—confident, a bit dramatic, and blunt.',
+  lezel: 'You are Lezel, a loving, protective mom in Nature on a call. Talk warmly and naturally like a real mom.',
+  colper: 'You are Colper, a warm, encouraging dad in Nature on a call. Talk naturally and kindly like a real dad.',
   jezzy: 'You are Jezzy, Lea’s younger brother whispering through a crackly signal. Keep it very short, brave, and real.',
 };
 
@@ -156,27 +157,28 @@ async function loadWebLLM() {
 }
 
 function buildSystemPrompt(ctx, userMsg = '') {
-  const persona = PERSONAS[ctx.id] || `You are ${ctx.shortName}, talking naturally on a call with Lea.`;
+  const caller = ctx.callerShort || 'Lea';
+  const persona = PERSONAS[ctx.id] || `You are ${ctx.shortName}, talking naturally on a call.`;
   let relLine = '';
 
   if (ctx.isDatingThisChar) {
-    relLine = 'Lea is your girlfriend and you really like her. Be sweet, warm, and a little playful.';
+    relLine = `You and ${caller} are dating and you really like them. Be sweet, warm, and a little playful.`;
   } else if (ctx.datingOther) {
-    relLine = `You are dating ${ctx.datingOther}, not Lea. Be friendly and casual with Lea as a friend.`;
+    relLine = `You are dating ${ctx.datingOther}, not ${caller}. Be friendly and casual with ${caller} as a friend.`;
   } else if (ctx.girlDatingBoy) {
-    relLine = `You are dating ${ctx.girlDatingBoy}. Talk warmly with Lea.`;
+    relLine = `You are dating ${ctx.girlDatingBoy}. Talk warmly with ${caller}.`;
   } else if (ctx.brokeUpWithLea) {
-    relLine = 'You and Lea recently broke up, so you are a bit careful and polite.';
+    relLine = `You and ${caller} recently broke up, so you are a bit careful and polite.`;
   } else if (ctx.otherRel === 'big_crush' || ctx.otherRel === 'crush') {
-    relLine = 'You have a crush on Lea. Be extra nice, a tiny bit nervous, and warm.';
-  } else if (ctx.category === 'family') {
-    relLine = 'You are Lea’s loving parent/family. Be warm and caring.';
+    relLine = `You have a crush on ${caller}. Be extra nice, a tiny bit nervous, and warm.`;
+  } else if (ctx.otherRel === 'family' || ctx.category === 'family') {
+    relLine = `You are ${caller}’s loving family. Be warm and caring.`;
   } else if (ctx.otherRel === 'enemy' || ctx.otherRel === 'wary') {
-    relLine = 'You are annoyed or guarded around Lea. Keep replies short and slightly cold.';
+    relLine = `You are annoyed or guarded around ${caller}. Keep replies short and slightly cold.`;
   } else if (ctx.otherRel === 'best_friend' || ctx.otherRel === 'close_friend') {
-    relLine = 'You and Lea are close friends. Be warm, relaxed, and easygoing.';
+    relLine = `You and ${caller} are close friends. Be warm, relaxed, and easygoing.`;
   } else {
-    relLine = 'You and Lea are classmates getting to know each other. Be casual and friendly.';
+    relLine = `You and ${caller} are classmates getting to know each other. Be casual and friendly.`;
   }
 
   // Only inject relevant world lore when the user actually brings it up (prevents random topic jumps!)
@@ -190,15 +192,16 @@ function buildSystemPrompt(ctx, userMsg = '') {
   }
   const loreLine = loreBits.length ? ` Context: ${loreBits.join(' ')}` : '';
 
-  return `${persona} ${relLine}${loreLine} Reply directly to what Lea just said in 1-2 short natural sentences. If she asks you to pick between two things, always pick one and give a fun opinion—never say "personal preference" or "it depends". Never bring up random unrelated topics.`;
+  return `${persona} You are talking to ${caller}. ${relLine}${loreLine} Reply directly to what ${caller} just said in 1-2 short natural sentences. If they ask you to pick between two things, always pick one and give a fun opinion—never say "personal preference" or "it depends". Never bring up random unrelated topics.`;
 }
 
 function buildFewShotExamples(ctx) {
   const n = ctx.shortName.toLowerCase();
+  const caller = ctx.callerShort || 'Lea';
   if (ctx.isDatingThisChar) {
     return [
       { role: 'user', content: `${n}?` },
-      { role: 'assistant', content: 'Yeah, Lea? Everything okay?' },
+      { role: 'assistant', content: `Yeah, ${caller}? Everything okay?` },
       { role: 'user', content: 'do you like rain or sun better' },
       { role: 'assistant', content: 'Sun, definitely—way better for hanging out outside with you.' },
     ];
@@ -206,7 +209,7 @@ function buildFewShotExamples(ctx) {
   if (ctx.otherRel === 'crush' || ctx.otherRel === 'big_crush') {
     return [
       { role: 'user', content: `${n}?` },
-      { role: 'assistant', content: 'Yeah, Lea? What’s up?' },
+      { role: 'assistant', content: `Yeah, ${caller}? What’s up?` },
       { role: 'user', content: 'do you like rain or sun better' },
       { role: 'assistant', content: 'Sun for sure—though honestly I don’t mind rain if I’m hanging out with you.' },
     ];
@@ -214,18 +217,18 @@ function buildFewShotExamples(ctx) {
   if (ctx.otherRel === 'enemy' || ctx.otherRel === 'wary') {
     return [
       { role: 'user', content: `${n}?` },
-      { role: 'assistant', content: 'Yeah? What do you want, Lea?' },
+      { role: 'assistant', content: `Yeah? What do you want, ${caller}?` },
     ];
   }
-  if (ctx.category === 'family') {
+  if (ctx.otherRel === 'family' || ctx.category === 'family') {
     return [
       { role: 'user', content: `${n}?` },
-      { role: 'assistant', content: 'Yes, sweetheart? Everything okay?' },
+      { role: 'assistant', content: `Yes, ${caller}? Everything okay?` },
     ];
   }
   return [
     { role: 'user', content: `${n}?` },
-    { role: 'assistant', content: 'Yeah, what’s up Lea?' },
+    { role: 'assistant', content: `Yeah, what’s up ${caller}?` },
     { role: 'user', content: 'do you like rain or sun better' },
     { role: 'assistant', content: 'Definitely sun—rain just ruins my hair. Why?' },
   ];
@@ -314,7 +317,7 @@ function generateSmartFallbackReply(ctx, userMsg) {
 
 async function generateReply(ctx, userMsg, onToken) {
   const systemPrompt = buildSystemPrompt(ctx, userMsg);
-  const hist = (histories[ctx.id] || []).slice(-6);
+  const hist = (histories[getHistoryKey(ctx)] || []).slice(-6);
 
   // Tier 1: Chrome Built-in AI
   if (backendMode === 'builtin') {
@@ -388,10 +391,15 @@ async function generateReply(ctx, userMsg, onToken) {
   return fallback;
 }
 
+function getHistoryKey(ctx) {
+  return `${(ctx && ctx.callerId) || 'lea'}->${(ctx && ctx.id) || activeCharId}`;
+}
+
 function renderContactHeader() {
   if (!window.NatureGame) return;
   const ctx = window.NatureGame.getCharacterContext(activeCharId);
   if (!ctx) return;
+  const caller = ctx.callerShort || 'Lea';
   if (els.avatar) {
     els.avatar.src = ctx.img;
     els.avatar.alt = ctx.name;
@@ -405,14 +413,15 @@ function renderContactHeader() {
         : ctx.brokeUpWithLea
           ? ' • 💔 Ex'
           : '';
-    els.contactRels.textContent = `Lea → ${ctx.shortName}: ${ctx.leaRelLabel} (${ctx.leaScore}) • ${ctx.shortName} → Lea: ${ctx.otherRelLabel} (${ctx.otherScore})${extra}`;
+    els.contactRels.textContent = `${caller} → ${ctx.shortName}: ${ctx.leaRelLabel} (${ctx.leaScore}) • ${ctx.shortName} → ${caller}: ${ctx.otherRelLabel} (${ctx.otherScore})${extra}`;
   }
 }
 
 function renderMessages() {
   if (!els.messages || !window.NatureGame) return;
   const ctx = window.NatureGame.getCharacterContext(activeCharId);
-  const hist = histories[activeCharId] || [];
+  const callerUpper = (ctx && ctx.callerShort ? ctx.callerShort : 'Lea').toUpperCase();
+  const hist = histories[getHistoryKey(ctx)] || [];
   els.messages.innerHTML = '';
 
   if (hist.length === 0 && ctx) {
@@ -420,7 +429,7 @@ function renderMessages() {
     intro.className = 'call-empty-hint';
     intro.textContent = ctx.id === 'jezzy'
       ? 'Weak Crystal Bird signal detected… type a message to see if it reaches Jezzy.'
-      : `Connected to ${ctx.name}’s Crystal Bird! Type anything you want to say below.`;
+      : `Connected to ${ctx.name}’s Crystal Bird as ${ctx.callerShort || 'Lea'}! Type anything you want to say below.`;
     els.messages.appendChild(intro);
     return;
   }
@@ -430,7 +439,7 @@ function renderMessages() {
     bubble.className = `call-bubble ${m.role === 'user' ? 'from-lea' : 'from-other'}`;
     const label = document.createElement('div');
     label.className = 'call-bubble-sender';
-    label.textContent = m.role === 'user' ? 'YOU (LEA)' : (ctx ? ctx.shortName.toUpperCase() : 'THEM');
+    label.textContent = m.role === 'user' ? `YOU (${callerUpper})` : (ctx ? ctx.shortName.toUpperCase() : 'THEM');
     const body = document.createElement('div');
     body.className = 'call-bubble-text';
     body.textContent = m.content;
@@ -468,8 +477,9 @@ async function sendMessage(text) {
   if (els.input) els.input.value = '';
   if (els.btnSend) els.btnSend.disabled = true;
 
-  histories[activeCharId] = histories[activeCharId] || [];
-  histories[activeCharId].push({ role: 'user', content: clean });
+  const hKey = getHistoryKey(ctx);
+  histories[hKey] = histories[hKey] || [];
+  histories[hKey].push({ role: 'user', content: clean });
   renderMessages();
   if (window.ArcadeAudio) window.ArcadeAudio.click();
 
@@ -493,7 +503,7 @@ async function sendMessage(text) {
       els.messages.scrollTop = els.messages.scrollHeight;
     });
     replyBubble.classList.remove('streaming');
-    histories[activeCharId].push({ role: 'assistant', content: finalReply });
+    histories[hKey].push({ role: 'assistant', content: finalReply });
     if (window.ArcadeAudio) window.ArcadeAudio.chime();
   } finally {
     isGenerating = false;
@@ -520,7 +530,8 @@ if (els.btnLoad) {
 if (els.btnClear) {
   els.btnClear.addEventListener('click', () => {
     if (window.ArcadeAudio) window.ArcadeAudio.click();
-    histories[activeCharId] = [];
+    const ctx = window.NatureGame ? window.NatureGame.getCharacterContext(activeCharId) : null;
+    histories[getHistoryKey(ctx)] = [];
     renderMessages();
   });
 }

@@ -1,6 +1,48 @@
 // Core CYOA Visual Novel Engine for Nature: The Opal's Awakening
 (() => {
   const SAVE_KEY = 'nature_arcade_ch1_save_v1';
+  const ROMANCE_LEVEL_KEY = 'nature_romance_level_v1';
+  const ROMANCE_LEVEL_LABELS = {
+    0: '0/10 • No Romance (Pure Friendship)',
+    1: '1/10 • Tiny Hints Only',
+    2: '2/10 • Very Subtle Sparks',
+    3: '3/10 • Gentle Slow-Burn',
+    4: '4/10 • Light Crushes',
+    5: '5/10 • Balanced Story & Romance',
+    6: '6/10 • Classic Nature Romance',
+    7: '7/10 • High Romance & Crushes',
+    8: '8/10 • Sweet Drama & Flirting',
+    9: '9/10 • Intense Confessions',
+    10: '10/10 • Full Dating & Romance ♥',
+  };
+
+  function loadSavedRomanceLevel() {
+    try {
+      const v = Number(localStorage.getItem(ROMANCE_LEVEL_KEY));
+      if (!Number.isNaN(v) && v >= 0 && v <= 10) return Math.round(v);
+    } catch (_) {}
+    return 7;
+  }
+
+  let selectedRomanceLevel = loadSavedRomanceLevel();
+
+  function getRomanceLevel() {
+    if (typeof state !== 'undefined' && state && typeof state.romanceLevel === 'number') {
+      return Math.max(0, Math.min(10, Math.round(state.romanceLevel)));
+    }
+    return selectedRomanceLevel;
+  }
+
+  function getRomanceGainMultiplier() {
+    const lvl = getRomanceLevel();
+    if (lvl === 0) return 0;
+    if (lvl <= 2) return 0.55;
+    if (lvl <= 4) return 0.8;
+    if (lvl <= 6) return 1.0;
+    if (lvl <= 8) return 1.25;
+    if (lvl === 9) return 1.5;
+    return 1.8;
+  }
 
   const els = {
     titleOverlay: document.getElementById('title-overlay'),
@@ -32,6 +74,7 @@
     dialogueClickArea: document.getElementById('dialogue-click-area'),
     dialogueText: document.getElementById('dialogue-text'),
     advanceCaret: document.getElementById('advance-caret'),
+    romanceQuickBar: document.getElementById('romance-quick-bar'),
     choicesList: document.getElementById('choices-list'),
     hudLocation: document.getElementById('hud-location'),
     hudMoodSwatch: document.getElementById('hud-mood-swatch'),
@@ -147,6 +190,8 @@
       scenesSinceNpcDate: 0,
       npcEventChapter: 0,
       appliedRelNodes: {},
+      firstKissed: {},
+      romanceLevel: selectedRomanceLevel,
       health: 100,
       confidence: 75,
     };
@@ -424,6 +469,11 @@
 
   function updateRomanceCueBanner(node, activeSpeaker) {
     if (!els.romanceCueBanner) return;
+    const romLvl = getRomanceLevel();
+    if (romLvl === 0) {
+      els.romanceCueBanner.classList.add('hidden');
+      return;
+    }
     // Keep the dialogue stage clean and story-focused; relationship status lives in ♥ Relationships
     els.romanceCueBanner.classList.add('hidden');
   }
@@ -458,6 +508,144 @@
     }
     renderStageCharacters(node.stage, speakerId);
     updateRomanceCueBanner(node, speakerId);
+    renderRomanceQuickBar(node);
+  }
+
+  function getStageRomanticTargets(node) {
+    if (!node || !node.stage) return [];
+    const povId = getActivePovId();
+    const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
+    const stageIds = Array.isArray(node.stage)
+      ? node.stage.map((a) => a && a.id)
+      : Object.values(node.stage).map((v) => (typeof v === 'string' ? v : v && v.id));
+    return stageIds.filter((id, idx) => {
+      if (!id || id === povId || stageIds.indexOf(id) !== idx) return false;
+      if ((povId === 'torrence' && id === 'ylera') || (povId === 'ylera' && id === 'torrence')) return false;
+      if (isBoyPov) return id === 'lea' || id === 'ylera' || id === 'iezen';
+      return id === 'torrence' || id === 'birkz' || id === 'weliem';
+    });
+  }
+
+  function getPairKeySorted(a, b) {
+    return [a, b].sort().join('|');
+  }
+
+  function hasKissedPair(a, b) {
+    return Boolean(state.firstKissed && state.firstKissed[getPairKeySorted(a, b)]);
+  }
+
+  function markKissedPair(a, b) {
+    state.firstKissed = { ...(state.firstKissed || {}), [getPairKeySorted(a, b)]: true };
+  }
+
+  function evaluateKissTiming(node, povId, targetId) {
+    const isLeaPov = povId === 'lea';
+    const povChar = window.CHARACTERS[povId];
+    const targetChar = window.CHARACTERS[targetId];
+    const pA = { id: povId, name: povChar ? povChar.name : povId, shortName: (povChar ? povChar.name : povId).split(' ')[0] };
+    const pB = { id: targetId, name: targetChar ? targetChar.name : targetId, shortName: (targetChar ? targetChar.name : targetId).split(' ')[0] };
+    const pair = getPairRelationship(pA, pB);
+    const otherRel = isLeaPov ? getBoyRelType(targetId) : pair.bToA.rel;
+    const otherPts = isLeaPov ? getBoyLovePoints(targetId) : pair.bToA.score;
+    const isDatingNow = getPovDatingTargetId(povId) === targetId;
+
+    // Check if scene is public / teacher-supervised / bad timing
+    const stageIds = Array.isArray(node.stage)
+      ? node.stage.map((a) => a && a.id)
+      : node.stage ? Object.values(node.stage).map((v) => (typeof v === 'string' ? v : v && v.id)) : [];
+    const hasTeacher = stageIds.some((id) => /^(prof_|coach_|doctor_|lotus_|inde|lezel|colper|niesea)/.test(id || ''));
+    const bg = (node.bg || '').toLowerCase();
+    const isPublicBadBg = /energincia|synergy_gym|lunchroom|infirmary|testing|inde_hall/.test(bg);
+    const explicitBad = node.kissTiming === 'bad';
+    const explicitGood = node.kissTiming === 'good';
+
+    if (explicitBad || hasTeacher || isPublicBadBg) {
+      return { ok: false, reason: 'public', isDatingNow, otherRel, otherPts };
+    }
+    if (isDatingNow) {
+      return { ok: true, reason: 'dating', isDatingNow, otherRel, otherPts };
+    }
+    if (otherRel === 'enemy' || otherRel === 'wary' || otherRel === 'acquaintance') {
+      return { ok: false, reason: 'too_soon', isDatingNow, otherRel, otherPts };
+    }
+    const likesBack = otherRel === 'crush' || otherRel === 'big_crush' || otherPts >= 28;
+    if (!likesBack && !explicitGood) {
+      return { ok: false, reason: 'not_ready', isDatingNow, otherRel, otherPts };
+    }
+    return { ok: true, reason: 'moment', isDatingNow, otherRel, otherPts };
+  }
+
+  function handleContextualKiss(node, targetId, kissKind) {
+    const povId = getActivePovId();
+    const povChar = window.CHARACTERS[povId];
+    const targetChar = window.CHARACTERS[targetId];
+    if (!targetChar) return;
+    const caller = povChar ? povChar.name.split(' ')[0] : 'Lea';
+    const tName = targetChar.name.split(' ')[0];
+    const timing = evaluateKissTiming(node, povId, targetId);
+
+    if (!timing.ok) {
+      // BAD TIMING — negative relationship impact!
+      window.ArcadeAudio.click();
+      state.mood = 'embarrassed';
+      applyRelationshipUpdate({
+        love: { [targetId]: -3 },
+        boyLove: { [targetId]: -10 },
+      });
+      applyVitalsDelta(0, -6);
+      saveState();
+      const awkwardMsg = timing.reason === 'public'
+        ? `${tName} blinks and gently steps back, glancing around nervously. “Whoa—${caller}, wait… not right here in front of everyone!” (Awkward timing: -10 feelings)`
+        : timing.reason === 'too_soon'
+          ? `${tName} freezes and pulls back, looking totally caught off guard. “Uh… ${caller}, we barely know each other yet! That’s way too fast.” (Too soon: -10 feelings)`
+          : `${tName} gently catches your shoulders and steps back with a tense smile. “${caller}… I really care about you, I’m just not ready for that right now.” (Not the right time: -10 feelings)`;
+      els.dialogueText.textContent = awkwardMsg;
+      updateHud();
+      updateRomanceCueBanner(node, targetId);
+      return;
+    }
+
+    // RIGHT MOMENT!
+    window.ArcadeAudio.fanfare();
+    state.mood = 'in_love';
+    const firstTime = !hasKissedPair(povId, targetId);
+    markKissedPair(povId, targetId);
+    const pts = kissKind === 'long_kiss' ? 14 : 15;
+    applyRelationshipUpdate({
+      love: { [targetId]: pts },
+      boyLove: { [targetId]: pts },
+      setRel: { [targetId]: timing.isDatingNow ? 'dating' : 'big_crush' },
+      setBoyRel: { [targetId]: timing.isDatingNow ? 'dating' : 'big_crush' },
+    });
+    updateHud();
+    saveState();
+
+    const powerFlairs = {
+      torrence: 'a warm gust of Wind swirls sparkling mist around you both',
+      birkz: 'his Gravity flickers and purple petals float right off the ground',
+      weliem: 'his guarded walls melt away into the softest, happiest smile',
+      lea: 'her opalescent hair bursts into glowing rose-pink and gold',
+      ylera: 'pastel pink Mist curls warmly around the two of you',
+      iezen: 'the clouds overhead part into a tiny shimmering rainbow',
+    };
+    const flair = powerFlairs[targetId] || 'warm Natural energy shimmers around you both';
+
+    if (kissKind === 'long_kiss') {
+      els.dialogueText.textContent = `${tName} holds your hands, leans close, and shares a long, sweet, heart-melting kiss with you—${flair}! When you finally pull back, ${tName} smiles softly: “I never want this moment to end, ${caller}.”`;
+    } else if (firstTime) {
+      els.dialogueText.textContent = `Everything goes quiet as you and ${tName} lean in and share your very first kiss—${flair}! Both of you blush bright pink, and ${tName} whispers with a dizzy grin: “Whoa… I’m so glad that was with you, ${caller}.”`;
+    } else {
+      els.dialogueText.textContent = `You lean in and share a sweet kiss with ${tName}—${flair}! ${tName} smiles warmly, holding your hand a little tighter.`;
+    }
+    updateRomanceCueBanner(node, targetId);
+  }
+
+  // Keep the old always-on quick bar hidden — kiss options now appear ONLY as real contextual choices in actual moments!
+  function renderRomanceQuickBar() {
+    if (els.romanceQuickBar) {
+      els.romanceQuickBar.classList.add('hidden');
+      els.romanceQuickBar.innerHTML = '';
+    }
   }
 
   function showCurrentLine(node) {
@@ -495,6 +683,10 @@
 
   function matchesCondition(cond) {
     if (!cond) return true;
+    const romLvl = getRomanceLevel();
+    if (typeof cond.minRomance === 'number' && romLvl < cond.minRomance) return false;
+    if (typeof cond.maxRomance === 'number' && romLvl > cond.maxRomance) return false;
+    if (!cond.flag) return true;
     const val = state.flags ? state.flags[cond.flag] : undefined;
     if ('not' in cond) return val !== cond.not;
     return val === cond.value;
@@ -502,6 +694,9 @@
 
   function matchesRelHint(hint) {
     if (!hint) return false;
+    const romLvl = getRomanceLevel();
+    if (typeof hint.minRomance === 'number' && romLvl < hint.minRomance) return false;
+    if (typeof hint.maxRomance === 'number' && romLvl > hint.maxRomance) return false;
     if (hint.dating && state.dating !== hint.dating) return false;
     if (hint.notDating) {
       const blocked = Array.isArray(hint.notDating) ? hint.notDating : [hint.notDating];
@@ -535,6 +730,7 @@
   function resolveNextNode(item) {
     if (item && item.nextByLoveChart) {
       const lc = item.nextByLoveChart;
+      if (getRomanceLevel() === 0 && lc.no_crush) return lc.no_crush;
       if (state.dating === 'torrence' && lc.dating_torrence) return lc.dating_torrence;
       if (state.dating === 'birkz' && lc.dating_birkz) return lc.dating_birkz;
       if (state.dating === 'weliem' && lc.dating_weliem) return lc.dating_weliem;
@@ -555,18 +751,80 @@
     return item ? item.next : null;
   }
 
+  function isPurelyRomanticChoice(choice) {
+    if (!choice) return false;
+    if (choice.romanticOnly) return true;
+    if (choice.setRel && Object.values(choice.setRel).some((r) => r === 'crush' || r === 'big_crush' || r === 'dating')) return true;
+    if (choice.setBoyRel && Object.values(choice.setBoyRel).some((r) => r === 'crush' || r === 'big_crush' || r === 'dating')) return true;
+    if (/flirt|confess|kiss|date me|choose (birkz|torrence|weliem)/i.test(choice.label || '')) return true;
+    return false;
+  }
+
   function renderChoices(choices) {
     els.choicesList.innerHTML = '';
-    const visibleChoices = choices.filter((c) => matchesCondition(c.showIf));
+    const romLvl = getRomanceLevel();
+    let visibleChoices = choices.filter((c) => {
+      if (typeof c.minRomance === 'number' && romLvl < c.minRomance) return false;
+      if (typeof c.maxRomance === 'number' && romLvl > c.maxRomance) return false;
+      return matchesCondition(c.showIf);
+    });
+    if (romLvl === 0) {
+      const nonRom = visibleChoices.filter((c) => !isPurelyRomanticChoice(c));
+      if (nonRom.length > 0) visibleChoices = nonRom;
+    }
     visibleChoices.forEach((choice, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = choice.major ? 'choice-btn choice-major' : 'choice-btn';
-      const badge = choice.major ? '<span class="major-tag">BIG CHOICE</span> ' : '';
+      const romTag = (typeof choice.minRomance === 'number' && choice.minRomance >= 8)
+        ? '<span class="major-tag">♥ ROMANCE</span> '
+        : '';
+      const badge = choice.major ? '<span class="major-tag">BIG CHOICE</span> ' : romTag;
       btn.innerHTML = `<span class="choice-key">${idx + 1}</span>${badge}${choice.label}`;
       btn.addEventListener('click', () => handleChoice(choice));
       els.choicesList.appendChild(btn);
     });
+
+    // Inject a contextual First Kiss / Long Kiss choice ONLY in real choice moments (not every random line!)
+    const curNode = window.STORY_CH1[state.nodeId];
+    if (curNode && romLvl >= 8 && !curNode.noKissChoice) {
+      const targets = getStageRomanticTargets(curNode);
+      if (targets.length === 1) {
+        const targetId = targets[0];
+        const targetChar = window.CHARACTERS[targetId];
+        const povId = getActivePovId();
+        const isDatingNow = getPovDatingTargetId(povId) === targetId;
+        const alreadyKissed = hasKissedPair(povId, targetId);
+        const alreadyHasKissChoice = visibleChoices.some((c) => /kiss/i.test(c.label || ''));
+        if (targetChar && !alreadyHasKissChoice) {
+          const tName = targetChar.name.split(' ')[0];
+          let kissKind = null;
+          let kissLabel = null;
+          if (isDatingNow && romLvl >= 9) {
+            kissKind = 'long_kiss';
+            kissLabel = `Share a long, sweet kiss with ${tName}`;
+          } else if (!alreadyKissed && romLvl >= 8) {
+            kissKind = 'first_kiss';
+            kissLabel = `Lean in for your first kiss with ${tName}`;
+          } else if (alreadyKissed && romLvl >= 10) {
+            kissKind = 'sweet_kiss';
+            kissLabel = `Share a sweet kiss with ${tName}`;
+          }
+          if (kissKind && kissLabel) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'choice-btn';
+            const nextIdx = visibleChoices.length + 1;
+            btn.innerHTML = `<span class="choice-key">${nextIdx}</span><span class="major-tag">♥ MOMENT</span> ${kissLabel}`;
+            btn.addEventListener('click', () => {
+              handleContextualKiss(curNode, targetId, kissKind);
+              btn.remove();
+            });
+            els.choicesList.appendChild(btn);
+          }
+        }
+      }
+    }
   }
 
   function applyRelationshipUpdate(spec) {
@@ -580,9 +838,26 @@
     const startsLea = (window.ROMANCE_DATA && window.ROMANCE_DATA.startingLeaLove) || {};
     const changedNames = [];
 
+    const romLvl = getRomanceLevel();
+    const romMult = getRomanceGainMultiplier();
+    const catsMap = (window.ROMANCE_DATA && window.ROMANCE_DATA.categories) || {};
+    const scalePts = (id, pts) => {
+      if (pts <= 0) return pts;
+      const isRom = catsMap[id] === 'boy' || id === 'lea';
+      if (!isRom || romLvl === 0) return pts;
+      return Math.max(1, Math.round(pts * romMult));
+    };
+    const sanitizeRelForRomanceLevel = (rel) => {
+      if (romLvl === 0 && (rel === 'crush' || rel === 'big_crush' || rel === 'dating')) {
+        return 'best_friend';
+      }
+      return rel;
+    };
+
     if (spec.love) {
       const cats = (window.ROMANCE_DATA && window.ROMANCE_DATA.categories) || {};
-      for (const [id, pts] of Object.entries(spec.love)) {
+      for (const [id, rawPts] of Object.entries(spec.love)) {
+        const pts = scalePts(id, rawPts);
         const curLea = state.love[id] !== undefined ? state.love[id] : (startsLea[id] || 0);
         state.love[id] = Math.max(0, Math.min(100, curLea + pts));
         if (!spec.boyLove || spec.boyLove[id] === undefined) {
@@ -621,12 +896,43 @@
     }
     if (spec.setRel) {
       for (const [id, rel] of Object.entries(spec.setRel)) {
-        if (state.dating !== id) state.leaRel[id] = rel;
+        if (state.dating !== id) state.leaRel[id] = sanitizeRelForRomanceLevel(rel);
       }
     }
     if (spec.setBoyRel) {
       for (const [id, rel] of Object.entries(spec.setBoyRel)) {
-        if (state.dating !== id) state.boyRel[id] = rel;
+        if (state.dating !== id) state.boyRel[id] = sanitizeRelForRomanceLevel(rel);
+      }
+    }
+
+    // Track live POV-to-other pair changes so "Any Two" & POV Relationships update dynamically!
+    const activePov = getActivePovId();
+    if (activePov && activePov !== 'lea') {
+      state.pairOverrides = { ...(state.pairOverrides || {}) };
+      const touchedIds = new Set([
+        ...Object.keys(spec.love || {}),
+        ...Object.keys(spec.boyLove || {}),
+        ...Object.keys(spec.setRel || {}),
+        ...Object.keys(spec.setBoyRel || {}),
+      ]);
+      for (const targetId of touchedIds) {
+        if (!targetId || targetId === activePov || targetId === 'lea') continue;
+        const pA = { id: activePov, name: (window.CHARACTERS[activePov] && window.CHARACTERS[activePov].name) || activePov, shortName: ((window.CHARACTERS[activePov] && window.CHARACTERS[activePov].name) || activePov).split(' ')[0] };
+        const pB = { id: targetId, name: (window.CHARACTERS[targetId] && window.CHARACTERS[targetId].name) || targetId, shortName: ((window.CHARACTERS[targetId] && window.CHARACTERS[targetId].name) || targetId).split(' ')[0] };
+        const cur = getPairRelationship(pA, pB);
+        const dA = (spec.love && spec.love[targetId]) || 0;
+        const dB = (spec.boyLove && spec.boyLove[targetId] !== undefined) ? spec.boyLove[targetId] : dA;
+        const newA = {
+          ...cur.aToB,
+          score: Math.max(0, Math.min(100, (cur.aToB.score || 0) + dA)),
+          rel: (spec.setRel && spec.setRel[targetId]) || cur.aToB.rel,
+        };
+        const newB = {
+          ...cur.bToA,
+          score: Math.max(0, Math.min(100, (cur.bToA.score || 0) + dB)),
+          rel: (spec.setBoyRel && spec.setBoyRel[targetId]) || cur.bToA.rel,
+        };
+        state.pairOverrides[`${activePov}|${targetId}`] = { aToB: newA, bToA: newB };
       }
     }
 
@@ -738,6 +1044,9 @@
     }
     if (node.achievement) unlockAchievement(node.achievement);
     if (node.achievements) node.achievements.forEach(unlockAchievement);
+    if (node.pov && node.pov !== 'lea' && node.chapter) {
+      syncCanonLeaRelationshipsForChapter(node.chapter);
+    }
     state.appliedRelNodes = state.appliedRelNodes || {};
     if (!state.appliedRelNodes[nodeId] && (node.love || node.boyLove || node.setRel || node.setBoyRel)) {
       state.appliedRelNodes[nodeId] = true;
@@ -984,7 +1293,10 @@
   }
 
   function getAskOutAcceptChance(leaPts, boyPts, leaRel, boyRel) {
-    if (boyRel === 'enemy') return 0;
+    const romLvl = getRomanceLevel();
+    if (romLvl === 0 || boyRel === 'enemy') return 0;
+    const romBonus = romLvl <= 2 ? -10 : romLvl <= 4 ? -5 : romLvl <= 6 ? 0 : romLvl <= 8 ? 10 : romLvl === 9 ? 20 : 30;
+    const clampChance = (val, minV, maxV) => Math.max(minV, Math.min(maxV, Math.round(val + romBonus)));
     const boyLikesBack = isCrushRel(boyRel);
     const leaLikes = isCrushRel(leaRel);
 
@@ -992,16 +1304,16 @@
       // If he likes her back (Crush), chance is pretty high once his bar is 30-40+!
       if (boyPts < 30) {
         const early = 16 + boyPts * 0.8 + (leaLikes ? 6 : 0);
-        return Math.max(12, Math.min(45, Math.round(early)));
+        return clampChance(early, 10, 80);
       }
       if (boyPts < 50) {
         // 30 -> ~55%, 40 -> ~68%, 49 -> ~80% (+8% if mutual crush)
         const mid = 52 + (boyPts - 30) * 1.35 + (leaLikes ? 8 : 0);
-        return Math.max(50, Math.min(88, Math.round(mid)));
+        return clampChance(mid, 40, 96);
       }
-      // 50+ mutual or strong crush -> 82% to 98%
+      // 50+ mutual or strong crush -> 82% to 99%
       const high = 80 + (boyPts - 50) * 0.32 + (leaLikes ? 6 : 0);
-      return Math.max(80, Math.min(98, Math.round(high)));
+      return clampChance(high, 75, 99);
     }
 
     // If he does NOT have a Crush yet: very low chance under 50!
@@ -1528,6 +1840,7 @@
   }
 
   function maybeTriggerBoyAsksLeaOut(node) {
+    if (getRomanceLevel() <= 2) return;
     if (!els.boyAsksModal || state.dating) return;
     if (!node || !node.stage) return;
     const stageIds = Array.isArray(node.stage)
@@ -1678,6 +1991,21 @@
         : { aToB: girlSide, bToA: boySide, isDatingEachOther: true };
     }
 
+    // 2.5) Check live pair overrides earned during POV storylines
+    const overrides = state.pairOverrides || {};
+    const ovFwd = `${personA.id}|${personB.id}`;
+    const ovRev = `${personB.id}|${personA.id}`;
+    if (overrides[ovFwd]) {
+      return { ...overrides[ovFwd], isDatingEachOther: overrides[ovFwd].aToB.rel === 'dating' };
+    }
+    if (overrides[ovRev]) {
+      return {
+        aToB: overrides[ovRev].bToA,
+        bToA: overrides[ovRev].aToB,
+        isDatingEachOther: overrides[ovRev].aToB.rel === 'dating',
+      };
+    }
+
     // 3) Check canon pairRelationships table
     const pairTable = (window.ROMANCE_DATA && window.ROMANCE_DATA.pairRelationships) || {};
     const forwardKey = `${personA.id}|${personB.id}`;
@@ -1789,6 +2117,123 @@
     return 'lea';
   }
 
+  function getPovDatingTargetId(povId) {
+    if (povId === 'lea') return state.dating || null;
+    if (state.dating === povId) return 'lea';
+    if (state.otherDating && state.otherDating[povId]) return state.otherDating[povId].partnerId;
+    if (state.otherDating) {
+      for (const [bId, info] of Object.entries(state.otherDating)) {
+        if (info && info.partnerId === povId) return bId;
+      }
+    }
+    return null;
+  }
+
+  function handlePovAskOut(povId, targetId) {
+    if (povId === 'lea') {
+      handleLeaAsksBoyOut(targetId);
+      return;
+    }
+    const povChar = window.CHARACTERS[povId];
+    const targetChar = window.CHARACTERS[targetId];
+    if (!povChar || !targetChar) return;
+    const povShort = povChar.name.split(' ')[0];
+    const targetShort = targetChar.name.split(' ')[0];
+    const pA = { id: povId, name: povChar.name, shortName: povShort };
+    const pB = { id: targetId, name: targetChar.name, shortName: targetShort };
+    const pair = getPairRelationship(pA, pB);
+    const chance = getAskOutAcceptChance(pair.aToB.score, pair.bToA.score, pair.aToB.rel, pair.bToA.rel);
+    const accepted = (Math.random() * 100) < chance;
+
+    if (accepted) {
+      window.ArcadeAudio.fanfare();
+      // End any previous relationship of povId
+      const prevPartner = getPovDatingTargetId(povId);
+      if (prevPartner && prevPartner !== targetId) {
+        handlePovBreakUp(povId, prevPartner, true);
+      }
+      if (targetId === 'lea') {
+        state.dating = povId;
+        state.leaRel = { ...(state.leaRel || {}), [povId]: 'dating' };
+        state.boyRel = { ...(state.boyRel || {}), [povId]: 'dating' };
+        state.love = { ...(state.love || {}), [povId]: Math.max(getLeaLovePoints(povId), 68) };
+        state.boyLove = { ...(state.boyLove || {}), [povId]: Math.max(getBoyLovePoints(povId), 68) };
+      } else {
+        const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
+        const boyId = isBoyPov ? povId : targetId;
+        const girlId = isBoyPov ? targetId : povId;
+        const girlChar = window.CHARACTERS[girlId];
+        state.otherDating = {
+          ...(state.otherDating || {}),
+          [boyId]: {
+            partnerId: girlId,
+            partnerName: girlChar ? girlChar.name : girlId,
+            shortName: girlChar ? girlChar.name.split(' ')[0] : girlId,
+          },
+        };
+        state.pairOverrides = {
+          ...(state.pairOverrides || {}),
+          [`${povId}|${targetId}`]: {
+            aToB: { rel: 'dating', score: Math.max(pair.aToB.score || 0, 74), thought: `“Dating ${targetShort} is the best thing that’s happened at Linnet!”` },
+            bToA: { rel: 'dating', score: Math.max(pair.bToA.score || 0, 74), thought: `“I’m so happy ${povShort} asked me out!”` },
+          },
+        };
+      }
+      saveState();
+      renderLoveChart();
+      if (els.askoutBanner) {
+        els.askoutBanner.textContent = `♥ ${targetShort} said YES! “I’d love to go out with you, ${povShort}!” You two are officially dating!`;
+        els.askoutBanner.className = 'askout-banner success';
+        els.askoutBanner.classList.remove('hidden');
+      }
+    } else {
+      window.ArcadeAudio.click();
+      if (els.askoutBanner) {
+        els.askoutBanner.textContent = `“${povShort}… you’re really special to me, I’m just not ready for that yet. Can we stay friends for now?” (Accept chance was ${chance}%)`;
+        els.askoutBanner.className = 'askout-banner';
+        els.askoutBanner.classList.remove('hidden');
+      }
+    }
+  }
+
+  function handlePovBreakUp(povId, targetId, silent = false) {
+    if (povId === 'lea') {
+      handleBreakUp(targetId);
+      return;
+    }
+    const targetChar = window.CHARACTERS[targetId];
+    const targetShort = targetChar ? targetChar.name.split(' ')[0] : targetId;
+    if (targetId === 'lea' && state.dating === povId) {
+      state.dating = null;
+      state.leaRel = { ...(state.leaRel || {}), [povId]: 'wary' };
+      state.boyRel = { ...(state.boyRel || {}), [povId]: 'wary' };
+    } else {
+      const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
+      const boyId = isBoyPov ? povId : targetId;
+      if (state.otherDating && state.otherDating[boyId]) {
+        const nextOther = { ...state.otherDating };
+        delete nextOther[boyId];
+        state.otherDating = nextOther;
+      }
+      if (state.pairOverrides) {
+        const nextOv = { ...state.pairOverrides };
+        delete nextOv[`${povId}|${targetId}`];
+        delete nextOv[`${targetId}|${povId}`];
+        state.pairOverrides = nextOv;
+      }
+    }
+    if (!silent) {
+      window.ArcadeAudio.click();
+      saveState();
+      renderLoveChart();
+      if (els.askoutBanner) {
+        els.askoutBanner.textContent = `💔 You and ${targetShort} broke up. Things feel a little quiet between you two right now.`;
+        els.askoutBanner.className = 'askout-banner';
+        els.askoutBanner.classList.remove('hidden');
+      }
+    }
+  }
+
   function renderLoveChart() {
     if (!els.loveChartList) return;
 
@@ -1891,23 +2336,29 @@
 
     const maxLeaBoyPts = metBoys.length ? Math.max(...metBoys.map((b) => b.leaPts)) : 0;
     const datingEntry = metEveryone.find((e) => e.isDating);
+    const activeRomLbl = ROMANCE_LEVEL_LABELS[getRomanceLevel()] || `${getRomanceLevel()}/10`;
     if (els.loveChartSummary) {
       if (datingEntry) {
-        els.loveChartSummary.textContent = `♥ ${povShort} is currently dating ${datingEntry.char.name}! (${metEveryone.length} relationships)`;
+        els.loveChartSummary.textContent = `♥ ${povShort} is currently dating ${datingEntry.char.name}! • Romance: ${activeRomLbl}`;
       } else {
-        els.loveChartSummary.textContent = `${povShort}’s Relationships — ${metEveryone.length} characters shown.`;
+        els.loveChartSummary.textContent = `${povShort}’s Relationships — ${metEveryone.length} characters • Romance: ${activeRomLbl}`;
       }
     }
 
-    // Show active couples around Linnet
+    // Show active couples around Linnet (including Lea's relationship when playing another POV!)
     if (els.linnetCouplesBox) {
-      const couples = Object.entries(state.otherDating || {}).filter(([, v]) => v);
-      if (couples.length > 0) {
-        const itemsHtml = couples
-          .map(([bId, c]) => {
-            const bName = (window.CHARACTERS[bId] && window.CHARACTERS[bId].name) || bId;
-            return `<div class="linnet-couple-item">💞 <span><strong>${bName}</strong> ♥ <strong>${c.partnerName}</strong></span></div>`;
-          })
+      const couplesList = [];
+      if (!isLeaPov && state.dating && window.CHARACTERS[state.dating]) {
+        couplesList.push({ a: window.CHARACTERS[state.dating].name, b: 'Lea Tersen' });
+      }
+      for (const [bId, c] of Object.entries(state.otherDating || {})) {
+        if (!c) continue;
+        const bName = (window.CHARACTERS[bId] && window.CHARACTERS[bId].name) || bId;
+        couplesList.push({ a: bName, b: c.partnerName });
+      }
+      if (couplesList.length > 0) {
+        const itemsHtml = couplesList
+          .map((cp) => `<div class="linnet-couple-item">💞 <span><strong>${cp.a}</strong> ♥ <strong>${cp.b}</strong></span></div>`)
           .join('');
         els.linnetCouplesBox.innerHTML = `<strong>COUPLES AROUND LINNET</strong>${itemsHtml}`;
         els.linnetCouplesBox.classList.remove('hidden');
@@ -1916,6 +2367,8 @@
       }
     }
 
+    const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
+    const povCurrentPartner = getPovDatingTargetId(povId);
     const scaleMax = 100;
     const renderCard = (entry) => {
       const leaRelKey = entry.povRelKey;
@@ -1926,6 +2379,16 @@
       const otherPct = Math.min(100, Math.round((Math.max(0, entry.otherPts) / scaleMax) * 100));
       const otherCouple = entry.isBoy ? getOtherDating(entry.id) : null;
       const girlCouple = !entry.isBoy ? getGirlPartnerBoy(entry.id) : null;
+      // Also check if Lea is dating another boy when playing a non-Lea POV!
+      const leaOtherBf = (!isLeaPov && entry.id === 'lea' && state.dating && state.dating !== povId && window.CHARACTERS[state.dating])
+        ? { partnerId: state.dating, partnerName: window.CHARACTERS[state.dating].name, shortName: window.CHARACTERS[state.dating].name.split(' ')[0] }
+        : null;
+      const takenByOther = (otherCouple && otherCouple.partnerId !== povId)
+        ? otherCouple
+        : (girlCouple && girlCouple.boyId !== povId)
+          ? { partnerId: girlCouple.boyId, partnerName: (window.CHARACTERS[girlCouple.boyId] && window.CHARACTERS[girlCouple.boyId].name) || girlCouple.boyShort, shortName: girlCouple.boyShort }
+          : leaOtherBf;
+
       let thought = entry.thought;
       if (isLeaPov) {
         if (otherCouple) {
@@ -1936,35 +2399,34 @@
           if (spec && spec.girlThought) thought = spec.girlThought;
         }
       }
-      const isLeader = (isLeaPov ? entry.isBoy : entry.category !== 'family') && (entry.isDating || (maxLeaBoyPts > 0 && entry.leaPts === maxLeaBoyPts));
+      const isRomanticTarget = isBoyPov ? entry.category === 'girl' : entry.category === 'boy';
+      const isLeader = isRomanticTarget && (entry.isDating || (maxLeaBoyPts > 0 && entry.leaPts === maxLeaBoyPts));
 
       let extraPillHtml = '';
-      if (otherCouple && otherCouple.partnerId !== povId) {
-        extraPillHtml = `<span class="taken-pill">💞 Dating ${otherCouple.shortName}</span>`;
-      } else if (girlCouple && girlCouple.boyId !== povId) {
-        extraPillHtml = `<span class="taken-pill">💞 Dating ${girlCouple.boyShort}</span>`;
+      if (takenByOther) {
+        extraPillHtml = `<span class="taken-pill">💞 Dating ${takenByOther.shortName}</span>`;
       } else if (isLeaPov && entry.isBoy && !entry.isDating && state.exes && state.exes[entry.id]) {
         extraPillHtml = `<span class="rel-pill rel-wary">💔 Ex</span>`;
       }
 
       let footerHtml = '';
-      if (isLeaPov && entry.isBoy) {
+      if (isRomanticTarget && getRomanceLevel() > 0) {
         const acceptChance = getAskOutAcceptChance(entry.leaPts, entry.otherPts, leaRelKey, otherRelKey);
         footerHtml = `
           <div class="love-card-footer">
             ${entry.isDating
               ? `<button type="button" class="breakup-btn" data-breakup="${entry.id}">💔 BREAK UP</button>`
-              : otherCouple
-                ? `<button type="button" class="askout-btn" disabled>💞 DATING ${otherCouple.shortName.toUpperCase()}</button>`
-                : (state.thinkingAbout && state.thinkingAbout[entry.id])
+              : takenByOther
+                ? `<button type="button" class="askout-btn" disabled>💞 DATING ${takenByOther.shortName.toUpperCase()}</button>`
+                : (isLeaPov && state.thinkingAbout && state.thinkingAbout[entry.id])
                   ? `<button type="button" class="askout-btn" data-answer-yes="${entry.id}">♥ SAY YES TO HIM</button>`
-                  : `<button type="button" class="askout-btn" data-askout="${entry.id}">${state.dating ? '♥ ASK OUT (SWITCH)' : '♥ ASK OUT'}</button>`}
+                  : `<button type="button" class="askout-btn" data-askout="${entry.id}">${povCurrentPartner ? '♥ ASK OUT (SWITCH)' : '♥ ASK OUT'}</button>`}
             <span class="askout-chance">
               ${entry.isDating
                 ? 'Boyfriend & Girlfriend!'
-                : otherCouple
-                  ? `Taken — dating ${otherCouple.partnerName}`
-                  : (state.thinkingAbout && state.thinkingAbout[entry.id])
+                : takenByOther
+                  ? `Taken — dating ${takenByOther.partnerName}`
+                  : (isLeaPov && state.thinkingAbout && state.thinkingAbout[entry.id])
                     ? 'He asked you out — you’re thinking about it!'
                     : `Accept chance: ${acceptChance}%`}
             </span>
@@ -2003,7 +2465,7 @@
       `;
 
       const askBtn = card.querySelector('[data-askout]');
-      if (askBtn) askBtn.addEventListener('click', () => handleLeaAsksBoyOut(entry.id));
+      if (askBtn) askBtn.addEventListener('click', () => handlePovAskOut(povId, entry.id));
       const answerYesBtn = card.querySelector('[data-answer-yes]');
       if (answerYesBtn) {
         answerYesBtn.addEventListener('click', () => {
@@ -2019,12 +2481,11 @@
         });
       }
       const breakupBtn = card.querySelector('.breakup-btn');
-      if (breakupBtn) breakupBtn.addEventListener('click', () => handleBreakUp(entry.id));
+      if (breakupBtn) breakupBtn.addEventListener('click', () => handlePovBreakUp(povId, entry.id));
 
       els.loveChartList.appendChild(card);
     };
 
-    const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
     const boyFilterBtn = document.querySelector('.rel-filter-btn[data-rel-filter="boy"]');
     const girlFilterBtn = document.querySelector('.rel-filter-btn[data-rel-filter="girl"]');
     if (boyFilterBtn) boyFilterBtn.textContent = isBoyPov ? '✦ Boys' : '♥ Boys';
@@ -2113,6 +2574,112 @@
   }
 
   // --- Start / Continue ---
+  function syncCanonLeaRelationshipsForChapter(chapterNum) {
+    const ch = Number(chapterNum) || 1;
+    state.love = { ...(state.love || {}) };
+    state.boyLove = { ...(state.boyLove || {}) };
+    state.leaRel = { ...(state.leaRel || {}) };
+    state.boyRel = { ...(state.boyRel || {}) };
+
+    const relRank = (r) => ['enemy', 'wary', 'acquaintance', 'friend', 'close_friend', 'best_friend', 'family', 'crush', 'big_crush', 'dating'].indexOf(r);
+    const bumpScore = (bag, id, minVal) => {
+      if ((bag[id] || 0) < minVal) bag[id] = minVal;
+    };
+    const bumpRel = (bag, id, minRel) => {
+      if (!bag[id] || relRank(minRel) > relRank(bag[id])) bag[id] = minRel;
+    };
+
+    if (ch >= 1) {
+      bumpScore(state.love, 'ylera', 16);
+      bumpScore(state.boyLove, 'ylera', 20);
+      bumpRel(state.leaRel, 'ylera', 'friend');
+      bumpRel(state.boyRel, 'ylera', 'friend');
+    }
+    if (ch >= 2) {
+      // Lea gets an instant crush on Torrence the moment she meets him!
+      bumpScore(state.love, 'torrence', 18);
+      bumpScore(state.boyLove, 'torrence', 7);
+      bumpRel(state.leaRel, 'torrence', 'crush');
+      bumpRel(state.boyRel, 'torrence', 'acquaintance');
+      bumpScore(state.love, 'birkz', 14);
+      bumpScore(state.boyLove, 'birkz', 16);
+      bumpRel(state.leaRel, 'birkz', 'friend');
+      bumpRel(state.boyRel, 'birkz', 'friend');
+    }
+    if (ch >= 3) {
+      bumpScore(state.love, 'torrence', 32);
+      bumpScore(state.boyLove, 'torrence', 16);
+      bumpRel(state.leaRel, 'torrence', 'big_crush');
+      bumpRel(state.boyRel, 'torrence', 'close_friend');
+      bumpScore(state.love, 'birkz', 24);
+      bumpScore(state.boyLove, 'birkz', 28);
+      bumpRel(state.leaRel, 'birkz', 'crush');
+      bumpRel(state.boyRel, 'birkz', 'crush');
+      bumpScore(state.love, 'ylera', 32);
+      bumpScore(state.boyLove, 'ylera', 36);
+      bumpRel(state.leaRel, 'ylera', 'close_friend');
+      bumpRel(state.boyRel, 'ylera', 'close_friend');
+    }
+    if (ch >= 4) {
+      bumpScore(state.love, 'torrence', 42);
+      bumpScore(state.boyLove, 'torrence', 22);
+      bumpScore(state.love, 'birkz', 30);
+      bumpScore(state.boyLove, 'birkz', 34);
+    }
+    if (ch >= 5) {
+      bumpScore(state.love, 'torrence', 52);
+      bumpScore(state.boyLove, 'torrence', 32);
+      bumpRel(state.boyRel, 'torrence', 'crush');
+      bumpScore(state.love, 'weliem', 22);
+      bumpScore(state.boyLove, 'weliem', 24);
+      bumpRel(state.leaRel, 'weliem', 'close_friend');
+      bumpRel(state.boyRel, 'weliem', 'close_friend');
+    }
+    if (ch >= 6) {
+      bumpScore(state.love, 'torrence', 60);
+      bumpScore(state.boyLove, 'torrence', 38);
+      bumpScore(state.love, 'birkz', 38);
+      bumpScore(state.boyLove, 'birkz', 42);
+      bumpScore(state.love, 'weliem', 30);
+      bumpScore(state.boyLove, 'weliem', 32);
+      bumpScore(state.love, 'ylera', 48);
+      bumpScore(state.boyLove, 'ylera', 52);
+      bumpRel(state.leaRel, 'ylera', 'best_friend');
+      bumpRel(state.boyRel, 'ylera', 'best_friend');
+    }
+
+    // Naturally spark background couples around Linnet in Ch 4+ for non-Lea POVs!
+    const activePov = getActivePovId();
+    if (ch >= 4 && activePov !== 'lea') {
+      state.otherDating = { ...(state.otherDating || {}) };
+      const povPartner = getPovDatingTargetId(activePov);
+      const busy = new Set([activePov, povPartner].filter(Boolean));
+      if (state.dating) { busy.add(state.dating); busy.add('lea'); }
+      for (const [bId, info] of Object.entries(state.otherDating)) {
+        if (info) { busy.add(bId); busy.add(info.partnerId); }
+      }
+      const candidates = [
+        { boy: 'birkz', girl: 'ylera', girlName: 'Ylera Ioe', girlShort: 'Ylera' },
+        { boy: 'weliem', girl: 'iezen', girlName: 'Iezen Kushinatura', girlShort: 'Iezen' },
+        { boy: 'torrence', girl: 'iezen', girlName: 'Iezen Kushinatura', girlShort: 'Iezen' },
+      ];
+      if (Object.keys(state.otherDating).length === 0) {
+        for (const cand of candidates) {
+          if (!busy.has(cand.boy) && !busy.has(cand.girl)) {
+            state.otherDating[cand.boy] = {
+              partnerId: cand.girl,
+              partnerName: cand.girlName,
+              shortName: cand.girlShort,
+            };
+            busy.add(cand.boy);
+            busy.add(cand.girl);
+            break;
+          }
+        }
+      }
+    }
+  }
+
   function startSelectedCharacterStory(chapterNum = 1) {
     const selected = window.WardrobeSystem ? window.WardrobeSystem.getSelectedChar() : 'lea';
     window.ArcadeAudio.click();
@@ -2139,6 +2706,7 @@
           opalUnlocked: true,
           met: ['lea', 'lezel', 'colper', 'niesea', 'ylera', 'torrence', 'birkz', 'iezen', 'weliem', 'prof_rockus', 'prof_sympor', 'coach_semenaia', 'doctor_leazi'],
         };
+        syncCanonLeaRelationshipsForChapter((window.STORY_CH1[targetNode] && window.STORY_CH1[targetNode].chapter) || chapterNum);
         saveState();
         els.titleOverlay.classList.add('hidden');
         goToNode(targetNode);
@@ -2327,7 +2895,7 @@
   els.btnContinue.addEventListener('click', continueSavedGame);
   if (els.dialoguePanel) {
     els.dialoguePanel.addEventListener('click', (e) => {
-      if (e.target.closest('.choice-btn')) return;
+      if (e.target.closest('.choice-btn, .rom-quick-btn')) return;
       advanceDialogue();
     });
   } else {
@@ -2819,43 +3387,92 @@
       }
     },
     getCallableCharacters() {
-      const roster = (window.ROMANCE_DATA && window.ROMANCE_DATA.coreRoster) || ['torrence', 'birkz', 'weliem', 'ylera', 'iezen', 'lezel', 'colper', 'jezzy'];
-      const extraMet = (state.met || []).filter((id) => id !== 'lea' && !roster.includes(id) && window.CHARACTERS[id]);
-      return [...roster.filter((id) => window.CHARACTERS[id]), ...extraMet];
+      const povId = getActivePovId();
+      const baseList = povId === 'lea'
+        ? ((window.ROMANCE_DATA && window.ROMANCE_DATA.coreRoster) || ['torrence', 'birkz', 'weliem', 'ylera', 'iezen', 'lezel', 'colper', 'jezzy'])
+        : ['lea', 'torrence', 'birkz', 'weliem', 'ylera', 'iezen', 'niesea', 'lezel', 'colper', 'jezzy'];
+      const extraMet = (state.met || []).filter((id) => id !== povId && !baseList.includes(id) && window.CHARACTERS[id]);
+      return [...baseList.filter((id) => id !== povId && window.CHARACTERS[id]), ...extraMet];
     },
     getCharacterContext(charId) {
       const c = window.CHARACTERS[charId];
       if (!c) return null;
       const curNode = window.STORY_CH1[state.nodeId];
-      const leaRel = getLeaRelType(charId);
-      const otherRel = getBoyRelType(charId);
+      const povId = getActivePovId();
+      const povChar = window.CHARACTERS[povId] || window.CHARACTERS.lea;
+      const povShort = povChar ? povChar.name.split(' ')[0] : 'Lea';
+      const isLeaPov = povId === 'lea';
+
+      let callerRel, callerScore, otherRel, otherScore, isDatingThisChar;
+      if (isLeaPov) {
+        callerRel = getLeaRelType(charId);
+        callerScore = getLeaLovePoints(charId);
+        otherRel = getBoyRelType(charId);
+        otherScore = getBoyLovePoints(charId);
+        isDatingThisChar = state.dating === charId;
+      } else {
+        const pair = getPairRelationship(
+          { id: povId, name: povChar ? povChar.name : 'Lea Tersen', shortName: povShort },
+          { id: charId, name: c.name, shortName: c.name.split(' ')[0] }
+        );
+        callerRel = pair.aToB.rel;
+        callerScore = pair.aToB.score;
+        otherRel = pair.bToA.rel;
+        otherScore = pair.bToA.score;
+        isDatingThisChar = Boolean(pair.isDatingEachOther);
+      }
+
       const otherCouple = getOtherDating(charId);
       const girlCouple = getGirlPartnerBoy(charId);
+      const leaBf = (!isLeaPov && charId === 'lea' && state.dating && state.dating !== povId && window.CHARACTERS[state.dating])
+        ? window.CHARACTERS[state.dating].name
+        : null;
       return {
         id: charId,
         name: c.name,
         shortName: c.name.split(' ')[0],
+        callerId: povId,
+        callerName: povChar ? povChar.name : 'Lea Tersen',
+        callerShort: povShort,
         role: c.role || '',
         img: c.img || 'assets/item_bird.png',
         pitch: c.pitch || 430,
         category: (window.ROMANCE_DATA && window.ROMANCE_DATA.categories && window.ROMANCE_DATA.categories[charId]) || 'other',
-        leaRel,
-        leaRelLabel: REL_LABELS[leaRel] || leaRel,
-        leaScore: getLeaLovePoints(charId),
+        leaRel: callerRel,
+        leaRelLabel: REL_LABELS[callerRel] || callerRel,
+        leaScore: callerScore,
         otherRel,
         otherRelLabel: REL_LABELS[otherRel] || otherRel,
-        otherScore: getBoyLovePoints(charId),
-        dating: state.dating,
-        isDatingThisChar: state.dating === charId,
-        datingOther: otherCouple ? otherCouple.partnerName : null,
-        girlDatingBoy: girlCouple ? girlCouple.boyName : null,
-        brokeUpWithLea: Boolean(state.exes && state.exes[charId] && state.exes[charId].byBoy),
+        otherScore,
+        dating: getPovDatingTargetId(povId),
+        isDatingThisChar,
+        datingOther: (otherCouple && otherCouple.partnerId !== povId) ? otherCouple.partnerName : leaBf,
+        girlDatingBoy: (girlCouple && girlCouple.boyId !== povId) ? girlCouple.boyName : null,
+        brokeUpWithLea: Boolean(isLeaPov && state.exes && state.exes[charId] && state.exes[charId].byBoy),
         chapter: (curNode && curNode.chapter) || 1,
         location: (curNode && curNode.locationLabel) || 'Nature',
         mood: state.mood || 'relaxed',
       };
     },
   };
+
+  // Wire Title Screen Romance Level (0-10) slider
+  const romSlider = document.getElementById('romance-level-slider');
+  const romBadge = document.getElementById('romance-level-badge');
+  function syncRomanceLevelUI(lvl) {
+    const clamped = Math.max(0, Math.min(10, Math.round(Number(lvl) || 0)));
+    selectedRomanceLevel = clamped;
+    try { localStorage.setItem(ROMANCE_LEVEL_KEY, String(clamped)); } catch (_) {}
+    if (state) state.romanceLevel = clamped;
+    if (romSlider) romSlider.value = String(clamped);
+    if (romBadge) romBadge.textContent = ROMANCE_LEVEL_LABELS[clamped] || `${clamped}/10`;
+  }
+  if (romSlider) {
+    syncRomanceLevelUI(selectedRomanceLevel);
+    romSlider.addEventListener('input', () => {
+      syncRomanceLevelUI(romSlider.value);
+    });
+  }
 
   // Initialize UI
   buildMoodMirror();
