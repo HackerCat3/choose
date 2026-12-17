@@ -69,20 +69,103 @@ Object.assign(window.STORY_CH1, {
     ],
     choices: [
       {
-        label: 'Ask softly: “Please, Colper… I deserve to know who he is.”',
+        label: 'Ask softly before Lezel wakes up: “Please, Colper… I deserve to know who he is.”',
         mood: 'sad',
-        confidence: 3,
+        confidence: 4,
         love: { colper: 6 },
         boyLove: { colper: 6 },
         next: 'ch6_colper_jezzy',
       },
       {
-        label: 'Stand firm: “Don’t hide this from me like everyone hid Nature.”',
+        label: 'Shout angrily: “Don’t hide this from me like everyone hid Nature!!”',
         mood: 'angry',
-        confidence: 5,
-        love: { colper: -2 },
-        boyLove: { colper: -2 },
+        confidence: -8,
+        rememberBy: 'Colper & Lezel',
+        love: { colper: -6, lezel: -6 },
+        boyLove: { colper: -6, lezel: -6 },
+        next: 'ch6_colper_lezel_overhears',
+      },
+      {
+        label: 'Speak with calm maturity: “I can handle the truth, Dad. Secrets only make it harder to stay safe.”',
+        mood: 'relaxed',
+        statReq: { stat: 'honesty', min: 6 },
+        confidence: 8,
+        rememberBy: 'Colper',
+        love: { colper: 10 },
+        boyLove: { colper: 10 },
+        setFlags: { colperDeepTrust: true },
         next: 'ch6_colper_jezzy',
+      },
+    ],
+  },
+
+  ch6_colper_lezel_overhears: {
+    chapter: 6,
+    bg: 'assets/bg_mansion_hall.png',
+    locationLabel: 'TERSEN MANSION — LEZEL OVERHEARS! (WRONG CHOICE!)',
+    fx: 'rain',
+    mood: 'sad',
+    meet: ['jezzy'],
+    love: { jezzy: 8 },
+    stage: [
+      { id: 'lezel', x: 22, y: 2, scale: 0.92, pose: 'stand', z: 7 },
+      { id: 'lea', x: 50, y: 2, scale: 0.92, pose: 'stand', z: 8 },
+      { id: 'colper', x: 78, y: 2, scale: 0.94, pose: 'stand', z: 7 },
+    ],
+    speaker: 'lezel',
+    timed: { seconds: 10, prompt: 'LEZEL IS PANICKING — ANSWER QUICKLY!', defaultChoiceIdx: 1 },
+    lines: [
+      {
+        speaker: null,
+        mood: 'surprised',
+        text: 'WRONG CHOICE! Your voice echoes loudly up the marble stairwell—a door flies open upstairs, and Lezel rushes down pale as snow, clutching the banister! (-8 Confidence)',
+      },
+      {
+        speaker: 'lezel',
+        mood: 'sad',
+        text: '“Jezzy?!” Lezel’s voice breaks completely. “Lea, PLEASE—the Techies took your baby brother AND killed my best friend in the Normal Land! Promise me right now you will NOT go looking for them—you are staying inside this house today!”',
+      },
+      {
+        speaker: 'colper',
+        mood: 'sad',
+        text: 'Colper looks heartbroken between you and Lezel, gently gripping her shaking shoulders: “Lea… I tried to keep your mom from reliving this.”',
+      },
+    ],
+    choices: [
+      {
+        label: 'Hug Lezel softly until she calms down, then slip quietly out to the woods later',
+        mood: 'sad',
+        confidence: 4,
+        love: { lezel: 6, colper: 4 },
+        boyLove: { lezel: 6, colper: 4 },
+        next: 'ch6_bird_call',
+      },
+      {
+        label: 'Bolt straight out the side door before she can stop you!',
+        mood: 'angry',
+        health: -4,
+        confidence: -4,
+        rememberBy: 'Lezel',
+        love: { lezel: -6 },
+        boyLove: { lezel: -6 },
+        next: 'ch6_bird_call',
+      },
+      {
+        label: 'Take Lezel’s trembling hands and calm her panic with heartfelt empathy!',
+        mood: 'sad',
+        skillCheck: {
+          stat: 'compassion',
+          dc: 13,
+          itemBonus: 'petal_necklace',
+          passNext: 'ch6_bird_call',
+          failNext: 'ch6_bird_call',
+          passReward: {
+            confidence: 8,
+            love: { lezel: 10, colper: 6 },
+            boyLove: { lezel: 10, colper: 6 },
+          },
+          failPenalty: { confidence: -5, love: { lezel: -4 } },
+        },
       },
     ],
   },
@@ -256,15 +339,11 @@ Object.assign(window.STORY_CH1, {
 
   ch6_birkz_comfort: {
     chapter: 6,
-    bg: 'assets/bg_purple_woods.png',
+    bg: 'assets/scene_ch6_birkz_hug.png',
     locationLabel: 'QUIET WOODS CLEARING — “BIRKZEA”',
     fx: 'sunlight',
     mood: 'embarrassed',
-    stage: [
-      { id: 'birkz', x: 34, y: 2, scale: 0.95, pose: 'stand', z: 7 },
-      { id: 'lea', x: 50, y: 2, scale: 0.93, pose: 'stand', z: 8 },
-      { id: 'weliem', x: 82, y: 2, scale: 0.94, pose: 'stand', z: 6 },
-    ],
+    stage: [],
     speaker: 'birkz',
     lines: [
       {
@@ -342,26 +421,76 @@ Object.assign(window.STORY_CH1, {
     ],
     choices: [
       {
-        label: '“Let’s keep our circle tight—only people we trust 100%.”',
-        mood: 'relaxed',
+        label: '“I’ll recruit Torrence and Ylera in Bloom—the more people helping, the better.”',
+        major: true,
+        mood: 'happy',
+        health: 4,
         confidence: 4,
-        love: { weliem: 5, birkz: 4 },
-        boyLove: { weliem: 6, birkz: 4 },
-        setRel: { weliem: 'close_friend' },
-        setBoyRel: { weliem: 'close_friend' },
+        love: { birkz: 4, weliem: 4 },
+        boyLove: { birkz: 4, weliem: 4 },
         next: 'ch6_meet_ioes',
       },
       {
-        label: '“Promise me nobody investigates alone—we look out for each other.”',
+        label: '“No—keep our circle tight. Just the three of us for now.”',
+        major: true,
+        mood: 'relaxed',
+        confidence: 6,
+        rememberBy: 'Birkz & Weliem',
+        love: { weliem: 7, birkz: 6 },
+        boyLove: { weliem: 8, birkz: 6 },
+        setRel: { weliem: 'close_friend' },
+        setBoyRel: { weliem: 'close_friend' },
+        setFlags: { ch6TightCircle: true },
+        next: 'ch6_tight_circle',
+      },
+      {
+        label: 'Set up a private encrypted Team Jezzy channel on your Crystal Bird, then recruit Bloom Plaza!',
+        requireItem: 'crystal_bird',
+        major: true,
         mood: 'happy',
-        health: 4,
-        confidence: 3,
-        love: { birkz: 6, weliem: 4 },
-        boyLove: { birkz: 6, weliem: 5 },
-        setRel: { birkz: 'close_friend' },
+        confidence: 8,
+        rememberBy: 'Team Jezzy',
+        love: { birkz: 6, weliem: 6 },
+        boyLove: { birkz: 6, weliem: 6 },
+        setFlags: { encryptedBirdNetwork: true },
         next: 'ch6_meet_ioes',
       },
     ],
+  },
+
+  // =========================================================
+  // CH6 ALTERNATE PATH: KEEP THE CIRCLE TIGHT (JUST LEA, WELIEM & BIRKZ)
+  // =========================================================
+  ch6_tight_circle: {
+    chapter: 6,
+    bg: 'assets/bg_purple_woods.png',
+    locationLabel: 'QUIET WOODS CLEARING — A TIGHT CIRCLE',
+    fx: 'sunlight',
+    mood: 'relaxed',
+    stage: [
+      { id: 'birkz', x: 24, y: 2, scale: 0.94, pose: 'stand', z: 7 },
+      { id: 'lea', x: 52, y: 2, scale: 0.93, pose: 'stand', z: 8 },
+      { id: 'weliem', x: 80, y: 2, scale: 0.94, pose: 'stand', z: 7 },
+    ],
+    speaker: 'weliem',
+    lines: [
+      {
+        speaker: 'weliem',
+        mood: 'relaxed',
+        text: 'Weliem gives a sharp, approving nod. “Smart. Fewer people means less chance word gets back to the Techies—or your mom.”',
+      },
+      {
+        speaker: 'birkz',
+        mood: 'happy',
+        text: 'Birkz smiles warmly, holding out his hand for a pact: “Then it’s the three of us. We’ll ask our parents tonight and message you the second we hear anything.”',
+      },
+      {
+        speaker: 'lea',
+        mood: 'happy',
+        text: 'You put your hand over theirs—skipping Bloom Plaza altogether so you can focus completely on finding Jezzy.',
+      },
+    ],
+    next: 'ch6_finale',
   },
 
   // =========================================================
@@ -538,14 +667,11 @@ Object.assign(window.STORY_CH1, {
 
   ch6_choose_birkz: {
     chapter: 6,
-    bg: 'assets/bg_bloom_plaza.png',
+    bg: 'assets/scene_ch6_birkz_hug.png',
     locationLabel: 'BLOOM PLAZA — HEART SET ON BIRKZ',
     fx: 'sunlight',
     mood: 'embarrassed',
-    stage: [
-      { id: 'lea', x: 34, y: 2, scale: 0.93, pose: 'stand', z: 8 },
-      { id: 'torrence', x: 70, y: 2, scale: 0.95, pose: 'stand', z: 7 },
-    ],
+    stage: [],
     speaker: 'lea',
     lines: [
       {
@@ -574,15 +700,12 @@ Object.assign(window.STORY_CH1, {
 
   ch6_choose_torrence: {
     chapter: 6,
-    bg: 'assets/bg_bloom_plaza.png',
+    bg: 'assets/scene_ch6_torrence_promise.png',
     locationLabel: 'BLOOM PLAZA — HEART SET ON TORRENCE',
     fx: 'sunlight',
     mood: 'in_love',
     sfx: 'fanfare',
-    stage: [
-      { id: 'lea', x: 36, y: 2, scale: 0.93, pose: 'stand', z: 8 },
-      { id: 'torrence', x: 66, y: 2, scale: 0.95, pose: 'stand', z: 7 },
-    ],
+    stage: [],
     speaker: 'lea',
     lines: [
       {
@@ -611,14 +734,11 @@ Object.assign(window.STORY_CH1, {
 
   ch6_choose_weliem: {
     chapter: 6,
-    bg: 'assets/bg_bloom_plaza.png',
+    bg: 'assets/scene_ch6_weliem_oath.png',
     locationLabel: 'BLOOM PLAZA — SURPRISE FEELINGS FOR WELIEM',
     fx: 'sunlight',
     mood: 'embarrassed',
-    stage: [
-      { id: 'lea', x: 34, y: 2, scale: 0.93, pose: 'stand', z: 8 },
-      { id: 'torrence', x: 70, y: 2, scale: 0.95, pose: 'stand', z: 7 },
-    ],
+    stage: [],
     speaker: 'lea',
     lines: [
       {
@@ -743,16 +863,13 @@ Object.assign(window.STORY_CH1, {
   // =========================================================
   ch6_finale: {
     chapter: 6,
-    bg: 'assets/bg_bloom_plaza.png',
+    bg: 'assets/scene_ch6_team_jezzy.png',
     locationLabel: 'END OF CHAPTER 6 — THE HUNT FOR THE TECHIES',
     fx: 'sunlight',
     sfx: 'fanfare',
     mood: 'surprised',
     item: { img: 'assets/item_bird.png', label: 'INCOMING MESSAGES — BIRKZ, WELIEM & YLERA' },
-    stage: [
-      { id: 'lea', x: 34, y: 2, scale: 0.93, pose: 'stand', z: 8 },
-      { id: 'torrence', x: 70, y: 2, scale: 0.95, pose: 'stand', z: 7 },
-    ],
+    stage: [],
     speaker: 'lea',
     lines: [
       {
@@ -766,6 +883,7 @@ Object.assign(window.STORY_CH1, {
       },
     ],
     choices: [
+      { label: '▶ Continue to Chapter 7: Tidal Secrets & New Crushes', major: true, next: 'ch7_start' },
       { label: '♥ Open Relationships', action: 'open_love' },
       { label: '★ Open Crystal Bird', action: 'open_bird' },
       { label: '↻ Replay Chapter 6', action: 'start_ch6' },

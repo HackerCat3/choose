@@ -106,7 +106,32 @@ Object.assign(window.STORY_CH1, {
         confidence: 4,
         next: 'ch4_pollution_respect',
       },
+      {
+        label: 'Reach gently for Lezel’s hand—“You don’t have to hide how much it hurts, Mom. I’m right here.”',
+        mood: 'sad',
+        statReq: { stat: 'compassion', min: 6 },
+        confidence: 8,
+        rememberBy: 'Lezel',
+        love: { lezel: 10 },
+        boyLove: { lezel: 10 },
+        setFlags: { lezelDeepTrust: true },
+        unlockEnding: 'end_ch4_healed_grief',
+        next: 'ch4_pollution_deep_trust',
+      },
     ],
+  },
+
+  ch4_pollution_deep_trust: {
+    chapter: 4,
+    bg: 'assets/scene_ch4_heart_to_heart.png',
+    locationLabel: "LEA'S BEDROOM — UNSPOKEN GRIEF HEALED",
+    fx: 'sunlight',
+    sfx: 'chime',
+    mood: 'relaxed',
+    stage: [],
+    speaker: 'lezel',
+    text: 'Lezel’s eyes brim with startled tears—and she pulls you into a fierce, trembling hug. “Thirteen years apart and you still read my heart in half a second, my sweet Opal. One day soon I’ll tell you everything about the Normal Land… I promise.” Your bond with Lezel deepens unmistakably.',
+    next: 'ch4_synergy_ask',
   },
 
   ch4_pollution_press: {

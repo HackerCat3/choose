@@ -90,6 +90,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'happy',
     stage: { left: 'lea', right: 'torrence' },
     speaker: 'torrence',
+    timed: { seconds: 11, prompt: 'THE LATE BELL IS SECONDS AWAY — ANSWER TORRENCE!', defaultChoiceIdx: 1 },
     text: '“Come on, Lea,” Torrence says, taking your hand. You ignore your hair turning yellow with pink streaks. “It’s Individual Power Studies—just the two of us! We’re Tidals: people who control wind, water, and energy. We have wind—ME—water—you—and… I don’t know who energy is.”',
     choices: [
       {
@@ -97,6 +98,7 @@ Object.assign(window.STORY_CH1, {
         major: true,
         mood: 'in_love',
         trait: 'bold',
+        rememberBy: 'Torrence',
         love: { torrence: 6 },
         boyLove: { torrence: 3 },
         setRel: { torrence: 'crush' },
@@ -357,7 +359,41 @@ Object.assign(window.STORY_CH1, {
         love: { birkz: -1 },
         next: 'ch3_birkz_sit_groan',
       },
+      {
+        label: 'Lift stream droplets into midair to dance alongside Birkz’s floating purple petals!',
+        mood: 'happy',
+        skillCheck: {
+          stat: 'courage',
+          dc: 14,
+          itemBonus: 'opal_pendant',
+          passNext: 'ch3_woods_gravity_sync',
+          failNext: 'ch3_birkz_sit_invite',
+          passReward: {
+            confidence: 10,
+            love: { birkz: 6 },
+            boyLove: { birkz: 8 },
+            setFlags: { woodsGravitySync: true },
+            unlockEnding: 'end_ch3_gravity_sync',
+          },
+          failPenalty: { confidence: -3 },
+        },
+      },
     ],
+  },
+  ch3_woods_gravity_sync: {
+    chapter: 3,
+    bg: 'assets/bg_purple_woods.png',
+    locationLabel: 'PURPLE-FLOWER CLEARING — DANCING WITH GRAVITY',
+    fx: 'sparkle',
+    sfx: 'sparkle',
+    mood: 'happy',
+    stage: [
+      { id: 'lea', x: 38, y: 14, scale: 0.88, pose: 'sit', z: 6 },
+      { id: 'birkz', x: 62, y: 14, scale: 0.88, pose: 'sit', z: 6 },
+    ],
+    speaker: 'birkz',
+    text: 'Dozens of tiny stream droplets rise at your fingertip and orbit Birkz’s suspended purple petals like miniature moons! Birkz’s eyes light up in genuine amazement: “Whoa… Lea, our powers literally harmonize. No wonder your parents let me hang out in this clearing—I had a feeling you’d love it here.”',
+    next: 'ch3_petal_necklace',
   },
   ch3_birkz_sit_invite: {
     chapter: 3,

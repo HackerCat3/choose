@@ -150,7 +150,7 @@ window.ROMANCE_DATA = {
       accept: '“Yes,” says Torrence. “I would love to.” “Really?” you ask, thrilled. Torrence holds your hands. “I like you too,” says Torrence.',
       thinkAboutIt: 'Torrence rubs the back of his neck, flustered. “Can I think about it for a little bit, Lea? I’ll tell you my answer before the day ends.”',
       decline: '“Lea… you’re really special to me… but I’m not ready for that. Can we just be friends?” Your heart drops. “Okay.”',
-      boyAsksLea: '“Lea?” Torrence says, fidgeting and flustered. “Yes, Torrence?” you say curiously. “Do you want to… to… date… me?” Torrence asks the question upfront. “I’ve liked you since [placeholder].”',
+      boyAsksLea: '“Lea?” Torrence says, fidgeting and flustered. “Yes, Torrence?” you say curiously. “Do you want to… to… date… me?” Torrence asks the question upfront. “I’ve liked you since the day we met.”',
       leaSaysYes: '“Yes,” you say without hesitation. “Yes, I would love to.” Torrence gives you a tight hug. “Thank you.” “You are every bit as special to me as I am to you,” you say.',
       leaSaysNo: '“I’m so sorry, Torrence,” you start. Torrence’s shoulders slump and he walks away leaving both of our hearts broken.',
       breakup: 'Torrence looks down, his wind energy going completely still. “Oh… I understand, Lea. Thanks for being honest with me.”',

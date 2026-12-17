@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
   <title>Nature: The Opal's Awakening — Arcade CYOA</title>
-  <link rel="stylesheet" href="styles.css?v=wardrobe2">
+  <link rel="stylesheet" href="styles.css?v=gamble1">
+  <link rel="stylesheet" href="start-page.css?v=uifix2">
 </head>
-<body>
+<body class="on-start-page">
   <!-- Inline SVG Filters for Lea's 12-Color Mood Hair (100% file:// & http:// safe, preserves pixel shading) -->
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
     <defs>
@@ -27,6 +29,115 @@
       </filter>
     </defs>
   </svg>
+  <!-- Dedicated Full-Page Start Screen -->
+  <section class="title-overlay start-page" id="title-overlay" aria-label="Start Screen">
+    <div class="title-bubbles" aria-hidden="true"></div>
+
+    <!-- Neat Centered Start Page Container -->
+    <div class="start-page-shell">
+      <header class="start-page-header">
+        <button type="button" class="arcade-btn start-corner-settings" id="btn-settings-start" title="Open Settings">
+          ⚙ SETTINGS
+        </button>
+        <span class="title-badge">PIXEL VISUAL NOVEL • CHOOSE YOUR OWN ADVENTURE</span>
+        <h1 class="title-logo">NATURE</h1>
+        <p class="title-sub">The Opal’s Awakening</p>
+      </header>
+
+      <div class="start-page-grid">
+        <!-- Left Column: Character Preview & Outfit -->
+        <div class="start-col start-left-col">
+          <div class="title-preview-rig start-preview-rig" id="title-preview-rig">
+            <div class="lea-rig" id="title-lea-rig" data-mood="happy" data-filter="title">
+              <img class="lea-layer lea-hair-img lea-hair-title" src="assets/lea_hair_mask.png" alt="" fetchpriority="high" decoding="async">
+              <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea" fetchpriority="high" decoding="async">
+              <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="" fetchpriority="high" decoding="async">
+            </div>
+            <img class="title-other-sprite hidden" id="title-other-sprite" src="assets/torrence.png" alt="Selected character" loading="lazy" decoding="async">
+            <div class="outfit-overlay-layer" id="title-outfit-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="start-char-meta" id="char-sampler-meta">Lea Tersen • Bubbling / Water / Opal</div>
+          <p class="title-tagline start-tagline" id="title-tagline">
+            Thirteen years in the Normal Land. One opalescent secret.
+          </p>
+          <div class="start-personality-preview" id="start-personality-preview" aria-label="Starting Personality Points"></div>
+          <button type="button" class="arcade-btn wardrobe-cta-btn start-wardrobe-btn" id="btn-open-wardrobe-title">
+            ✦ DRESS CHARACTER
+          </button>
+          <button type="button" class="arcade-btn secondary start-wardrobe-btn" id="btn-open-custom-char" style="margin-top:8px !important;">
+            ✦ CREATE CHARACTER
+          </button>
+        </div>
+
+        <!-- Right Column: Character Picker & Chapters -->
+        <div class="start-col start-right-col">
+          <div class="start-section">
+            <h2 class="start-section-label">1. CHOOSE CHARACTER</h2>
+            <div class="char-sampler-grid start-char-grid" id="char-sampler-grid" role="radiogroup" aria-label="Choose your character"></div>
+          </div>
+
+          <div class="start-section">
+            <h2 class="start-section-label">2. JUMP INTO A CHAPTER</h2>
+            <div class="title-actions start-chapters-grid">
+              <button type="button" class="arcade-btn primary" id="btn-new-game">▶ CH 1</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch2">▶ CH 2</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch3">▶ CH 3</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch4">▶ CH 4</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch5">▶ CH 5</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch6">▶ CH 6</button>
+              <button type="button" class="arcade-btn primary" id="btn-play-ch7">▶ CH 7</button>
+            </div>
+            <div class="start-save-controls">
+              <div class="start-resume-row">
+                <button type="button" class="arcade-btn secondary hidden start-continue-btn" id="btn-continue">
+                  ↻ CONTINUE SAVED GAME
+                </button>
+                <button type="button" class="arcade-btn secondary hidden start-bookmarks-btn" id="btn-open-bookmarks-start">
+                  🔖 BOOKMARKS
+                </button>
+              </div>
+              <div class="start-save-bar">
+                <span class="start-save-status" id="start-save-status" role="status" aria-live="polite">💾 Progress auto-saves to local storage</span>
+                <button type="button" class="arcade-btn start-reset-all-btn" id="btn-reset-all-start">
+                  ↺ RESET ALL PROGRESS
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-section start-romance-panel" id="romance-level-box" data-romance-tier="classic" aria-label="Romance and Story Intensity">
+            <div class="romance-level-head">
+              <h2 class="start-section-label">3. ROMANCE &amp; STORY INTENSITY</h2>
+              <output class="romance-level-badge" id="romance-level-badge" for="romance-level-slider">7/10 • Dramatic Sparks</output>
+            </div>
+            <input type="range" id="romance-level-slider" class="romance-level-slider" min="0" max="10" step="1" value="7" aria-label="Romance Level from 0 to 10">
+            <div class="romance-level-ticks" aria-hidden="true">
+              <span>0 Friends</span>
+              <span>3 Sweet</span>
+              <span>5 Classic</span>
+              <span>8 Drama</span>
+              <span>10 Max ♥</span>
+            </div>
+            <p class="romance-level-desc" id="romance-level-desc">Rivalry tension, bold hallway flirting, walk-ins &amp; daring kisses unlock.</p>
+            <div class="crush-pref-row">
+              <h2 class="start-section-label crush-pref-label">♥ CRUSH ON</h2>
+              <div class="settings-speed-group" id="start-crush-pref-group" role="radiogroup" aria-label="Choose who you can crush on">
+                <button type="button" role="radio" aria-checked="true" class="settings-speed-btn" data-crush-pref="auto">Default</button>
+                <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="boys">Boys</button>
+                <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="girls">Girls</button>
+                <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="both">Both</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="start-page-footer">
+        <p class="title-hint">Click or press [SPACE] to read • [1–4] to pick a choice • [Z] to go back</p>
+      </footer>
+    </div>
+  </section>
+
   <div class="arcade-room">
     <main class="arcade-cabinet" aria-label="Nature Retro Arcade Cabinet">
       <!-- Arcade Marquee Header -->
@@ -34,7 +145,7 @@
         <div class="marquee-screw" aria-hidden="true"></div>
         <div class="marquee-title-wrap">
           <span class="marquee-kicker" id="marquee-kicker">ANTIGRAVITY ARCADE • CHAPTER 1</span>
-          <h1 class="marquee-title">NATURE: THE OPAL'S AWAKENING</h1>
+          <p class="marquee-title">NATURE: THE OPAL'S AWAKENING</p>
         </div>
         <div class="marquee-screw" aria-hidden="true"></div>
       </header>
@@ -53,16 +164,28 @@
             <img id="hud-pendant-img" src="assets/item_pendant_white.png" alt="Hevenzen Pendant">
             <span id="hud-score">SCORE: ---</span>
           </div>
+          <button type="button" class="hud-chip personality-hud-chip" id="hud-personality-chip" title="Open Personality Points &amp; NPCs Studio (P)">
+            🌟 GOLDEN BEACON
+          </button>
+          <button type="button" class="hud-chip family-alert-chip hidden" id="hud-family-chip" title="Parent Punishment Active — Click to open Family Hub">
+            🏠 GROUNDED
+          </button>
         </div>
 
         <div class="hud-right">
+          <button type="button" class="hud-btn" id="btn-home" title="Return to Start Screen">
+            ⌂ MENU
+          </button>
           <button type="button" class="hud-btn" id="btn-theme" aria-pressed="false" title="Switch between Light and Dark Mode">
             ☀ LIGHT
           </button>
-          <button type="button" class="hud-btn" id="btn-crt" aria-pressed="false" title="Toggle CRT Scanlines">
+          <button type="button" class="hud-btn" id="btn-settings-hud" title="Open Settings (Sound, Speed, CRT &amp; Options)">
+            ⚙ SETTINGS
+          </button>
+          <button type="button" class="hud-btn hidden" id="btn-crt" aria-pressed="false" title="Toggle CRT Scanlines">
             CRT: OFF
           </button>
-          <button type="button" class="hud-btn" id="btn-sfx" aria-pressed="true" title="Toggle 8-bit Sound Effects">
+          <button type="button" class="hud-btn hidden" id="btn-sfx" aria-pressed="true" title="Toggle 8-bit Sound Effects">
             SFX: ON
           </button>
           <button type="button" class="hud-btn bird-btn" id="btn-bird" title="Open Crystal Bird Menu (B)">
@@ -94,101 +217,86 @@
       <!-- Storybook Viewport Frame -->
       <section class="crt-bezel">
         <div class="crt-screen" id="crt-screen">
-          <!-- Title Screen Overlay -->
-          <div class="title-overlay" id="title-overlay">
-            <div class="title-bubbles" aria-hidden="true"></div>
-            <div class="title-card">
-              <div class="title-badge">PIXEL CHOOSE-YOUR-OWN-ADVENTURE</div>
-              <h2 class="title-logo">NATURE</h2>
-              <p class="title-sub">Chapter 1: The Opal's Awakening</p>
-              <div class="title-preview-rig" id="title-preview-rig">
-                <div class="lea-rig" id="title-lea-rig" data-mood="happy" data-filter="title">
-                  <img class="lea-layer lea-hair-img lea-hair-title" src="assets/lea_hair_mask.png" alt="">
-                  <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
-                  <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="">
-                </div>
-                <img class="title-other-sprite hidden" id="title-other-sprite" src="assets/torrence.png" alt="Selected character">
-                <div class="outfit-overlay-layer" id="title-outfit-overlay" aria-hidden="true"></div>
+          <!-- Active Visual Novel Stage -->
+          <div class="stage-frame">
+            <div class="stage-viewport" id="stage-viewport">
+              <img class="stage-bg" id="stage-bg" src="assets/bg_normal_home.png" alt="Scene background" loading="lazy" decoding="async">
+              <div class="stage-fx" id="stage-fx" aria-hidden="true"></div>
+
+              <!-- Character Standing Container (Full-Body Sprites) -->
+              <div class="stage-characters" id="stage-characters"></div>
+
+              <!-- Centered Item / Relic Reveal Card -->
+              <div class="item-reveal hidden" id="item-reveal" aria-live="polite">
+                <img id="item-reveal-img" src="assets/item_bird.png" alt="" loading="lazy" decoding="async">
+                <span id="item-reveal-label"></span>
               </div>
-              <div class="char-sampler-wrap">
-                <div class="char-sampler-header">
-                  <span class="char-sampler-title">STEP 1: CHOOSE YOUR CHARACTER</span>
-                  <span class="char-sampler-meta" id="char-sampler-meta">Lea Tersen • Bubbling / Water / Opal</span>
-                </div>
-                <div class="char-sampler-grid" id="char-sampler-grid" role="radiogroup" aria-label="Choose your character"></div>
-                <button type="button" class="arcade-btn wardrobe-cta-btn" id="btn-open-wardrobe-title">
-                  ✦ STEP 2: DRESS YOUR CHARACTER (CAPES, TUNICS, DRESSES, BOOTS &amp; MORE)
-                </button>
-                <div class="romance-level-box" id="romance-level-box">
-                  <div class="romance-level-head">
-                    <span class="char-sampler-title">♥ STEP 3: ROMANCE LEVEL (0–10)</span>
-                    <span class="romance-level-badge" id="romance-level-badge">7/10 • High Romance</span>
+
+              <!-- CYOA "Will Remember That" Consequence Feed -->
+              <div class="cyoa-consequence-stack" id="cyoa-consequence-stack" aria-hidden="true"></div>
+
+              <!-- CYOA Plain-English Luck Check Overlay -->
+              <div class="cyoa-dice-overlay hidden" id="cyoa-dice-overlay" role="status" aria-live="polite">
+                <div class="cyoa-dice-card">
+                  <div class="cyoa-dice-kicker" id="cyoa-dice-title">🍀 TESTING YOUR LUCK</div>
+                  <div class="cyoa-dice-dc" id="cyoa-dice-dc">Your traits &amp; items boost your odds</div>
+                  <div class="cyoa-dice-pair" aria-hidden="true">
+                    <div class="cyoa-die" id="cyoa-die-1">6</div>
+                    <span class="cyoa-dice-plus">+</span>
+                    <div class="cyoa-die" id="cyoa-die-2">6</div>
                   </div>
-                  <input type="range" id="romance-level-slider" class="romance-level-slider" min="0" max="10" step="1" value="7" aria-label="Romance Level from 0 to 10">
-                  <div class="romance-level-ticks">
-                    <span>0: None (Friends)</span>
-                    <span>5: Balanced</span>
-                    <span>10: Dating &amp; Romance ♥</span>
-                  </div>
+                  <div class="cyoa-dice-math" id="cyoa-dice-math">Checking your chance…</div>
+                  <div class="cyoa-dice-result" id="cyoa-dice-result">Rolling…</div>
+                  <button type="button" class="arcade-btn primary cyoa-dice-continue hidden" id="btn-cyoa-dice-continue">
+                    Continue ▸
+                  </button>
                 </div>
               </div>
-              <p class="title-tagline" id="title-tagline">
-                Thirteen years in the Normal Land. One opalescent secret.<br>
-                Pick your character, style their outfit, and jump into Nature!
-              </p>
-              <div class="title-actions">
-                <button type="button" class="arcade-btn primary" id="btn-new-game">
-                  ▶ CHAPTER 1
-                </button>
-                <button type="button" class="arcade-btn primary" id="btn-play-ch2">
-                  ▶ CHAPTER 2
-                </button>
-                <button type="button" class="arcade-btn primary" id="btn-play-ch3">
-                  ▶ CHAPTER 3
-                </button>
-                <button type="button" class="arcade-btn primary" id="btn-play-ch4">
-                  ▶ CHAPTER 4
-                </button>
-                <button type="button" class="arcade-btn primary" id="btn-play-ch5">
-                  ▶ CHAPTER 5
-                </button>
-                <button type="button" class="arcade-btn primary" id="btn-play-ch6">
-                  ▶ CHAPTER 6
-                </button>
-                <button type="button" class="arcade-btn secondary hidden" id="btn-continue">
-                  ↻ CONTINUE
-                </button>
+
+              <!-- Achievement Toast -->
+              <div class="achievement-toast hidden" id="achievement-toast" role="status" aria-live="polite">
+                <img src="assets/item_pendant_opal.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <div>
+                  <div class="toast-kicker">ACHIEVEMENT UNLOCKED</div>
+                  <div class="toast-title" id="toast-title"></div>
+                </div>
               </div>
-              <p class="title-hint">Controls: Click or [SPACE] Advance • [1-4] Choose • [B] Crystal Bird</p>
+
+              <!-- CRT Scanline Layer (confined cleanly to the visual stage!) -->
+              <div class="crt-scanlines" aria-hidden="true"></div>
             </div>
           </div>
 
-          <!-- Active Visual Novel Stage -->
-          <div class="stage-viewport" id="stage-viewport">
-            <img class="stage-bg" id="stage-bg" src="assets/bg_normal_home.png" alt="Scene background">
-            <div class="stage-fx" id="stage-fx" aria-hidden="true"></div>
-
-            <!-- Character Standing Slots (Full-Body Sprites) -->
-            <div class="stage-characters" id="stage-characters">
-              <div class="char-slot slot-left" id="slot-left"></div>
-              <div class="char-slot slot-center" id="slot-center"></div>
-              <div class="char-slot slot-right" id="slot-right"></div>
+          <!-- Clean, Simple CYOA Story Bar -->
+          <div class="cyoa-toolbar" id="cyoa-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Story controls">
+            <div class="cyoa-toolbar-group" role="group" aria-label="Reading">
+              <button type="button" class="cyoa-tbtn" id="btn-cyoa-undo" aria-disabled="true" title="Go back to your previous choice [Z]">
+                ← Back
+              </button>
+              <button type="button" class="cyoa-tbtn" id="btn-cyoa-log" title="Read what happened so far [L]">
+                📜 History
+              </button>
             </div>
-
-            <!-- Centered Item / Relic Reveal Card -->
-            <div class="item-reveal hidden" id="item-reveal" aria-live="polite">
-              <img id="item-reveal-img" src="assets/item_bird.png" alt="">
-              <span id="item-reveal-label"></span>
+            <span class="cyoa-toolbar-sep" role="separator" aria-orientation="vertical"></span>
+            <div class="cyoa-toolbar-group" role="group" aria-label="Adventure">
+              <button type="button" class="cyoa-tbtn" id="btn-cyoa-bag" title="View &amp; use your items [I]">
+                🎒 Items <span class="cyoa-tbadge" id="cyoa-bag-badge">0</span>
+              </button>
+              <button type="button" class="cyoa-tbtn" id="btn-cyoa-saves" title="Save or load your spot [F5]">
+                🔖 Save
+              </button>
+              <button type="button" class="cyoa-tbtn cyoa-tbtn-paths" id="btn-cyoa-paths" title="View story paths &amp; endings [M]">
+                🗺️ Paths
+              </button>
             </div>
+          </div>
+          <p class="sr-only" id="cyoa-toolbar-status" role="status"></p>
+          <div class="sr-only" id="cyoa-live-region" aria-live="polite"></div>
 
-            <!-- Achievement Toast -->
-            <div class="achievement-toast hidden" id="achievement-toast" role="status" aria-live="polite">
-              <img src="assets/item_pendant_opal.png" alt="" aria-hidden="true">
-              <div>
-                <div class="toast-kicker">ACHIEVEMENT UNLOCKED</div>
-                <div class="toast-title" id="toast-title"></div>
-              </div>
-            </div>
+          <!-- Pinned Timed Crisis Countdown Strip (never scrolls out of view!) -->
+          <div class="cyoa-timed-bar hidden" id="cyoa-timed-bar" role="timer" aria-live="off">
+            <div class="cyoa-timed-label" id="cyoa-timed-label">⏱ DECIDE FAST!</div>
+            <div class="cyoa-timed-track"><div class="cyoa-timed-fill" id="cyoa-timed-fill"></div></div>
           </div>
 
           <!-- Dialogue & Choices Box -->
@@ -205,9 +313,6 @@
             <div class="romance-quick-bar hidden" id="romance-quick-bar" role="group" aria-label="Full Romance Actions"></div>
             <div class="choices-list" id="choices-list" role="group" aria-label="Story Choices"></div>
           </div>
-
-          <!-- CRT Scanline Layer -->
-          <div class="crt-scanlines" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -218,24 +323,35 @@
           <span id="deck-hint">Press SPACE or click text to continue</span>
         </div>
         <div class="deck-actions">
+          <button type="button" class="deck-btn love-deck-btn" id="btn-love-chart" title="View Relationships">
+            ♥ Relationships
+          </button>
+          <button type="button" class="deck-btn family-deck-btn" id="btn-family-hub" title="Mom &amp; Dad Moments &amp; Family Trust">
+            🏠 Family
+          </button>
+          <button type="button" class="deck-btn wardrobe-deck-btn" id="btn-wardrobe" title="Switch Character &amp; Dress Up">
+            ✦ Wardrobe
+          </button>
           <button type="button" class="deck-btn call-deck-btn" id="btn-bird-call" title="Call someone on your Crystal Bird">
-            📞 BIRD CALL
+            📞 Call
           </button>
-          <button type="button" class="deck-btn love-deck-btn" id="btn-love-chart" title="View Lea's Relationships">
-            ♥ RELATIONSHIPS
-          </button>
-          <button type="button" class="deck-btn wardrobe-deck-btn" id="btn-wardrobe" title="Switch Character & Dress Up">
-            ✦ WARDROBE
-          </button>
-          <button type="button" class="deck-btn" id="btn-mood-demo" title="Preview Lea's 12 Mood Hair Colors">
-            MOOD MIRROR
-          </button>
-          <button type="button" class="deck-btn" id="btn-dev-cheat" title="Developer Relationship Cheat Tool">
-            ⚙ DEV
-          </button>
-          <button type="button" class="deck-btn" id="btn-restart" title="Restart Chapter 1">
-            RESET
-          </button>
+          <details class="deck-more-menu" id="deck-more-menu">
+            <summary class="deck-btn deck-more-trigger" title="More tools (Personality, Mood Mirror, Dev &amp; Reset)">⋯ More</summary>
+            <div class="deck-more-pop" role="group" aria-label="More tools">
+              <button type="button" class="deck-btn personality-deck-btn" id="btn-personality-hub" title="View &amp; Tune Personality Traits (P)">
+                ✦ Personality
+              </button>
+              <button type="button" class="deck-btn" id="btn-mood-demo" title="Preview Lea's 12 Mood Hair Colors">
+                ✨ Mood Mirror
+              </button>
+              <button type="button" class="deck-btn" id="btn-dev-cheat" title="Developer Cheat Tool">
+                ⚙ Dev Tools
+              </button>
+              <button type="button" class="deck-btn reset-all-deck-btn" id="btn-restart" title="Reset all saved progress and start fresh">
+                ↺ Reset All
+              </button>
+            </div>
+          </details>
         </div>
       </footer>
     </main>
@@ -246,7 +362,7 @@
     <div class="bird-shell">
       <header class="bird-header">
         <div class="bird-title-group">
-          <img src="assets/item_bird.png" alt="" class="bird-header-icon">
+          <img src="assets/item_bird.png" alt="" class="bird-header-icon" loading="lazy" decoding="async">
           <div>
             <h2 id="bird-modal-title">CRYSTAL BIRD PROJECTION</h2>
             <p class="bird-subtitle">Thumbprint Authorized • Lea Tersen</p>
@@ -256,28 +372,28 @@
       </header>
 
       <nav class="bird-tabs" role="tablist" aria-label="Crystal Bird Sections">
-        <button type="button" class="bird-tab active" role="tab" aria-selected="true" data-tab="achievements">
+        <button type="button" id="bird-tab-achievements" class="bird-tab active" role="tab" aria-selected="true" aria-controls="tab-achievements" data-tab="achievements">
           ★ ACHIEVEMENTS
         </button>
-        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="hooting">
+        <button type="button" id="bird-tab-hooting" class="bird-tab" role="tab" aria-selected="false" aria-controls="tab-hooting" data-tab="hooting">
           ✉ HOOTING LOG
         </button>
-        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="misting">
+        <button type="button" id="bird-tab-misting" class="bird-tab" role="tab" aria-selected="false" aria-controls="tab-misting" data-tab="misting">
           ☁ MISTING MAP
         </button>
-        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="love">
+        <button type="button" id="bird-tab-love" class="bird-tab" role="tab" aria-selected="false" aria-controls="tab-love" data-tab="love">
           ♥ RELATIONSHIPS
         </button>
-        <button type="button" class="bird-tab" role="tab" aria-selected="false" data-tab="call">
+        <button type="button" id="bird-tab-call" class="bird-tab" role="tab" aria-selected="false" aria-controls="tab-call" data-tab="call">
           📞 CALL
         </button>
       </nav>
 
       <div class="bird-body">
         <!-- Tab 1: Achievements & Pendant -->
-        <section class="bird-panel active" id="tab-achievements" role="tabpanel">
+        <section class="bird-panel active" id="tab-achievements" role="tabpanel" aria-labelledby="bird-tab-achievements">
           <div class="status-banner">
-            <img id="bird-pendant-img" src="assets/item_pendant_white.png" alt="Hevenzen Pendant" class="status-pendant">
+            <img id="bird-pendant-img" src="assets/item_pendant_white.png" alt="Hevenzen Pendant" class="status-pendant" loading="lazy" decoding="async">
             <div class="status-grid">
               <div><span class="stat-label">RANK</span><strong id="bird-rank">Newcomer</strong></div>
               <div><span class="stat-label">TESTING SCORE</span><strong id="bird-score">Pending</strong></div>
@@ -290,19 +406,19 @@
         </section>
 
         <!-- Tab 2: Hooting Log (Characters & Notes) -->
-        <section class="bird-panel" id="tab-hooting" role="tabpanel" hidden>
+        <section class="bird-panel" id="tab-hooting" role="tabpanel" aria-labelledby="bird-tab-hooting" hidden>
           <p class="panel-intro">Naturals you have met in Chapter 1 appear here automatically.</p>
           <div class="hooting-grid" id="bird-hooting-list"></div>
         </section>
 
         <!-- Tab 3: Misting Map (Scene Replay) -->
-        <section class="bird-panel" id="tab-misting" role="tabpanel" hidden>
+        <section class="bird-panel" id="tab-misting" role="tabpanel" aria-labelledby="bird-tab-misting" hidden>
           <p class="panel-intro">Press your thumb to Mist back to any visited Chapter 1–3 location.</p>
           <div class="misting-grid" id="bird-misting-list"></div>
         </section>
 
         <!-- Tab 4: Relationships (Recurring Characters Organized by Filter Pills) -->
-        <section class="bird-panel" id="tab-love" role="tabpanel" hidden>
+        <section class="bird-panel" id="tab-love" role="tabpanel" aria-labelledby="bird-tab-love" hidden>
           <p class="panel-intro" id="love-chart-summary">Track Lea’s relationships with recurring people across Nature.</p>
           <div class="rel-filter-bar" id="rel-filter-bar" role="group" aria-label="Filter relationships">
             <button type="button" class="rel-filter-btn active" data-rel-filter="all">All</button>
@@ -314,9 +430,9 @@
           <div class="pair-lookup-panel hidden" id="pair-lookup-panel">
             <p class="panel-intro">Type any two names in Nature to see how they feel about each other!</p>
             <form class="pair-lookup-form" id="pair-lookup-form">
-              <input type="text" id="pair-name-a" class="dev-input pair-input" list="pair-char-datalist" placeholder="First name (e.g. Torrence)" autocomplete="off">
+              <input type="text" id="pair-name-a" class="dev-input pair-input" list="pair-char-datalist" placeholder="First name (e.g. Torrence)" aria-label="First character name" autocomplete="off">
               <span class="pair-and" aria-hidden="true">↔</span>
-              <input type="text" id="pair-name-b" class="dev-input pair-input" list="pair-char-datalist" placeholder="Second name (e.g. Iezen)" autocomplete="off">
+              <input type="text" id="pair-name-b" class="dev-input pair-input" list="pair-char-datalist" placeholder="Second name (e.g. Iezen)" aria-label="Second character name" autocomplete="off">
               <button type="submit" class="arcade-btn primary pair-check-btn">Check</button>
               <datalist id="pair-char-datalist"></datalist>
             </form>
@@ -335,14 +451,14 @@
         </section>
 
         <!-- Tab 5: Crystal Bird Live Call (In-Browser LLM!) -->
-        <section class="bird-panel" id="tab-call" role="tabpanel" hidden>
+        <section class="bird-panel" id="tab-call" role="tabpanel" aria-labelledby="bird-tab-call" hidden>
           <div class="call-top-bar">
             <label class="call-picker-wrap">
               <span class="call-picker-label">Call on Bird:</span>
               <select id="call-char-select" class="dev-input call-select"></select>
             </label>
             <div class="call-llm-controls">
-              <select id="call-model-select" class="dev-input call-model-select" title="In-browser LLM model">
+              <select id="call-model-select" class="dev-input call-model-select" aria-label="In-browser AI model" title="In-browser LLM model">
                 <option value="Llama-3.2-1B-Instruct-q4f32_1-MLC">Llama 3.2 1B (Best Teen Chat)</option>
                 <option value="Qwen2.5-1.5B-Instruct-q4f32_1-MLC">Qwen2.5 1.5B (Smart Roleplay)</option>
                 <option value="Qwen2.5-0.5B-Instruct-q4f32_1-MLC">Qwen2.5 0.5B (Lightest)</option>
@@ -359,7 +475,7 @@
           </div>
 
           <div class="call-contact-card" id="call-contact-card">
-            <img id="call-contact-avatar" src="assets/torrence.png" alt="" class="call-avatar">
+            <img id="call-contact-avatar" src="assets/torrence.png" alt="" class="call-avatar" loading="lazy" decoding="async">
             <div class="call-contact-info">
               <div class="call-contact-name" id="call-contact-name">Torrence Ioe</div>
               <div class="call-contact-rels" id="call-contact-rels">Lea → Torrence: Crush • Torrence → Lea: Friend</div>
@@ -378,7 +494,7 @@
           </div>
 
           <form class="call-input-row" id="call-form">
-            <input type="text" id="call-input" class="dev-input call-input" placeholder="Type what you want to say on your Crystal Bird…" autocomplete="off" maxlength="260">
+            <input type="text" id="call-input" class="dev-input call-input" placeholder="Type what you want to say on your Crystal Bird…" aria-label="Message to send on Crystal Bird" autocomplete="off" maxlength="260">
             <button type="submit" class="arcade-btn primary call-send-btn" id="btn-call-send">Send</button>
           </form>
         </section>
@@ -402,9 +518,9 @@
       <div class="mood-mirror-body">
         <div class="mirror-preview">
           <div class="lea-rig mirror-rig" id="mirror-lea-rig" data-mood="happy" data-filter="mirror">
-            <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="">
-            <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
-            <img class="lea-layer lea-face-img" id="mirror-lea-face" src="assets/lea_face_happy.png" alt="">
+            <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="" loading="lazy" decoding="async">
+            <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea" loading="lazy" decoding="async">
+            <img class="lea-layer lea-face-img" id="mirror-lea-face" src="assets/lea_face_happy.png" alt="" loading="lazy" decoding="async">
           </div>
           <div class="mirror-caption" id="mirror-caption">HAPPY — Yellow</div>
         </div>
@@ -473,7 +589,8 @@
       <div class="bird-body">
         <p class="boy-asks-text" id="gameover-text"></p>
         <div class="boy-asks-actions">
-          <button type="button" class="arcade-btn primary" id="btn-gameover-replay-ch">↻ Replay Current Chapter</button>
+          <button type="button" class="arcade-btn primary" id="btn-gameover-undo">↶ Turn Back to Last Choice</button>
+          <button type="button" class="arcade-btn secondary" id="btn-gameover-replay-ch">↻ Replay Current Chapter</button>
           <button type="button" class="arcade-btn secondary" id="btn-gameover-restart">↻ Restart from Chapter 1</button>
         </div>
       </div>
@@ -501,11 +618,11 @@
         <div class="dev-grid">
           <div class="dev-box">
             <label class="dev-field">
-              <span>Lea’s feelings: <strong id="dev-lea-val">0</strong>/100</span>
+              <span id="dev-lea-label">Lea’s feelings: <strong id="dev-lea-val">0</strong>/100</span>
               <input type="range" id="dev-lea-range" min="0" max="100" value="0">
             </label>
             <label class="dev-field">
-              <span>Lea’s relationship type</span>
+              <span id="dev-lea-rel-label">Lea’s relationship type</span>
               <select id="dev-lea-rel" class="dev-input"></select>
             </label>
           </div>
@@ -522,11 +639,13 @@
           </div>
         </div>
 
+        <div class="dev-personality-box" id="dev-personality-grid"></div>
+
         <div class="dev-actions">
           <button type="button" class="arcade-btn primary" id="btn-dev-apply">✓ Apply Changes</button>
-          <button type="button" class="arcade-btn secondary" id="btn-dev-max-ch">★ Do highest possible based on chapters for Torrence</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-max-ch">★ Max Possible for Selected Character</button>
           <button type="button" class="arcade-btn secondary" id="btn-dev-full-vitals">♥ Max Health & Confidence</button>
-          <button type="button" class="arcade-btn secondary" id="btn-dev-boy-breakup">💔 Trigger Boy Breakup</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-boy-breakup">💔 Trigger Partner Breakup</button>
           <button type="button" class="arcade-btn secondary" id="btn-dev-npc-date">💞 Start Another Boy Dating</button>
         </div>
         <p class="dev-status" id="dev-status"></p>
@@ -554,12 +673,13 @@
         <div class="wardrobe-layout">
           <div class="wardrobe-stage-card">
             <div class="wardrobe-preview-stage" id="wardrobe-preview-stage">
+              <div class="wardrobe-pedestal" aria-hidden="true"></div>
               <div class="lea-rig wardrobe-lea-rig" id="wardrobe-lea-rig" data-mood="happy" data-filter="mirror">
-                <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="">
-                <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea">
-                <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="">
+                <img class="lea-layer lea-hair-img lea-hair-mirror" src="assets/lea_hair_mask.png" alt="" loading="lazy" decoding="async">
+                <img class="lea-layer lea-body-img" src="assets/lea_body.png" alt="Lea" loading="lazy" decoding="async">
+                <img class="lea-layer lea-face-img" src="assets/lea_face_happy.png" alt="" loading="lazy" decoding="async">
               </div>
-              <img class="wardrobe-other-sprite hidden" id="wardrobe-other-sprite" src="assets/torrence.png" alt="Character preview">
+              <img class="wardrobe-other-sprite hidden" id="wardrobe-other-sprite" src="assets/torrence.png" alt="Character preview" loading="lazy" decoding="async">
               <div class="outfit-overlay-layer" id="wardrobe-outfit-overlay" aria-hidden="true"></div>
             </div>
             <div class="wardrobe-char-badge" id="wardrobe-char-badge">
@@ -567,30 +687,37 @@
               <span id="wardrobe-char-power">Bubbling • Water • Opal</span>
             </div>
             <div class="wardrobe-preview-actions">
-              <button type="button" class="deck-btn" id="btn-wardrobe-random">🎲 Randomize</button>
-              <button type="button" class="deck-btn" id="btn-wardrobe-reset">↺ Default</button>
+              <button type="button" class="wardrobe-mini-btn" id="btn-wardrobe-random">🎲 Randomize</button>
+              <button type="button" class="wardrobe-mini-btn" id="btn-wardrobe-reset">↺ Reset</button>
             </div>
+            <button type="button" class="wardrobe-mini-btn" id="btn-wardrobe-shop" style="width:100%;margin-top:4px;border-color:rgba(244,114,182,0.55);">👗 Dress Shopping Scene</button>
           </div>
 
           <div class="wardrobe-controls">
-            <div class="wardrobe-group">
-              <h3 class="wardrobe-group-title">CAPES &amp; CLOAKS</h3>
-              <div class="wardrobe-pill-grid" id="wardrobe-capes"></div>
+            <div class="wardrobe-tabs" id="wardrobe-tabs" role="tablist" aria-label="Wardrobe categories">
+              <button type="button" id="wtab-tops" class="wardrobe-tab active" data-wtab="tops" role="tab" aria-selected="true" aria-controls="wpanel-tops">✨ Outfits</button>
+              <button type="button" id="wtab-capes" class="wardrobe-tab" data-wtab="capes" role="tab" aria-selected="false" aria-controls="wpanel-capes">🧥 Capes</button>
+              <button type="button" id="wtab-shoes" class="wardrobe-tab" data-wtab="shoes" role="tab" aria-selected="false" aria-controls="wpanel-shoes">🥾 Shoes</button>
+              <button type="button" id="wtab-accessories" class="wardrobe-tab" data-wtab="accessories" role="tab" aria-selected="false" aria-controls="wpanel-accessories">💎 Extras</button>
             </div>
-            <div class="wardrobe-group">
-              <h3 class="wardrobe-group-title">TUNICS, DRESSES, JERKINS &amp; SHIRTS</h3>
-              <div class="wardrobe-pill-grid" id="wardrobe-tops"></div>
+
+            <div class="wardrobe-tab-panels">
+              <div id="wpanel-tops" class="wardrobe-group wardrobe-panel active" role="tabpanel" aria-labelledby="wtab-tops" data-wpanel="tops">
+                <div class="wardrobe-pill-grid" id="wardrobe-tops"></div>
+              </div>
+              <div id="wpanel-capes" class="wardrobe-group wardrobe-panel" role="tabpanel" aria-labelledby="wtab-capes" data-wpanel="capes">
+                <div class="wardrobe-pill-grid" id="wardrobe-capes"></div>
+              </div>
+              <div id="wpanel-shoes" class="wardrobe-group wardrobe-panel" role="tabpanel" aria-labelledby="wtab-shoes" data-wpanel="shoes">
+                <div class="wardrobe-pill-grid" id="wardrobe-shoes"></div>
+              </div>
+              <div id="wpanel-accessories" class="wardrobe-group wardrobe-panel" role="tabpanel" aria-labelledby="wtab-accessories" data-wpanel="accessories">
+                <div class="wardrobe-pill-grid" id="wardrobe-accessories"></div>
+              </div>
             </div>
-            <div class="wardrobe-group">
-              <h3 class="wardrobe-group-title">BOOTS, HEELS &amp; FOOTWEAR</h3>
-              <div class="wardrobe-pill-grid" id="wardrobe-shoes"></div>
-            </div>
-            <div class="wardrobe-group">
-              <h3 class="wardrobe-group-title">ACCESSORIES</h3>
-              <div class="wardrobe-pill-grid" id="wardrobe-accessories"></div>
-            </div>
-            <div class="wardrobe-group">
-              <h3 class="wardrobe-group-title">OUTFIT COLOR PALETTE</h3>
+
+            <div class="wardrobe-palette-bar">
+              <span class="wardrobe-group-title">COLOR PALETTE</span>
               <div class="wardrobe-palette-row" id="wardrobe-palettes"></div>
             </div>
           </div>
@@ -605,23 +732,380 @@
     </div>
   </dialog>
 
-  <script src="js/moods.js?v=pov1"></script>
-  <script src="js/audio.js?v=pov1"></script>
-  <script src="js/romance-dialogue.js?v=pov1"></script>
-  <script src="js/wardrobe.js?v=wardrobe2"></script>
-  <script src="js/story-ch1.js?v=romlvl2"></script>
-  <script src="js/story-ch2.js?v=romlvl2"></script>
-  <script src="js/story-ch3.js?v=romlvl2"></script>
-  <script src="js/story-ch4.js?v=romlvl2"></script>
-  <script src="js/story-ch5.js?v=romlvl2"></script>
-  <script src="js/story-ch6.js?v=romlvl2"></script>
-  <script src="js/story-pov.js?v=romlvl2"></script>
-  <script src="js/pov-torrence.js?v=romlvl2"></script>
-  <script src="js/pov-birkz.js?v=romlvl2"></script>
-  <script src="js/pov-weliem.js?v=romlvl2"></script>
-  <script src="js/pov-ylera.js?v=romlvl2"></script>
-  <script src="js/pov-iezen.js?v=romlvl2"></script>
-  <script src="js/engine.js?v=rom10d"></script>
-  <script type="module" src="js/bird-call.js?v=romlvl2"></script>
+  <!-- Custom Character Creator Modal (Main Start Screen) -->
+  <dialog class="arcade-modal settings-modal" id="custom-char-modal" aria-labelledby="custom-char-modal-title">
+    <div class="settings-card">
+      <div class="settings-header">
+        <h2 id="custom-char-modal-title">✦ CREATE CUSTOM CHARACTER</h2>
+        <button type="button" class="modal-close-btn" id="btn-close-custom-char" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="cc-preview-banner">
+          <img id="dev-cc-preview-img" class="cc-preview-img" src="assets/lea_body.png" alt="Character preview">
+          <div class="cc-preview-copy">
+            <strong>Build Your Own Natural!</strong><br>
+            Includes a full 6-chapter story with your parents, Linnet school drama, rivalry, secrets &amp; Team Jezzy.
+          </div>
+        </div>
+        <label class="dev-field">
+          <span>Character Name</span>
+          <input type="text" id="dev-cc-name" class="dev-input" placeholder="e.g. Rochin Star">
+        </label>
+        <label class="dev-field">
+          <span>Natural Power / Role</span>
+          <input type="text" id="dev-cc-power" class="dev-input" placeholder="e.g. Starlight &amp; Ice">
+        </label>
+        <div class="cc-two-col">
+          <label class="dev-field">
+            <span>Category</span>
+            <select id="dev-cc-gender" class="dev-input">
+              <option value="girl">Girl (Playable)</option>
+              <option value="boy">Boy (Playable)</option>
+              <option value="family">Other / Custom</option>
+            </select>
+          </label>
+          <label class="dev-field">
+            <span>Personality Vibe</span>
+            <select id="dev-cc-vibe" class="dev-input">
+              <option value="bold">Bold &amp; Fearless</option>
+              <option value="witty">Sharp &amp; Witty</option>
+              <option value="warm">Warm &amp; Loyal</option>
+              <option value="mysterious">Quiet &amp; Mysterious</option>
+            </select>
+          </label>
+        </div>
+        <div class="cc-two-col">
+          <label class="dev-field">
+            <span>Mom’s Name</span>
+            <input type="text" id="dev-cc-mom" class="dev-input" placeholder="e.g. Sera" value="Sera">
+          </label>
+          <label class="dev-field">
+            <span>Dad’s Name</span>
+            <input type="text" id="dev-cc-dad" class="dev-input" placeholder="e.g. Rowan" value="Rowan">
+          </label>
+        </div>
+        <label class="dev-field">
+          <span>Appearance (Sprite)</span>
+          <select id="dev-cc-sprite" class="dev-input">
+            <option value="assets/lea_body.png" selected>Lea (Girl)</option>
+            <option value="assets/ylera.png">Ylera (Girl)</option>
+            <option value="assets/iezen.png">Iezen (Girl)</option>
+            <option value="assets/marza.png">Marza (Girl)</option>
+            <option value="assets/dawen.png">Dawen (Boy)</option>
+            <option value="assets/torrence.png">Torrence (Boy)</option>
+            <option value="assets/birkz.png">Birkz (Boy)</option>
+            <option value="assets/weliem.png">Weliem (Boy)</option>
+            <option value="assets/niesea.png">Niesea (Adult)</option>
+          </select>
+        </label>
+        <div class="cc-personality-box">
+          <span class="cc-personality-title">✦ STARTING PERSONALITY POINTS (DEFAULT 5/10)</span>
+          <div class="cc-traits-grid">
+            <label class="cc-trait-field"><span>💛 Compassion <output id="cc-trait-out-compassion" for="cc-trait-compassion">5/10</output></span><input type="range" id="cc-trait-compassion" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+            <label class="cc-trait-field"><span>🛡️ Loyalty <output id="cc-trait-out-loyalty" for="cc-trait-loyalty">5/10</output></span><input type="range" id="cc-trait-loyalty" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+            <label class="cc-trait-field"><span>💎 Honesty <output id="cc-trait-out-honesty" for="cc-trait-honesty">5/10</output></span><input type="range" id="cc-trait-honesty" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+            <label class="cc-trait-field"><span>🔥 Courage <output id="cc-trait-out-courage" for="cc-trait-courage">5/10</output></span><input type="range" id="cc-trait-courage" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+            <label class="cc-trait-field"><span>✨ Charm <output id="cc-trait-out-charm" for="cc-trait-charm">5/10</output></span><input type="range" id="cc-trait-charm" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+            <label class="cc-trait-field"><span>🌊 Patience <output id="cc-trait-out-patience" for="cc-trait-patience">5/10</output></span><input type="range" id="cc-trait-patience" class="pers-range-input" min="0" max="10" step="1" value="5"></label>
+          </div>
+        </div>
+        <div class="dev-actions cc-actions">
+          <button type="button" class="arcade-btn primary cc-play-btn" id="btn-dev-cc-play">▶ Create &amp; Play Ch 1</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-cc-create">✦ Save to Roster</button>
+          <button type="button" class="arcade-btn secondary" id="btn-dev-cc-clear">🗑 Clear Custom</button>
+        </div>
+        <p class="dev-status" id="custom-char-status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Family Hub Modal (Mom & Dad Moments, Partner Dinner, Parent Trust & Punishments) -->
+  <dialog class="arcade-modal family-modal" id="family-modal" aria-labelledby="family-modal-title">
+    <div class="family-shell">
+      <header class="family-header">
+        <div>
+          <span class="family-kicker">HOME &amp; FAMILY LIFE</span>
+          <h2 id="family-modal-title">🏠 MOM &amp; DAD HUB</h2>
+          <p class="family-subtitle" id="family-modal-subtitle">Lezel &amp; Colper Tersen • Keep their trust high!</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-family" aria-label="Close Family Hub">✕</button>
+      </header>
+
+      <div class="family-body">
+        <!-- Parent Trust Meter Card -->
+        <section class="family-trust-card" aria-label="Parent Trust Level">
+          <div class="family-trust-top">
+            <span class="family-trust-label">💛 PARENT TRUST</span>
+            <span class="family-trust-pill" id="family-trust-pill">🌟 Proud &amp; Trusting</span>
+            <strong class="family-trust-score" id="family-trust-score">75 / 100</strong>
+          </div>
+          <div class="family-trust-track">
+            <div class="family-trust-fill" id="family-trust-fill" style="width: 75%"></div>
+          </div>
+          <p class="family-trust-hint" id="family-trust-hint">Being honest and polite builds trust. Lying or acting way too romantic in front of your parents triggers punishments—or a breakup talk!</p>
+        </section>
+
+        <!-- Active Punishments Alert Panel -->
+        <section class="family-punish-card hidden" id="family-punish-card" aria-live="polite">
+          <div class="family-punish-head">
+            <span>🚨 ACTIVE PARENT PUNISHMENTS</span>
+            <span class="family-punish-sub">Earn forgiveness to lift early!</span>
+          </div>
+          <div class="family-punish-badges" id="family-punish-badges"></div>
+        </section>
+
+        <!-- 2x2 Interactive Family Action Grid -->
+        <div class="family-grid">
+          <button type="button" class="family-action-card fam-card-mom" id="btn-fam-mom">
+            <span class="fam-card-icon">☕</span>
+            <span class="fam-card-title">MOM MOMENT</span>
+            <span class="fam-card-desc">Crush stories, dimpleberry tea &amp; heart-to-heart advice with Mom.</span>
+          </button>
+
+          <button type="button" class="family-action-card fam-card-dad" id="btn-fam-dad">
+            <span class="fam-card-icon">🛡️</span>
+            <span class="fam-card-title">DAD MOMENT</span>
+            <span class="fam-card-desc">Overprotective dad talks, curfew check-ins &amp; honesty tests.</span>
+          </button>
+
+          <button type="button" class="family-action-card fam-card-dinner" id="btn-fam-dinner">
+            <span class="fam-card-icon">🍽️</span>
+            <span class="fam-card-title" id="btn-fam-dinner-title">INVITE TO DINNER</span>
+            <span class="fam-card-desc" id="btn-fam-dinner-desc">Invite your partner or crush over for pie—choose how to act!</span>
+          </button>
+
+          <button type="button" class="family-action-card fam-card-redeem" id="btn-fam-redeem">
+            <span class="fam-card-icon">🤝</span>
+            <span class="fam-card-title">APOLOGIZE &amp; CHORES</span>
+            <span class="fam-card-desc">Own up to Mom &amp; Dad to lift punishments and rebuild Parent Trust.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog class="arcade-modal settings-modal" id="settings-modal" aria-labelledby="settings-modal-title">
+    <div class="settings-card">
+      <div class="settings-header">
+        <h2 id="settings-modal-title">⚙ GAME SETTINGS</h2>
+        <button type="button" class="modal-close-btn" id="btn-close-settings" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-row settings-row-col">
+          <div class="settings-row-top">
+            <span class="settings-label">♥ Romance Level (0–10)</span>
+            <output class="romance-level-badge" id="settings-romance-badge" for="settings-romance-slider">7/10 • Dramatic Sparks</output>
+          </div>
+          <input type="range" id="settings-romance-slider" class="romance-level-slider" min="0" max="10" step="1" value="7" aria-label="Romance Level">
+          <div class="romance-level-ticks" aria-hidden="true">
+            <span>0 Friends</span>
+            <span>3 Sweet</span>
+            <span>5 Classic</span>
+            <span>8 Drama</span>
+            <span>10 Max ♥</span>
+          </div>
+          <p class="romance-level-desc" id="settings-romance-desc">Rivalry tension, bold hallway flirting, walk-ins &amp; daring kisses unlock.</p>
+        </div>
+
+        <div class="settings-row settings-row-col">
+          <span class="settings-label">💘 Crush On</span>
+          <div class="settings-speed-group" id="settings-crush-pref-group" role="radiogroup" aria-label="Choose who you can crush on">
+            <button type="button" role="radio" aria-checked="true" class="settings-speed-btn" data-crush-pref="auto">Default</button>
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="boys">Boys</button>
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="girls">Girls</button>
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-crush-pref="both">Both</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">☀ Theme</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-theme">DARK MODE</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">🔊 Sound Effects</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-sfx">ON</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">📺 Retro CRT Scanlines</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-crt">OFF</button>
+        </div>
+
+        <div class="settings-row settings-row-col">
+          <span class="settings-label">⚡ Dialogue Text Speed</span>
+          <div class="settings-speed-group" id="settings-speed-group" role="radiogroup" aria-label="Dialogue text speed">
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-speed="slow">Slow</button>
+            <button type="button" role="radio" aria-checked="true" class="settings-speed-btn" data-speed="normal">Normal</button>
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-speed="fast">Fast</button>
+            <button type="button" role="radio" aria-checked="false" class="settings-speed-btn" data-speed="instant">Instant</button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">🎭 Surprise Side Scenes</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-side">ON</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">⏱ Timed Pressure Choices</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-timed" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">🍀 Risky Choices</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-skillmode">🍀 Lucky Roll</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">▶ Auto-Advance Dialogue</span>
+          <button type="button" class="settings-toggle-btn" id="btn-cyoa-auto" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">⏩ Skip Already-Read Scenes</span>
+          <button type="button" class="settings-toggle-btn" id="btn-cyoa-skip" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-label">🔒 Lock Choices (No Back Button)</span>
+          <button type="button" class="settings-toggle-btn" id="settings-btn-ironman" aria-pressed="false">OFF</button>
+        </div>
+
+        <div class="settings-row settings-row-danger">
+          <span class="settings-label">🗑 All Saved Progress</span>
+          <button type="button" class="breakup-btn" id="settings-btn-reset">RESET ALL PROGRESS</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Personality Points (0–10) & Living NPCs Studio Modal (<dialog>) -->
+  <dialog class="bird-dialog personality-dialog" id="personality-modal" aria-labelledby="pers-modal-title">
+    <div class="bird-shell personality-shell">
+      <header class="bird-header personality-header">
+        <div class="bird-title-group">
+          <img src="assets/item_pendant_opal.png" alt="" class="bird-header-icon" loading="lazy" decoding="async">
+          <div>
+            <h2 id="pers-modal-title">✦ PERSONALITY POINTS &amp; LIVING NPCs</h2>
+            <p class="bird-subtitle" id="pers-modal-subtitle">Compassion • Loyalty • Honesty • Courage • Charm • Patience (0–10)</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-personality" aria-label="Close Personality Studio">✕</button>
+      </header>
+
+      <nav class="bird-tabs pers-tabs" role="tablist" aria-label="Personality Studio Sections">
+        <button type="button" id="pers-tab-self" class="bird-tab pers-tab-btn active" role="tab" aria-selected="true" aria-controls="pers-panel-self" data-ptab="self">
+          ★ YOUR PROFILE
+        </button>
+        <button type="button" id="pers-tab-npcs" class="bird-tab pers-tab-btn" role="tab" aria-selected="false" aria-controls="pers-panel-npcs" data-ptab="npcs">
+          🤖 ALL NPCs
+        </button>
+        <button type="button" id="pers-tab-feed" class="bird-tab pers-tab-btn" role="tab" aria-selected="false" aria-controls="pers-panel-feed" data-ptab="feed">
+          🌐 LINNET PULSE
+        </button>
+      </nav>
+
+      <div class="bird-body personality-body">
+        <section class="pers-tab-panel active" id="pers-panel-self" data-ppanel="self" role="tabpanel" aria-labelledby="pers-tab-self"></section>
+        <section class="pers-tab-panel" id="pers-panel-npcs" data-ppanel="npcs" role="tabpanel" aria-labelledby="pers-tab-npcs" hidden></section>
+        <section class="pers-tab-panel" id="pers-panel-feed" data-ppanel="feed" role="tabpanel" aria-labelledby="pers-tab-feed" hidden></section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Reset All Progress Confirmation Modal (<dialog>) -->
+  <dialog class="arcade-modal settings-modal reset-confirm-modal" id="reset-progress-modal" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-desc" closedby="any">
+    <div class="settings-card reset-confirm-card">
+      <form method="dialog">
+        <div class="settings-header reset-confirm-header">
+          <h1 id="reset-modal-title" class="reset-modal-heading">↺ RESET ALL PROGRESS?</h1>
+          <button type="submit" value="cancel" class="modal-close-btn" id="btn-close-reset-modal" aria-label="Close Reset Dialog">✕</button>
+        </div>
+        <div class="settings-body reset-confirm-body">
+          <p class="reset-confirm-desc" id="reset-modal-desc">
+            This permanently erases <strong>all</strong> saved progress from this browser’s local storage so you can start completely fresh:
+          </p>
+          <ul class="reset-confirm-list">
+            <li>Current chapter, dialogue position, score &amp; achievements</li>
+            <li>All relationships, crushes, dating history &amp; NPC couples</li>
+            <li>Personality points, Family Trust &amp; punishments</li>
+            <li>CYOA Bookmarks, Satchel items, Flowchart discovery &amp; Endings Codex</li>
+            <li>Crystal Bird live call chat history</li>
+            <li>Wardrobe outfits, selected character &amp; custom characters</li>
+          </ul>
+          <p class="reset-confirm-note">Your display preferences (theme, sound &amp; text speed) will stay as you set them.</p>
+          <div class="reset-confirm-actions">
+            <button type="submit" value="cancel" class="arcade-btn secondary reset-cancel-btn" id="btn-cancel-reset-all" autofocus>
+              Keep Progress
+            </button>
+            <button type="submit" value="confirm" class="breakup-btn reset-confirm-danger-btn" id="btn-confirm-reset-all">
+              🗑 Reset Everything
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Story Journal Modal: Paths, Endings, Items, Save/Load & History (<dialog>) -->
+  <dialog class="bird-dialog cyoa-journal-dialog" id="cyoa-journal-modal" aria-labelledby="cyoa-journal-title" closedby="any">
+    <div class="bird-shell cyoa-journal-shell">
+      <header class="bird-header cyoa-journal-header">
+        <div class="bird-title-group">
+          <img src="assets/item_pendant_opal.png" alt="" class="bird-header-icon" loading="lazy" decoding="async">
+          <div>
+            <h1 id="cyoa-journal-title" class="cyoa-journal-heading">STORY JOURNAL</h1>
+            <p class="bird-subtitle">Save your spot, use items, check endings &amp; replay choices</p>
+          </div>
+        </div>
+        <button type="button" class="bird-close" id="btn-close-cyoa-journal" aria-label="Close Story Journal">✕</button>
+      </header>
+
+      <nav class="bird-tabs cyoa-jtabs" role="tablist" aria-label="Story Journal Sections">
+        <button type="button" id="cyoa-tab-flowchart" class="bird-tab cyoa-jtab active" role="tab" aria-selected="true" aria-controls="cyoa-panel-flowchart" data-jtab="flowchart">
+          🗺️ Paths
+        </button>
+        <button type="button" id="cyoa-tab-endings" class="bird-tab cyoa-jtab" role="tab" aria-selected="false" aria-controls="cyoa-panel-endings" data-jtab="endings">
+          🏆 Endings
+        </button>
+        <button type="button" id="cyoa-tab-inventory" class="bird-tab cyoa-jtab" role="tab" aria-selected="false" aria-controls="cyoa-panel-inventory" data-jtab="inventory">
+          🎒 Items
+        </button>
+        <button type="button" id="cyoa-tab-bookmarks" class="bird-tab cyoa-jtab" role="tab" aria-selected="false" aria-controls="cyoa-panel-bookmarks" data-jtab="bookmarks">
+          🔖 Save / Load
+        </button>
+        <button type="button" id="cyoa-tab-log" class="bird-tab cyoa-jtab" role="tab" aria-selected="false" aria-controls="cyoa-panel-log" data-jtab="log">
+          📜 History
+        </button>
+      </nav>
+
+      <div class="bird-body cyoa-journal-body">
+        <section class="cyoa-jpanel active" id="cyoa-panel-flowchart" data-jpanel="flowchart" role="tabpanel" aria-labelledby="cyoa-tab-flowchart"></section>
+        <section class="cyoa-jpanel" id="cyoa-panel-endings" data-jpanel="endings" role="tabpanel" aria-labelledby="cyoa-tab-endings" hidden></section>
+        <section class="cyoa-jpanel" id="cyoa-panel-inventory" data-jpanel="inventory" role="tabpanel" aria-labelledby="cyoa-tab-inventory" hidden></section>
+        <section class="cyoa-jpanel" id="cyoa-panel-bookmarks" data-jpanel="bookmarks" role="tabpanel" aria-labelledby="cyoa-tab-bookmarks" hidden></section>
+        <section class="cyoa-jpanel" id="cyoa-panel-log" data-jpanel="log" role="tabpanel" aria-labelledby="cyoa-tab-log" hidden></section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Core scripts deferred; Chapters 2-7, POV stories, and side-scene modules lazy-load via js/loader.js -->
+  <script defer src="js/loader.js?v=gamble1"></script>
+  <script defer src="js/moods.js?v=pov1"></script>
+  <script defer src="js/audio.js?v=cyoa1"></script>
+  <script defer src="js/romance-dialogue.js?v=pov1"></script>
+  <script defer src="js/wardrobe.js?v=reset1"></script>
+  <script defer src="js/story-ch1.js?v=cyoa1"></script>
+  <script defer src="js/story-pov.js?v=romlvl2"></script>
+  <script defer src="js/custom-pov.js?v=clear6"></script>
+  <script defer src="js/family-system.js?v=pers1"></script>
+  <script defer src="js/romance-stage-director.js?v=perf1"></script>
+  <script defer src="js/personality-system.js?v=balance1"></script>
+  <script defer src="js/cyoa-mechanics.js?v=cyoa2"></script>
+  <script defer src="js/engine.js?v=gamble1"></script>
+  <script defer src="js/bird-call.js?v=balance1"></script>
 </body>
 </html>
