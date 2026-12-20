@@ -92,6 +92,7 @@ Object.assign(window.STORY_CH1, {
     stage: [],
     speaker: 'lezel',
     text: 'Then you mention Normal Land Studies—comparing the murky, polluted Normal Land water samples to Nature’s crystal-clear streams—and your curiosity about why the Normal Land is so poisoned. Instantly, Lezel’s warm smile vanishes. She winces, her fingers tightening around her teacup. “Please move on,” she says quietly. “That’s a very sensitive topic.”',
+    timed: { seconds: 10, prompt: 'Lezel is about to change the subject — press her or let it go?', defaultChoiceIdx: 1 },
     choices: [
       {
         label: 'Press gently—“Wait—does the pollution have something to do with why normals only live a hundred years?”',
@@ -169,7 +170,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'nervous',
     stage: [],
     speaker: 'lezel',
-    text: '“What do you think?” you ask once you’ve finished describing your classes. “I think you have very strong powers,” decides Lezel, studying your face closely. “Are you okay after the Synergy thing?” You nod casually. “After I drank about five energy bottles, I was fine.”',
+    text: 'You finish describing your classes. “What do you think?” “I think you have very strong powers.” Lezel studies your face closely. “Are you okay after the Synergy thing?” You nod casually. “After I drank about five energy bottles, I was fine.”',
     next: 'ch4_five_bottles',
   },
 
@@ -187,7 +188,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'lezel', x: 66, y: 8, scale: 0.92, pose: 'stand', z: 9 },
     ],
     speaker: 'lezel',
-    text: 'Every drop of color drains from Lezel’s face. “FIVE?!” Your hair spikes neon yellow and white in instant panic. “What, is that bad?!” When she doesn’t answer right away, the word slips straight out of your heart before you even think about it: “Please, Mom, nobody told me!”',
+    text: 'All the color drains from Lezel’s face. “Five?” Your hair flashes neon yellow and white. “Wait—is that bad?” When she doesn’t answer right away, the word slips out before you even think about it: “Please, Mom, nobody told me.”',
     next: 'ch4_could_die',
   },
 
@@ -256,7 +257,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'colper', x: 80, y: 4, scale: 0.92, pose: 'stand', z: 6 },
     ],
     speaker: 'colper',
-    text: 'A gentle knock sounds at the door, and Colper peeks in carrying a plate of warm dimpleberry toast and fresh orange tanuties. Seeing your quiet blue-green hair, he flicks two fingers—sending a single glowing sunlight butterfly to boop the tip of your nose! You giggle as Floofy leaps after it. “Eat up, kiddo,” Colper says warmly, ruffling your hair. “Tomorrow’s a whole new day at Linnet. I’ll leave you two to talk.”',
+    text: 'A gentle knock sounds at the door, and Colper peeks in carrying a plate of warm dimpleberry toast and fresh orange tanuties. Seeing your quiet blue-green hair, he flicks two fingers—sending a single glowing sunlight butterfly to boop the tip of your nose! You giggle as Floofy leaps after it. “Eat up, kiddo.” Colper warmly ruffles your hair. “Tomorrow’s a whole new day at Linnet. I’ll leave you two to talk.”',
     next: 'ch4_boys_question',
   },
 
@@ -295,7 +296,7 @@ Object.assign(window.STORY_CH1, {
     confidence: 10,
     stage: [],
     speaker: 'lezel',
-    text: 'Your hair bursts bright pinkish-red before you can even open your mouth! “Actually… Torrence and I are dating,” you admit, grinning shyly. Lezel gasps and claps her hands together, beaming from ear to ear: “OH! Niesea is going to be SO thrilled—and I’m definitely arranging a cozy afternoon for the two of you when Ylera’s busy!” You squeal and hug her tight: “Thank you, Mom!”',
+    text: 'Your hair bursts bright pinkish-red before you can even open your mouth! “Actually… Torrence and I are dating.” You grin shyly. Lezel gasps and claps her hands together, beaming. “OH! Niesea is going to be SO thrilled—and I’m definitely arranging a cozy afternoon for the two of you when Ylera’s busy!” You squeal and hug her tight. “Thank you, Mom!”',
     next: 'ch4_goodnight',
   },
 
@@ -310,7 +311,7 @@ Object.assign(window.STORY_CH1, {
     confidence: 10,
     stage: [],
     speaker: 'lezel',
-    text: 'Your fingers brush the purple petal necklace as your hair bursts bright pinkish-red! “Actually… Birkz and I are dating,” you smile. Lezel gasps with pure delight: “That’s why he was smiling ear-to-ear when he asked to visit the woods! There are the cutest picnic spots out past the stream for you two!” You squeal and hug her: “Thank you, Mom!”',
+    text: 'Your fingers brush the purple petal necklace as your hair turns bright pink. “Actually, Birkz and I are dating,” you say, smiling. Lezel gasps, beaming. “So that’s why he looked so happy when he asked to visit the woods. There are great picnic spots out past the stream for you two.” You hug her. “Thank you, Mom.”',
     next: 'ch4_goodnight',
   },
 
@@ -323,7 +324,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'embarrassed',
     stage: [],
     speaker: 'lezel',
-    text: 'You shrug, your hair swirling between embarrassed orange and pinkish-red. Lezel raises an eyebrow. “Okay… I really like both of them,” you confess. Lezel smiles warmly: “Which one do you like more?” “I don’t know!” you groan, wishing one of them would like you back… “I think it’s…”',
+    text: 'You shrug, your hair swirling between embarrassed orange and pinkish-red. Lezel raises an eyebrow. “Okay… I really like both of them.” Lezel smiles warmly. “Which one do you like more?” “I don’t know!” You wish one of them would like you back… “I think it’s…”',
     choices: [
       {
         label: '“…Torrence.”',

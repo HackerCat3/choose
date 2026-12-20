@@ -665,7 +665,12 @@ function generateSmartFallbackReply(ctx, userMsg) {
 
 async function generateReply(ctx, userMsg, onToken) {
   const systemPrompt = buildSystemPrompt(ctx, userMsg);
-  const hist = (histories[getHistoryKey(ctx)] || []).slice(-6);
+  const rawHist = histories[getHistoryKey(ctx)] || [];
+  // Exclude the trailing user message that sendMessage() just pushed so we never send it twice!
+  const trimmedHist = (rawHist.length > 0 && rawHist[rawHist.length - 1].role === 'user' && rawHist[rawHist.length - 1].content === userMsg)
+    ? rawHist.slice(0, -1)
+    : rawHist;
+  const hist = trimmedHist.slice(-6);
 
   // Tier 1: Chrome Built-in AI (instant if already available)
   if (backendMode === 'builtin') {
@@ -892,7 +897,8 @@ function refresh() {
 async function sendMessage(text) {
   const clean = String(text || '').trim();
   if (!clean || isGenerating || !window.NatureGame) return;
-  const ctx = window.NatureGame.getCharacterContext(activeCharId);
+  const targetId = activeCharId;
+  const ctx = window.NatureGame.getCharacterContext(targetId);
   if (!ctx) return;
 
   isGenerating = true;
@@ -919,23 +925,27 @@ async function sendMessage(text) {
     // Shift Personality Points based on what YOU said on the Crystal Bird!
     let persCallRes = null;
     if (window.PersonalitySystem && window.PersonalitySystem.analyzeFreeTextInteraction) {
-      persCallRes = window.PersonalitySystem.analyzeFreeTextInteraction(ctx.callerId || 'lea', activeCharId, clean, 'bird_call');
+      persCallRes = window.PersonalitySystem.analyzeFreeTextInteraction(ctx.callerId || 'lea', targetId, clean, 'bird_call');
       if (persCallRes && persCallRes.overrideReply) {
         ctx._persOverrideReply = persCallRes.overrideReply;
       }
     }
     const finalReply = await generateReply(ctx, clean, (partial) => {
-      body.textContent = partial;
-      els.messages.scrollTop = els.messages.scrollHeight;
+      if (activeCharId === targetId) {
+        body.textContent = partial;
+        els.messages.scrollTop = els.messages.scrollHeight;
+      }
     });
-    replyBubble.classList.remove('streaming');
+    if (activeCharId === targetId) {
+      replyBubble.classList.remove('streaming');
+    }
     histories[hKey].push({ role: 'assistant', content: finalReply });
     saveHistories();
     if (window.ArcadeAudio) window.ArcadeAudio.chime();
 
     const persApplied = (persCallRes && persCallRes.appliedSelf) || [];
     const persProg = (persApplied && persApplied.progressed) || [];
-    if ((persApplied.length > 0 || persProg.length > 0) && els.messages) {
+    if ((persApplied.length > 0 || persProg.length > 0) && els.messages && activeCharId === targetId) {
       const hasDrop = persApplied.some((c) => c.delta < 0);
       const pPill = document.createElement('div');
       pPill.className = 'call-rel-pill';
@@ -959,8 +969,8 @@ async function sendMessage(text) {
     }
 
     if (window.NatureGame && window.NatureGame.applyBirdCallMessageEffect) {
-      const fx = window.NatureGame.applyBirdCallMessageEffect(activeCharId, clean);
-      if (fx && fx.note && els.messages) {
+      const fx = window.NatureGame.applyBirdCallMessageEffect(targetId, clean);
+      if (fx && fx.note && els.messages && activeCharId === targetId) {
         const pill = document.createElement('div');
         pill.className = 'call-rel-pill';
         pill.style.cssText = 'align-self:center;font-size:11px;padding:4px 10px;border-radius:999px;margin:2px 0 6px;font-weight:700;' +

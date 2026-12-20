@@ -21,11 +21,29 @@
     }
   }
 
+  function hasMet(id) {
+    if (!id) return false;
+    if (!window.NatureGame || !window.NatureGame.hasMet) return false;
+    return Boolean(window.NatureGame.hasMet(id));
+  }
+
+  function hasMetAll(ids) {
+    return Array.isArray(ids) && ids.every((id) => hasMet(id));
+  }
+
+  function getActiveChapter() {
+    if (window.NatureGame && window.NatureGame.getCurrentChapter) {
+      return window.NatureGame.getCurrentChapter();
+    }
+    return undefined;
+  }
+
   // ==========================================================================
   // 1) YOUR EX COMES TO MEND THE RELATIONSHIP — YOU DECIDE TO FORGIVE OR NOT!
   // ==========================================================================
   function launchExApologyScene(exId) {
     if (!window.NatureGame || !window.STORY_CH1 || !window.CHARACTERS[exId]) return false;
+    if (!hasMet(exId)) return false;
     const povId = window.NatureGame.getActivePovId ? window.NatureGame.getActivePovId() : 'lea';
     if (exId === povId) return false; // Never let a character apologize to their own clone!
     const povChar = window.CHARACTERS[povId] || window.CHARACTERS.lea;
@@ -268,7 +286,7 @@
       locationLabel: '😳 DEAD SILENCE IN CLASS — WRONG WORD!!',
       fx: 'wind',
       lines: (caller, crushName, crushId) => [
-        { speaker: null, mood: 'embarrassed', text: `In the middle of dead-silent Power Study, Professor Rockus hands back your water-shield notes—and your distracted brain blurts out loud: “Thanks, Mom!!”` },
+        { speaker: null, mood: 'embarrassed', text: `In the middle of dead-silent Power Study, Professor Rockus hands back your water-shield notes. “Thanks, Mom!”` },
         { speaker: null, mood: 'surprised', text: `The entire classroom freezes for three agonizing seconds. Professor Rockus slowly raises one eyebrow while ${crushName} bites their lip so hard they nearly fall out of their chair trying not to laugh!` },
         { speaker: crushId, mood: 'happy', text: `${crushName} leans over whispering through stifled giggles: “Did you seriously just call Professor Rockus MOM?!”` },
       ],
@@ -295,15 +313,28 @@
     if (!window.NatureGame || !window.STORY_CH1) return false;
     const povId = window.NatureGame.getActivePovId ? window.NatureGame.getActivePovId() : 'lea';
     if (povId !== 'lea') return false; // Lezel & Colper are Lea's parents!
-    const unseen = MOM_DAD_SCENES.filter((s) => !seenMap || !seenMap[s.id]);
+    // Never fire before Lea has met Lezel, Colper, and at least one Linnet peer
+    if (!hasMetAll(['lezel', 'colper'])) return false;
+    const activeCh = getActiveChapter();
+    if (typeof activeCh === 'number' && activeCh < 2) return false;
+
+    const partner = window.NatureGame.getDatingTarget ? window.NatureGame.getDatingTarget('lea') : null;
+    const metBoys = ['torrence', 'birkz', 'weliem'].filter((id) => window.CHARACTERS[id] && hasMet(id));
+    const crushId = (partner && hasMet(partner)) ? partner : metBoys[0];
+    if (!crushId) return false; // Never talk about a boy Lea hasn't met yet!
+
+    const unseen = MOM_DAD_SCENES.filter((s) => {
+      if (seenMap && seenMap[s.id]) return false;
+      // Baby-photos scene mentions Ylera by name — require having met Ylera
+      if (s.id === 'momdad_baby_photos' && !hasMet('ylera')) return false;
+      return true;
+    });
     if (!unseen.length) return false;
     const sc = unseen[Math.floor(Math.random() * unseen.length)];
     if (seenMap) seenMap[sc.id] = true;
     saveReturnSafe();
 
-    const partner = window.NatureGame.getDatingTarget ? window.NatureGame.getDatingTarget('lea') : null;
-    const crushId = partner || 'torrence';
-    const crushName = (window.CHARACTERS[crushId] && window.CHARACTERS[crushId].name.split(' ')[0]) || 'Torrence';
+    const crushName = (window.CHARACTERS[crushId] && window.CHARACTERS[crushId].name.split(' ')[0]) || crushId;
     const stage = [
       { id: 'lezel', x: 22, y: 2, scale: 0.92, pose: 'stand', z: 7 },
       { id: 'lea', x: 50, y: 2, scale: 0.92, pose: 'stand', z: 8 },
@@ -313,7 +344,7 @@
     const choices = sc.choices(crushName).map((ch, i) => {
       const endId = `momdad_${sc.id}_end_${i}`;
       window.STORY_CH1[endId] = {
-        chapter: 6,
+        chapter: activeCh,
         pov: 'lea',
         noKissChoice: true,
         bg: sc.bg,
@@ -322,13 +353,13 @@
         mood: ch.mood || 'happy',
         stage,
         lines: [{ speaker: null, mood: ch.mood || 'happy', text: ch.endText }],
-        choices: [{ label: '▶ Return to Story', action: 'return_from_date' }],
+        choices: [{ label: 'Return to Main Story', action: 'return_from_date' }],
       };
       return { label: ch.label, mood: ch.mood, love: ch.love, next: endId };
     });
 
     window.STORY_CH1[`momdad_${sc.id}`] = {
-      chapter: 6,
+      chapter: activeCh,
       pov: 'lea',
       noKissChoice: true,
       bg: sc.bg,
@@ -346,19 +377,33 @@
 
   function launchAwkwardMoment(seenMap) {
     if (!window.NatureGame || !window.STORY_CH1) return false;
+    const activeCh = getActiveChapter();
+    if (typeof activeCh === 'number' && activeCh < 2) return false;
     const povId = window.NatureGame.getActivePovId ? window.NatureGame.getActivePovId() : 'lea';
     const povChar = window.CHARACTERS[povId] || window.CHARACTERS.lea;
     const caller = povChar ? povChar.name.split(' ')[0] : 'Lea';
-    const unseen = AWKWARD_SCENES.filter((s) => !seenMap || !seenMap[s.id]);
+
+    const eligible = (window.NatureGame.getEligibleCrushIds)
+      ? window.NatureGame.getEligibleCrushIds(povId, { includeExtraBoys: false })
+      : (['torrence', 'birkz', 'weliem'].includes(povId) ? ['lea', 'ylera', 'iezen'] : ['torrence', 'birkz', 'weliem'])
+          .filter((id) => !((povId === 'torrence' && id === 'ylera') || (povId === 'ylera' && id === 'torrence')));
+    const pool = eligible.filter((id) => window.CHARACTERS[id] && hasMet(id));
+    const partner = window.NatureGame.getDatingTarget ? window.NatureGame.getDatingTarget(povId) : null;
+    const crushId = (partner && hasMet(partner)) ? partner : pool[0];
+    if (!crushId) return false; // Never fire with an unmet or ineligible character!
+
+    const unseen = AWKWARD_SCENES.filter((s) => {
+      if (seenMap && seenMap[s.id]) return false;
+      // Gate scenes that explicitly name Ylera or Professor Rockus
+      if ((s.id === 'awk_butt_dial' || s.id === 'awk_muffin_head') && !hasMet('ylera')) return false;
+      if (s.id === 'awk_teacher_mom' && !hasMet('prof_rockus')) return false;
+      return true;
+    });
     if (!unseen.length) return false;
     const sc = unseen[Math.floor(Math.random() * unseen.length)];
     if (seenMap) seenMap[sc.id] = true;
     saveReturnSafe();
 
-    const isBoy = ['torrence', 'birkz', 'weliem'].includes(povId);
-    const pool = (isBoy ? ['lea', 'ylera', 'iezen'] : ['torrence', 'birkz', 'weliem'])
-      .filter((id) => window.CHARACTERS[id] && (!window.NatureGame.hasMet || window.NatureGame.hasMet(id)));
-    const crushId = (window.NatureGame.getDatingTarget && window.NatureGame.getDatingTarget(povId)) || pool[0] || (isBoy ? 'lea' : 'torrence');
     const crushName = (window.CHARACTERS[crushId] && window.CHARACTERS[crushId].name.split(' ')[0]) || crushId;
 
     const stage = [
@@ -369,7 +414,7 @@
     const choices = sc.choices(crushName, crushId).map((ch, i) => {
       const endId = `awk_${sc.id}_end_${i}`;
       window.STORY_CH1[endId] = {
-        chapter: 6,
+        chapter: activeCh,
         pov: povId,
         noKissChoice: true,
         bg: sc.bg,
@@ -378,13 +423,13 @@
         mood: ch.mood || 'embarrassed',
         stage,
         lines: [{ speaker: null, mood: ch.mood || 'happy', text: ch.endText }],
-        choices: [{ label: '▶ Return to Story', action: 'return_from_date' }],
+        choices: [{ label: 'Return to Main Story', action: 'return_from_date' }],
       };
       return { label: ch.label, mood: ch.mood, love: ch.love, boyLove: ch.boyLove, next: endId };
     });
 
     window.STORY_CH1[`awk_${sc.id}`] = {
-      chapter: 6,
+      chapter: activeCh,
       pov: povId,
       noKissChoice: true,
       bg: sc.bg,
@@ -1292,8 +1337,9 @@
     }
 
     // mode === 'flirt_other' — Boy is flirting with another girl right in front of you!
-    const girlPool = ['iezen', 'ylera'].filter((g) => g !== povId && window.CHARACTERS[g] && !(boyId === 'torrence' && g === 'ylera'));
-    const otherGirlId = girlPool[Math.floor(Math.random() * girlPool.length)] || 'iezen';
+    const girlPool = ['lea', 'iezen', 'ylera'].filter((g) => g !== povId && g !== boyId && window.CHARACTERS[g] && !(boyId === 'torrence' && g === 'ylera'));
+    if (!girlPool.length) return false;
+    const otherGirlId = girlPool[Math.floor(Math.random() * girlPool.length)];
     const otherGirlName = window.CHARACTERS[otherGirlId].name.split(' ')[0];
     const stage = [
       { id: povId, x: 22, y: 2, scale: 0.92, pose: 'stand', z: 8 },
@@ -1590,10 +1636,10 @@
     saveReturnSafe();
 
     const spots = [
-      { id: 'bakery', label: 'Bloom Bakery for warm dimpleberry pastries' },
+      { id: 'flour_fight', label: 'Bloom Kitchens for warm dimpleberry pastries' },
       { id: 'tea', label: 'the cozy Bloom Tea Shop by the fountain' },
       { id: 'woods', label: 'a quiet sunset picnic in the Purple Woods' },
-      { id: 'rooftop', label: 'the starlit Linnet Rooftop' },
+      { id: 'twilight', label: 'the starlit Linnet Courtyard at twilight' },
     ];
     const spot = spots[Math.floor(Math.random() * spots.length)];
 
@@ -1650,6 +1696,7 @@
           boyLove: { [boyId]: 10 },
           action: 'accept_boy_date_invite',
           targetId: boyId,
+          spotId: spot.id,
         },
         {
           label: `😊 “Maybe another time, ${boyName}—let’s hang out soon though!”`,

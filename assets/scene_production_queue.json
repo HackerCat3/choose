@@ -1,0 +1,2946 @@
+{
+  "created": "2026-12-10T05:04:51.855Z",
+  "total": 233,
+  "items": [
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:eyeroll",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_torrence_eyeroll_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 4 Eye-Roll Dip-Kiss in Linnet Hallway with Ylera cheering & Iezen glaring (Frame 1: leaning in & blushing)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:eyeroll",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_torrence_eyeroll_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 4 Eye-Roll Dip-Kiss in Linnet Hallway with Ylera cheering & Iezen glaring (Frame 2: the kiss / peak embrace)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:eyeroll",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_torrence_eyeroll_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 4 Eye-Roll Dip-Kiss in Linnet Hallway with Ylera cheering & Iezen glaring (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:snog",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_birkz_snog_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 3 Embraced Snogging in Purple Woods with floating purple Gravity pebbles (Frame 1: leaning in & blushing)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:snog",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_birkz_snog_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 3 Embraced Snogging in Purple Woods with floating purple Gravity pebbles (Frame 2: the kiss / peak embrace)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:snog",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_birkz_snog_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 3 Embraced Snogging in Purple Woods with floating purple Gravity pebbles (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:snog",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_weliem_snog_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 3 Embraced Kiss in Twilight Woods with shadow wisps & fireflies (Frame 1: leaning in & blushing)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:snog",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_weliem_snog_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 3 Embraced Kiss in Twilight Woods with shadow wisps & fireflies (Frame 2: the kiss / peak embrace)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:snog",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_weliem_snog_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 3 Embraced Kiss in Twilight Woods with shadow wisps & fireflies (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:sweet",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_torrence_sweet_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 1-2 Light Cheek/Lip Peck in Elemental Chamber with Prof. Rockus in background (Frame 1: leaning in & blushing)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:sweet",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_torrence_sweet_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 1-2 Light Cheek/Lip Peck in Elemental Chamber with Prof. Rockus in background (Frame 2: the kiss / peak embrace)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|torrence:sweet",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_torrence_sweet_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Torrence Tier 1-2 Light Cheek/Lip Peck in Elemental Chamber with Prof. Rockus in background (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:sweet",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_birkz_sweet_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 1-2 Light Cheek Peck & Hug in Linnet Lunchroom with Ylera & classmates (Frame 1: leaning in & blushing)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:sweet",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_birkz_sweet_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 1-2 Light Cheek Peck & Hug in Linnet Lunchroom with Ylera & classmates (Frame 2: the kiss / peak embrace)",
+      "done": true
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:sweet",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_birkz_sweet_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 1-2 Light Cheek Peck & Hug in Linnet Lunchroom with Ylera & classmates (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\lea_birkz_lunchroom_frame3_1797393606714.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:sweet",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_weliem_sweet_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 1-2 Shy Cheek Peck in Linnet Hallway with Birkz grinning (Frame 1: leaning in & blushing)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\frame1_lea_weliem_hallway_1797473852757.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:sweet",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_weliem_sweet_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 1-2 Shy Cheek Peck in Linnet Hallway with Birkz grinning (Frame 2: the kiss / peak embrace)",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|weliem:sweet",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_weliem_sweet_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Weliem Tier 1-2 Shy Cheek Peck in Linnet Hallway with Birkz grinning (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|torrence",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/iezen_torrence_kiss_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Torrence x Iezen Embraced Kiss in Bloom Plaza lanterns with Ylera peeking (Frame 1: leaning in & blushing)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|torrence",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/iezen_torrence_kiss_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Torrence x Iezen Embraced Kiss in Bloom Plaza lanterns with Ylera peeking (Frame 2: the kiss / peak embrace)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|torrence",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/iezen_torrence_kiss_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Torrence x Iezen Embraced Kiss in Bloom Plaza lanterns with Ylera peeking (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|ylera",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/birkz_ylera_kiss_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Birkz x Ylera Muffin Date Cheek Kiss in Bloom Tea Shop with floating purple muffins (Frame 1: leaning in & blushing)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\birkz_ylera_muffin_date_frame1_1797393609161.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|ylera",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/birkz_ylera_kiss_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Birkz x Ylera Muffin Date Cheek Kiss in Bloom Tea Shop with floating purple muffins (Frame 2: the kiss / peak embrace)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\birkz_ylera_muffin_date_frame2_1797415198689.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|ylera",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/birkz_ylera_kiss_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Birkz x Ylera Muffin Date Cheek Kiss in Bloom Tea Shop with floating purple muffins (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\birkz_ylera_muffin_date_frame3_1797415345518.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "weliem|ylera",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/weliem_ylera_kiss_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Weliem x Ylera Bomb-Pie Date Cheek Kiss in Bloom Tea Shop with Mist & Shadow swirls (Frame 1: leaning in & blushing)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\weliem_ylera_bomb_pie_frame1_1797393844251.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "weliem|ylera",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/weliem_ylera_kiss_f2.png",
+      "alsoCopyTo": "assets/scene_pov_weliem_ylera.png",
+      "promptNote": "Weliem x Ylera Bomb-Pie Date Cheek Kiss in Bloom Tea Shop with Mist & Shadow swirls (Frame 2: the kiss / peak embrace)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\weliem_ylera_bomb_pie_frame2_1797415199833.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "weliem|ylera",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/weliem_ylera_kiss_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Weliem x Ylera Bomb-Pie Date Cheek Kiss in Bloom Tea Shop with Mist & Shadow swirls (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": true,
+      "sourceJpg": "C:\\Users\\amehta32\\.gemini\\antigravity\\brain\\30ee3f1b-f02e-4db3-943d-03a94a577278\\weliem_ylera_bomb_pie_frame3_1797415350251.jpg"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|iezen",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/birkz_iezen_kiss_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Birkz x Iezen Gravity Rain-Shield Kiss under rainy twilight Bloom awning (Frame 1: leaning in & blushing)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|iezen",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/birkz_iezen_kiss_f2.png",
+      "alsoCopyTo": "assets/scene_pov_iezen_birkz.png",
+      "promptNote": "Birkz x Iezen Gravity Rain-Shield Kiss under rainy twilight Bloom awning (Frame 2: the kiss / peak embrace)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "birkz|iezen",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/birkz_iezen_kiss_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Birkz x Iezen Gravity Rain-Shield Kiss under rainy twilight Bloom awning (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|weliem",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/iezen_weliem_kiss_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Weliem x Iezen Twilight Rain Cloak Kiss under rainy Bloom awning with shadow wisps (Frame 1: leaning in & blushing)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|weliem",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/iezen_weliem_kiss_f2.png",
+      "alsoCopyTo": "assets/scene_pov_iezen_weliem.png",
+      "promptNote": "Weliem x Iezen Twilight Rain Cloak Kiss under rainy Bloom awning with shadow wisps (Frame 2: the kiss / peak embrace)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "iezen|weliem",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/iezen_weliem_kiss_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Weliem x Iezen Twilight Rain Cloak Kiss under rainy Bloom awning with shadow wisps (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": false
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:eyeroll",
+      "frameIndex": 1,
+      "outPath": "assets/stopmotion/lea_birkz_eyeroll_f1.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 4 Eye-Roll Floating Gravity Dip-Kiss with Ylera & classmates reacting (Frame 1: leaning in & blushing)",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:eyeroll",
+      "frameIndex": 2,
+      "outPath": "assets/stopmotion/lea_birkz_eyeroll_f2.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 4 Eye-Roll Floating Gravity Dip-Kiss with Ylera & classmates reacting (Frame 2: the kiss / peak embrace)",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "stopmotion",
+      "seqKey": "lea|birkz:eyeroll",
+      "frameIndex": 3,
+      "outPath": "assets/stopmotion/lea_birkz_eyeroll_f3.png",
+      "alsoCopyTo": null,
+      "promptNote": "Lea x Birkz Tier 4 Eye-Roll Floating Gravity Dip-Kiss with Ylera & classmates reacting (Frame 3: blushing afterglow & witnesses reacting)",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "start",
+      "outPath": "assets/scene_auto_start.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — NIGHT",
+      "actors": [],
+      "snippet": "Often I’ve asked Mum and Father at night, when the house is quiet and the lights are low: \"Are we the only creatures that can do all we can?\" If we were the onl",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "night_father",
+      "outPath": "assets/scene_auto_night_father.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — NIGHT",
+      "actors": [],
+      "snippet": "“Lea, it’s none that we know of, but maybe there are. Many of us normals don’t believe in that stuff.” He says it carefully—never saying no, always leaving room",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "night_mum",
+      "outPath": "assets/scene_auto_night_mum.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — NIGHT",
+      "actors": [],
+      "snippet": "“Anyway, Lea, it’s time to go to bed. Tomorrow is your thirteenth birthday!”",
+      "done": false,
+      "regenReason": "Enforce strict style-bible.md thick black ink outlines on BOTH characters & background + exact lea_style_ref.png faces"
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "night_bed",
+      "outPath": "assets/scene_auto_night_bed.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — NIGHT",
+      "actors": [],
+      "snippet": "A teenager TOMORROW! Under the covers, you hold a strand of your opalescent hair up to your nightlight. It shines white with surprise and curiosity, then shifts",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "truth_reveal",
+      "outPath": "assets/scene_auto_truth_reveal.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — THE TRUTH",
+      "actors": [],
+      "snippet": "“We’re not your parents. We’re taking you to your parents—Colper and Lezel. We’re all Naturals, part pixie, part Nature being. My power is Flowers, and Dawen’s ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "truth_powers",
+      "outPath": "assets/scene_auto_truth_powers.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — THE TRUTH",
+      "actors": [],
+      "snippet": "Your hair flashes white and rapidly darkens to sad blue. Dawen trails his hand along the wall—frothy sea foam bursts out. Marza snaps her fingers and a bright f",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "truth_choice",
+      "outPath": "assets/scene_auto_truth_choice.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — THE TRUTH",
+      "actors": [],
+      "snippet": "Dawen’s eyes mist over. “Please, will you just believe us? We’re so sorry. Can we just take you to Colper and Lezel?” Your hair turns dark blue with anger.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "truth_react_cold",
+      "outPath": "assets/scene_auto_truth_react_cold.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — THE TRUTH",
+      "actors": [],
+      "snippet": "Dawen’s shoulders drop. “We’re so sorry,” he whispers. “So am I,” you say bitterly, tugging your dark-blue hair. Marza swallows hard: “Trust us, Colper and Leze",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "truth_react_furious",
+      "outPath": "assets/scene_auto_truth_react_furious.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — THE TRUTH",
+      "actors": [],
+      "snippet": "Your hair flashes furious black! Marza flinches, tears brimming in her eyes. “Because young Naturals get hurt in Nature, Lea—we only wanted to keep you safe unt",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "pack_bag",
+      "outPath": "assets/scene_auto_pack_bag.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "NORMAL LAND — PACKING",
+      "actors": [],
+      "snippet": "You scoop up Floofy your cat (who meows loudly!) and stuff Codie your stuffed dog, your silver-lined notebook, sparkly pen, soft white blanky, favorite bottle, ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "first_mist",
+      "outPath": "assets/scene_auto_first_mist.png",
+      "currentBg": "assets/bg_normal_home.png",
+      "locationLabel": "MISTING TO NATURE",
+      "actors": [],
+      "snippet": "Dawen presses his thumb into a smooth, soap-shaped moonstone crystal. “It’s called Misting—way faster than a car.” Cool, swirling mist lifts you off your feet a",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "face_paste_reveal",
+      "outPath": "assets/scene_auto_face_paste_reveal.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "TERSEN WATER-AND-GLASS MANSION",
+      "actors": [],
+      "snippet": "“All Naturals look this good. Even us,” Marza shrugs as she and Dawen scrape off their Normal Land face paste. You turn away—you need space. Lezel gently tells ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "linders_lane",
+      "outPath": "assets/scene_auto_linders_lane.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM — LINDERS LANE",
+      "actors": [],
+      "snippet": "On the way into a swirling crystal building on Linders Lane, Lezel shows off the bright blue sheen on her nails. When you ask about the polish, Colper corrects ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "get_bird",
+      "outPath": "assets/scene_auto_get_bird.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM — LINDERS LANE",
+      "actors": [],
+      "snippet": "Inside, glass cases gleam with soap-shaped crystals. Colper hands you a shimmery Bird. You press your thumb into the dent and it glows brighter! Lezel drops you",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "inde_reply",
+      "outPath": "assets/scene_auto_inde_reply.png",
+      "currentBg": "assets/bg_inde_hall.png",
+      "locationLabel": "inde_reply",
+      "actors": [],
+      "snippet": "Your hair warms to happy yellow as you thank Inde. Outside, Lezel beams: “Niesea and Kserut hooted us and want you to come over!” Colper shakes his head: “Maybe",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "inde_react_joke",
+      "outPath": "assets/scene_auto_inde_react_joke.png",
+      "currentBg": "assets/bg_inde_hall.png",
+      "locationLabel": "inde_react_joke",
+      "actors": [],
+      "snippet": "Lezel bursts out laughing: “This girl is my new favorite person.” “Hey, what about me?” Colper protests. “Not a gown—a dress,” Lezel grins, ignoring him as Colp",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "inde_react_curious",
+      "outPath": "assets/scene_auto_inde_react_curious.png",
+      "currentBg": "assets/bg_inde_hall.png",
+      "locationLabel": "inde_react_curious",
+      "actors": [],
+      "snippet": "Seeing your hair flicker neon yellow, Colper explains gently: “Hooting is calling on your Bird, and Niesea and Kserut are our best friends. As for The Testing… ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "testing_rokunze_illusion",
+      "outPath": "assets/scene_auto_testing_rokunze_illusion.png",
+      "currentBg": "assets/bg_testing_chamber.png",
+      "locationLabel": "THE TESTING CHAMBER",
+      "actors": [],
+      "snippet": "“I always scare new Naturals so they know not to mess with us,” Rokunze mutters—and suddenly a soft leaf lands on your arm, morphs sharp edges, sprouts needles ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "rokunze_react_grit",
+      "outPath": "assets/scene_auto_rokunze_react_grit.png",
+      "currentBg": "assets/bg_testing_chamber.png",
+      "locationLabel": "THE TESTING CHAMBER",
+      "actors": [],
+      "snippet": "Your hair burns fierce dark blue as you lock eyes with him without flinching. The leaf vanishes—your arm is untouched. Rokunze blinks in genuine surprise: “Fier",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "rokunze_react_calm",
+      "outPath": "assets/scene_auto_rokunze_react_calm.png",
+      "currentBg": "assets/bg_testing_chamber.png",
+      "locationLabel": "THE TESTING CHAMBER",
+      "actors": [],
+      "snippet": "You steady your breathing until your hair glows calm green, and the needle-leaves dissolve into air. Gienza smiles warmly, “Remarkable composure,” while Rokunze",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "bedroom_night",
+      "outPath": "assets/scene_auto_bedroom_night.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "bedroom_night",
+      "actors": [],
+      "snippet": "Back at the Tersen mansion, your room gleams in misty blue-gray and deep ocean blue with a humongous canopied bed. Floofy jumps right onto the shimmery bedsheet",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "bedroom_morning",
+      "outPath": "assets/scene_auto_bedroom_morning.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "bedroom_morning",
+      "actors": [],
+      "snippet": "Next morning, Floofy meows at a golf-ball-sized sphere on your nightstand. You touch it—neon yellow! Lezel peeks in with a smile: “That’s a mood ball. It reads ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "bedroom_mood_ball",
+      "outPath": "assets/scene_auto_bedroom_mood_ball.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "bedroom_mood_ball",
+      "actors": [],
+      "snippet": "Your hair flares orange with embarrassment as you yank your fingers back—and when Lezel rolls the ball in her hand, it turns sad blue. Oh no! You quickly blurt ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "moodball_react_warm",
+      "outPath": "assets/scene_auto_moodball_react_warm.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "moodball_react_warm",
+      "actors": [],
+      "snippet": "The mood ball in Lezel’s palm warms from sad blue to a soft, relieved yellow! “I just felt it—it matches your eyes,” she smiles softly, squeezing your hand befo",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "moodball_react_awkward",
+      "outPath": "assets/scene_auto_moodball_react_awkward.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "moodball_react_awkward",
+      "actors": [],
+      "snippet": "Your hair glows bright orange—she probably thinks you’re a lunatic! Yet Lezel just smiles warmly without missing a beat: “The East room, farthest from the door.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "mist_enter",
+      "outPath": "assets/scene_auto_mist_enter.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "MIST-AND-SNOW HOUSE",
+      "actors": [],
+      "snippet": "Dressed in your shimmery blue-gray tunic, dark blue leggings, and opal-pinned cloak, you Mist to a shimmering snow-capped house—and walk right THROUGH the thick",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch1.js",
+      "nodeId": "mist_ylera_appear",
+      "outPath": "assets/scene_auto_mist_ylera_appear.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "MIST-AND-SNOW HOUSE",
+      "actors": [],
+      "snippet": "With a blast of mist, a girl with striking silver hair, purple ends, and soft violet eyes appears! “I’m Yosephine-Lera—or Ylera!” She pulls the water right off ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_start",
+      "outPath": "assets/scene_auto_ch2_start.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "CHAPTER 2 — MONDAY MORNING",
+      "actors": [],
+      "snippet": "Monday. My first day at Linnet. I nod my head, and sunlight butterflies erupt out of the chandelier. After a warm bath in my enormous bathroom, I change into my",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_mood_ball_choice",
+      "outPath": "assets/scene_auto_ch2_mood_ball_choice.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch2_mood_ball_choice",
+      "actors": [],
+      "snippet": "As I start to exit my room, I spot my mood ball perched precariously on its stand...",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_react_snatch",
+      "outPath": "assets/scene_auto_ch2_react_snatch.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch2_react_snatch",
+      "actors": [],
+      "snippet": "CLATTER! The stand tumbles to the rug as you catch the glowing sphere and shove it into your bag, hair briefly flaring orange before you dash out the door.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_react_careful",
+      "outPath": "assets/scene_auto_ch2_react_careful.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch2_react_careful",
+      "actors": [],
+      "snippet": "You tuck the warm mood ball safely beside your notebook—it glows soft green against your fingertips as you head for the stairs.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_lezel_stairs",
+      "outPath": "assets/scene_auto_ch2_lezel_stairs.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "TERSEN MANSION — STAIRCASE",
+      "actors": [],
+      "snippet": "Lezel waits at the top of the grand staircase and envelops you in a hug. “Are you excited? First day at scho-ol!” She lifts a lock of your hair. “Neon yellow, w",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_colper_hug",
+      "outPath": "assets/scene_auto_ch2_colper_hug.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "TERSEN MANSION — STAIRCASE",
+      "actors": [],
+      "snippet": "Your hair warms with appreciation and love. Before you can Mist to Ylera’s, Colper calls from below: “Oh no she won’t!” You dash down to hug him. “CongratuLATIO",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_meet_torrence",
+      "outPath": "assets/scene_auto_ch2_meet_torrence.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "ch2_meet_torrence",
+      "actors": [],
+      "snippet": "“Ylera? Ylera, are you there?” Standing lost before the Ioes’ mansion, you see a boy with silver hair, dark blue ends, and dark blue eyes walking toward you wit",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_torrence_wow",
+      "outPath": "assets/scene_auto_ch2_torrence_wow.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "ch2_torrence_wow",
+      "actors": [],
+      "snippet": "“Whoa! You can change the color of your hair?” “It does that based on my mood,” you explain. “Still…” Torrence breathes, looking straight at you. “Wow.” Your fa",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_torrence_react_calm",
+      "outPath": "assets/scene_auto_ch2_torrence_react_calm.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "ch2_torrence_react_calm",
+      "actors": [],
+      "snippet": "With steady breaths, your hair shifts to cool green. Torrence glances back up with a small, amused smile—clearly impressed you could rein it in so fast.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_torrence_react_laugh",
+      "outPath": "assets/scene_auto_ch2_torrence_react_laugh.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "ch2_torrence_react_laugh",
+      "actors": [],
+      "snippet": "Torrence chuckles, rubbing the back of his neck, the awkwardness melting away. “Deal. My lips are sealed, Lea.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_mist_with_torrence",
+      "outPath": "assets/scene_auto_ch2_mist_with_torrence.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "ch2_mist_with_torrence",
+      "actors": [],
+      "snippet": "Ylera bounds out: “Lea! Sorry I’m late! Oh, you two have met. Good.” When you hold up your Bird—unsure what Linnet even looks like—Torrence offers his hand: “Ho",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_energincia_enter",
+      "outPath": "assets/scene_auto_ch2_energincia_enter.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "PERIOD 1 — ENERGINCIA",
+      "actors": [],
+      "snippet": "Professor Carlevity demonstrates how to pull a tiny bit of energy from every part of your body and blast it out. You focus on the swirling energy in your head a",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_normal_studies",
+      "outPath": "assets/scene_auto_ch2_normal_studies.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "PERIOD 2 — NORMAL LAND STUDIES",
+      "actors": [],
+      "snippet": "In Normal Land Studies, you analyze samples of dirty water from Normal Land oceans, streams, ponds, and rivers against crystal-clear Nature water. The differenc",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_synergy_enter",
+      "outPath": "assets/scene_auto_ch2_synergy_enter.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "PERIOD 3 — SYNERGY LAB",
+      "actors": [],
+      "snippet": "Ylera leads you into a huge gym where Torrence stands with a boy who has blond hair, brown streaks, and dark brown eyes. “This is Birkz.” “Hi,” you wave. Birkz ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_synergy_birkz_smirk",
+      "outPath": "assets/scene_auto_ch2_synergy_birkz_smirk.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "PERIOD 3 — SYNERGY LAB",
+      "actors": [],
+      "snippet": "Birkz laughs and bows dramatically. “Guilty as charged! Oh—better run, Coach Semenaia is staring right at us!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_synergy_demo",
+      "outPath": "assets/scene_auto_ch2_synergy_demo.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "PERIOD 3 — SYNERGY LAB",
+      "actors": [],
+      "snippet": "Coach Semenaia launches rocks from her fingertips—and Birkz freezes them midair with Gravity! “Base power plus layer power! Now pair up: Ylera & Rockson; Iezen,",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_synergy_bubbles",
+      "outPath": "assets/scene_auto_ch2_synergy_bubbles.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "PERIOD 3 — SYNERGY LAB",
+      "actors": [],
+      "snippet": "Coach tells you to use your Bubble power. A stream of bubbles rockets from your hands (your four-year-old self would love this!) while Birkz concentrates and fr",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_synergy_landing",
+      "outPath": "assets/scene_auto_ch2_synergy_landing.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "PERIOD 3 — SYNERGY BREAKTHROUGH!",
+      "actors": [],
+      "snippet": "You nod at Birkz and soften the bubble’s air cushion instead of over-draining! Birkz shifts Gravity by a feather’s weight, gliding the giant shimmering sphere s",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_iezen_confront",
+      "outPath": "assets/scene_auto_ch2_iezen_confront.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — RIVALRY SPARKS",
+      "actors": [],
+      "snippet": "Outside the gym, Torrence rushes up—eyes shining: “Lea, that bubble-gravity glide was INSANE!” Beside him, Iezen crosses her arms, tiny raindrops sizzling off h",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_lunch_choice_triumph",
+      "outPath": "assets/scene_auto_ch2_lunch_choice_triumph.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — WHO DO YOU WALK TO LUNCH WITH?",
+      "actors": [],
+      "snippet": "The lunch bell chimes! Birkz grins and gestures toward the courtyard: “Come sit with me, partner—I owe you a dimpleberry muffin for not dropping me from the raf",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_triumph_end_birkz",
+      "outPath": "assets/scene_auto_ch2_triumph_end_birkz.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "END OF CHAPTER 2 — BIRKZ ROUTE",
+      "actors": [],
+      "snippet": "Birkz does a tiny midair gravity-hop in celebration as you laugh and head toward the courtyard together, while Torrence watches with a surprised blink. Lunch. C",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_infirmary_wake",
+      "outPath": "assets/scene_auto_ch2_infirmary_wake.png",
+      "currentBg": "assets/bg_infirmary.png",
+      "locationLabel": "LINNET INFIRMARY",
+      "actors": [],
+      "snippet": "You wake on a cot with a young woman standing over you. “Lea? I’m Doctor Leazi.” Beside you, Birkz is holding one of your hands: “I tried to tell you to stop.” ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch2.js",
+      "nodeId": "ch2_lunch_finale",
+      "outPath": "assets/scene_auto_ch2_lunch_finale.png",
+      "currentBg": "assets/bg_infirmary.png",
+      "locationLabel": "END OF CHAPTER 2",
+      "actors": [],
+      "snippet": "“Go to lunch. You’re better,” Leazi smiles. As you step off the cot, you wobble—and Torrence rushes right over to steady you. “Is this better?” You smile and no",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_start",
+      "outPath": "assets/scene_auto_ch3_start.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "CHAPTER 3 — LINNET LUNCHROOM",
+      "actors": [
+        "ylera",
+        "iezen",
+        "torrence",
+        "birkz",
+        "lea"
+      ],
+      "snippet": "Nervously, you scan the lunchroom and spot Ylera sitting with… Iezen? You look toward Torrence and Birkz at another table—then Iezen points and drags Ylera over",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_food_room",
+      "outPath": "assets/scene_auto_ch3_food_room.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "LINNET LUNCHROOM — FOOD ROOM",
+      "actors": [],
+      "snippet": "“I’ll show you!” Birkz grins, hopping up from the bench. “I’ll come with!” Ylera adds quickly while Torrence glances at Iezen and sighs, “Be quick.” Inside the ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_hallway_torrence",
+      "outPath": "assets/scene_auto_ch3_hallway_torrence.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — POWER STUDIES",
+      "actors": [],
+      "snippet": "“Come on, Lea,” Torrence says, taking your hand. You ignore your hair turning yellow with pink streaks. “It’s Individual Power Studies—just the two of us! We’re",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_bell_dash",
+      "outPath": "assets/scene_auto_ch3_bell_dash.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — LATE BELL!",
+      "actors": [],
+      "snippet": "“That’s the bell!” Torrence gasps. “We’re going to be late!” You both dash down the hallways until you burst into the Tidal Power Study room, completely winded.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_rockus_enter",
+      "outPath": "assets/scene_auto_ch3_rockus_enter.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "POWER STUDY 1 — PROFESSOR ROCKUS",
+      "actors": [],
+      "snippet": "Professor Rockus nods to your seats. “Why are you Tidals?” Torrence answers: “Water is the base, and wind gives speed, direction, and control.” “Not control ove",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_rockus_twist",
+      "outPath": "assets/scene_auto_ch3_rockus_twist.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "POWER STUDY 1 — THE TIDAL TRUTH",
+      "actors": [],
+      "snippet": "“So… the third person?” you ask. “No,” Rockus replies with a slight smile. “Why would there be a person to control energy when energy is already inside us? Ther",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_rockus_practice",
+      "outPath": "assets/scene_auto_ch3_rockus_practice.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "POWER STUDY 1 — WATER, WIND & ENERGY",
+      "actors": [],
+      "snippet": "Professor Rockus has you practice over and over—calling water forward while Torrence channels wind beside it, keeping your own energy steady so you don’t drain ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_rockus_after",
+      "outPath": "assets/scene_auto_ch3_rockus_after.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "AFTER TIDAL POWER STUDY",
+      "actors": [],
+      "snippet": "Professor Rockus finally lets you out ten minutes early. “Sorry, I didn’t know how intense Professor Rockus is,” Torrence sighs as you step into the hall. “It’s",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_torrence_compliment",
+      "outPath": "assets/scene_auto_ch3_torrence_compliment.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "AFTER TIDAL POWER STUDY",
+      "actors": [],
+      "snippet": "Torrence rubs the back of his neck. “I’m glad we have a class together, just the two of us. It’s nice hanging out with you. You have a good sense of humor.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_torrence_excuse_react",
+      "outPath": "assets/scene_auto_ch3_torrence_excuse_react.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "AFTER TIDAL POWER STUDY",
+      "actors": [],
+      "snippet": "“Thank you, Torrence. I should probably go now. See you!” You hurry down the hall with your heart racing before your hair can give anything else away.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_sympor_birkz",
+      "outPath": "assets/scene_auto_ch3_sympor_birkz.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "POWER STUDY 2 — UNPOPPABLE BUBBLES",
+      "actors": [],
+      "snippet": "Then Sympor has you and Birkz repeat your giant bubble combo—this time pacing your energy so you don’t black out. Afterward, Birkz checks on you worriedly: “Sor",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_sympor_skills",
+      "outPath": "assets/scene_auto_ch3_sympor_skills.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "POWER STUDY 2 — BUBBLE TECHNIQUES",
+      "actors": [],
+      "snippet": "For the rest of class, Professor Sympor beams as she walks you through three brand-new tricks: reinforcing bubble walls without spending extra energy, hooking o",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_zain_enter",
+      "outPath": "assets/scene_auto_ch3_zain_enter.png",
+      "currentBg": "assets/bg_elemental_chamber.png",
+      "locationLabel": "POWER STUDY 3 — PROFESSOR ZAIN (SOLO)",
+      "actors": [],
+      "snippet": "Now the solo lesson you’ve been dreading—harsh Professor Zain, who is also an Elemental. “Uh… hi?” you squeak. Professor Zain sniffs: “In today’s lesson, you wi",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_zain_end",
+      "outPath": "assets/scene_auto_ch3_zain_end.png",
+      "currentBg": "assets/bg_elemental_chamber.png",
+      "locationLabel": "POWER STUDY 3 — HOMEWORK",
+      "actors": [],
+      "snippet": "“Homework: practice,” Professor Zain snaps as the final bell rings, leaving you completely wrung out from switching between four elements in a single hour. Exha",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_woods_enter",
+      "outPath": "assets/scene_auto_ch3_woods_enter.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "AFTER HOURS — PURPLE-FLOWER CLEARING",
+      "actors": [],
+      "snippet": "When your feet touch down, you aren’t ready to go inside. Sprinting into the woods past the mansion, you find a cozy sunlit clearing with a tiny stream and a tr",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_birkz_sit_invite",
+      "outPath": "assets/scene_auto_ch3_birkz_sit_invite.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "PURPLE-FLOWER CLEARING",
+      "actors": [
+        "lea",
+        "birkz"
+      ],
+      "snippet": "You pat the mossy grass beside you and Birkz sits down with an easy grin. “What are you doing here, Birkz?” “Your parents let me hang out here,” he replies, abs",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch3.js",
+      "nodeId": "ch3_birkz_sit_groan",
+      "outPath": "assets/scene_auto_ch3_birkz_sit_groan.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "PURPLE-FLOWER CLEARING",
+      "actors": [
+        "lea",
+        "birkz"
+      ],
+      "snippet": "You groan as Birkz grins and plops down right next to you anyway. “What are you doing here, Birkz?” “Your parents let me hang out here,” he replies, absentminde",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch4.js",
+      "nodeId": "ch4_start",
+      "outPath": "assets/scene_auto_ch4_start.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "CHAPTER 4 — MONDAY EVENING",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Twilight tints the glass towers of the Tersen mansion a soft violet as you slip inside, still fingering Birkz’s purple petal necklace. Floofy trots happily at y",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch4.js",
+      "nodeId": "ch4_five_bottles",
+      "outPath": "assets/scene_auto_ch4_five_bottles.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch4_five_bottles",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Every drop of color drains from Lezel’s face. “FIVE?!” Your hair spikes neon yellow and white in instant panic. “What, is that bad?!” When she doesn’t answer ri",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch4.js",
+      "nodeId": "ch4_could_die",
+      "outPath": "assets/scene_auto_ch4_could_die.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch4_could_die",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Lezel’s voice trembles. “It means that you soon would die.” Your stomach drops. “But… I didn’t.” Lezel exhales shakily and sits back down beside you. “Well, if ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch4.js",
+      "nodeId": "ch4_lose_child",
+      "outPath": "assets/scene_auto_ch4_lose_child.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch4_lose_child",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "“But—I have homework from Professor Sympor and Professor Zain—” “No, Lea.” Lezel’s eyes glisten with tears she’s trying to hold back. “I don’t want to lose a ch",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch4.js",
+      "nodeId": "ch4_colper_interlude",
+      "outPath": "assets/scene_auto_ch4_colper_interlude.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch4_colper_interlude",
+      "actors": [
+        "lea",
+        "lezel",
+        "colper"
+      ],
+      "snippet": "A gentle knock sounds at the door, and Colper peeks in carrying a plate of warm dimpleberry toast and fresh orange tanuties. Seeing your quiet blue-green hair, ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_start",
+      "outPath": "assets/scene_auto_ch5_start.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CHAPTER 5 — SYNERGY LAB WITH WELIEM",
+      "actors": [
+        "lea",
+        "weliem"
+      ],
+      "snippet": "You make it through the rest of the week with pretty good control of your powers—your bubble walls hold steady, your Tidal energy stays balanced, and your profe",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_weliem_invite",
+      "outPath": "assets/scene_auto_ch5_weliem_invite.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — WELIEM’S THEORY",
+      "actors": [
+        "lea",
+        "weliem"
+      ],
+      "snippet": "“Okay… why are you asking me?” “Because…” Weliem starts, then shakes his head, glancing down the hall. “Meet me and Birkz in the woods. Today.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_weliem_react_flirt",
+      "outPath": "assets/scene_auto_ch5_weliem_react_flirt.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY",
+      "actors": [
+        "lea",
+        "weliem"
+      ],
+      "snippet": "Weliem sighs, fighting back the faintest smirk. “Just be there.” “Good,” he nods as you promise to come.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_weliem_react_yes",
+      "outPath": "assets/scene_auto_ch5_weliem_react_yes.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY",
+      "actors": [
+        "lea",
+        "weliem"
+      ],
+      "snippet": "“Good,” Weliem says, looking visibly relieved. “Don’t tell anyone else until we talk.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_resolve",
+      "outPath": "assets/scene_auto_ch5_resolve.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "THE WOODS — RESOLVE",
+      "actors": [],
+      "snippet": "As the evening breeze rustles through the purple-flowered trees, one determination settles quietly in your chest: you will find out why the Normal Land has a su",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_dress_up",
+      "outPath": "assets/scene_auto_ch5_dress_up.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch5_dress_up",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Today you’re meeting Torrence and Ylera in Bloom. Lezel helps you into your favorite gliding blue-gray dress and admires you with a proud smile. “You look amazi",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_lezel_wink",
+      "outPath": "assets/scene_auto_ch5_lezel_wink.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch5_lezel_wink",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Lezel keeps winking mischievously at you as she fastens your opal pin—making your hair flash orange and pink! “You’ll do great, sweetie. Have fun with Torrence!",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_lezel_plain",
+      "outPath": "assets/scene_auto_ch5_lezel_plain.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "ch5_lezel_plain",
+      "actors": [
+        "lea",
+        "lezel"
+      ],
+      "snippet": "Lezel gives you a reassuring squeeze. “You’ll do just fine, Lea. Enjoy your afternoon in Bloom!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_fountain_hangout",
+      "outPath": "assets/scene_auto_ch5_fountain_hangout.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — FOUNTAIN & MOVIE",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "Ylera Mists off, and you wait by the sparkling Bloom fountain listening to the crystal water until she returns with Torrence. “Hi!” you wave—and Torrence immedi",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch5.js",
+      "nodeId": "ch5_end_friendly",
+      "outPath": "assets/scene_auto_ch5_end_friendly.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "END OF CHAPTER 5",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“See you tomorrow at Linnet!” Ylera and Torrence wave as silver mist lifts you all toward home. Tomorrow, the real search for your brother—and the truth behind ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_start",
+      "outPath": "assets/scene_auto_ch6_start.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "CHAPTER 6 — MORNING AT TERSEN MANSION",
+      "actors": [
+        "lea"
+      ],
+      "snippet": "Morning light spills across your bedroom floor. You barely slept—your mind kept circling back to Weliem’s secret about your younger brother and the Normal Land ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_colper_hall",
+      "outPath": "assets/scene_auto_ch6_colper_hall.png",
+      "currentBg": "assets/bg_mansion_hall.png",
+      "locationLabel": "TERSEN MANSION — MORNING WITH COLPER",
+      "actors": [
+        "lea",
+        "colper"
+      ],
+      "snippet": "You find Colper in the sunlit hall before Lezel wakes up. “Colper?”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_colper_jezzy",
+      "outPath": "assets/scene_auto_ch6_colper_jezzy.png",
+      "currentBg": "assets/bg_mansion_hall.png",
+      "locationLabel": "TERSEN MANSION — JEZZY & THE TECHIES",
+      "actors": [
+        "lea",
+        "colper"
+      ],
+      "snippet": "Painfully, Colper sighs. “Where did you hear…”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_bird_call",
+      "outPath": "assets/scene_auto_ch6_bird_call.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "QUIET WOODS CLEARING — CRYSTAL BIRD CALL",
+      "actors": [
+        "lea"
+      ],
+      "snippet": "You pull out your Crystal Bird with shaking hands, tap on Weliem and Birkz’s faces, and wait. Seconds later, both of their faces shimmer onto the crystal.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_boys_arrive",
+      "outPath": "assets/scene_auto_ch6_boys_arrive.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "QUIET WOODS CLEARING — BACKUP ARRIVES",
+      "actors": [
+        "birkz",
+        "lea",
+        "weliem"
+      ],
+      "snippet": "Soon, silver mist swirls into the clearing—they are here. “Lea!” says Birkz. Seeing you with your head buried in your knees, he drops beside you and hugs you ha",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_stand_strong",
+      "outPath": "assets/scene_auto_ch6_stand_strong.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "QUIET WOODS CLEARING — RESOLVED",
+      "actors": [
+        "birkz",
+        "lea",
+        "weliem"
+      ],
+      "snippet": "You stand up, resolved, and wipe away your tears. “I—I got this.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_strategy_talk",
+      "outPath": "assets/scene_auto_ch6_strategy_talk.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "QUIET WOODS CLEARING — THE PLAN",
+      "actors": [
+        "birkz",
+        "lea",
+        "weliem"
+      ],
+      "snippet": "“How are we going to get the info?” Weliem’s question hangs in the quiet woods.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_meet_ioes",
+      "outPath": "assets/scene_auto_ch6_meet_ioes.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — RECRUITING THE TEAM",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "Torrence and Ylera were more than willing. You were going to see them in Bloom anyway, and the second you tell them about Jezzy and the Techies, both of them ar",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_torrence_question",
+      "outPath": "assets/scene_auto_ch6_torrence_question.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — WHAT WILL YOU DO?",
+      "actors": [
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“Have fun, you two!” Ylera winks—and Mists away, leaving just you and Torrence by the fountain.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_choose_none",
+      "outPath": "assets/scene_auto_ch6_choose_none.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — FRIENDS FIRST",
+      "actors": [
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“Honestly, Torrence? None of it. I just want to be great friends with everyone—no romance drama.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_choose_think",
+      "outPath": "assets/scene_auto_ch6_choose_think.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — NEEDING TIME",
+      "actors": [
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“Let me think about it, okay? Everything in Nature happened so fast—I need a little time to sort out my heart.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch6.js",
+      "nodeId": "ch6_choose_not_now",
+      "outPath": "assets/scene_auto_ch6_choose_not_now.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BLOOM PLAZA — MISSION FIRST",
+      "actors": [
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“Not right now, Torrence. My brother is out there and the Techies are behind the pollution. Everything else has to wait until Jezzy is safe.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_start",
+      "outPath": "assets/scene_auto_ch7_start.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 7 — LINNET HALLWAY (THE NEXT MORNING)",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "The next morning, sunlight streams through Linnet’s tall arched windows, but your stomach is knotted tight. The second you spot Torrence and Ylera by the locker",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_tidal_study",
+      "outPath": "assets/scene_auto_ch7_tidal_study.png",
+      "currentBg": "assets/bg_elemental_chamber.png",
+      "locationLabel": "TIDAL STUDY — PROFESSOR ROCKUS",
+      "actors": [
+        "lea",
+        "prof_rockus",
+        "torrence"
+      ],
+      "snippet": "Inside the Tidal Study chamber, cool mist rises from the stone floor as Professor Rockus puts you and Torrence through exercise after exercise—shimmering water ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_rockus_question",
+      "outPath": "assets/scene_auto_ch7_rockus_question.png",
+      "currentBg": "assets/bg_elemental_chamber.png",
+      "locationLabel": "TIDAL STUDY — AFTER CLASS",
+      "actors": [
+        "lea",
+        "prof_rockus",
+        "torrence"
+      ],
+      "snippet": "At the end of class, as the mist settles back into the basins, Torrence steps right up to Professor Rockus’s desk and asks quietly if he knows anything about th",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_torrence_idea",
+      "outPath": "assets/scene_auto_ch7_torrence_idea.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — A BREAKTHROUGH!",
+      "actors": [
+        "lea",
+        "torrence"
+      ],
+      "snippet": "“Well, that was a flop.” Torrence shakes his head, slouching against the wall.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_iezen_rochin",
+      "outPath": "assets/scene_auto_ch7_iezen_rochin.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — IEZEN’S BIG NEWS",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "“Just so you know,” says a familiar voice right behind you. You whirl around—Iezen! “I’ve stopped liking Torrence.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_persuade_intro",
+      "outPath": "assets/scene_auto_ch7_persuade_intro.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "WALK TO POWER STUDIES — CONVINCE IEZEN (NEED 7 PTS!)",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "Surprised at how easy it suddenly feels, you walk to Power Studies beside Iezen. The second you mention Professor Rockus and the Jezzy mystery, her sharp mind k",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_persuade_q1",
+      "outPath": "assets/scene_auto_ch7_persuade_q1.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CONVINCE IEZEN — QUESTION 1 OF 3 (NEED 7 PTS)",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "“Everyone hates me because I’m too romance-oriented.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_persuade_q2",
+      "outPath": "assets/scene_auto_ch7_persuade_q2.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CONVINCE IEZEN — QUESTION 2 OF 3 (NEED 7 PTS)",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "Iezen hugs her books tighter to her chest, frowning softly. “I’m not smart enough.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_persuade_q3",
+      "outPath": "assets/scene_auto_ch7_persuade_q3.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CONVINCE IEZEN — QUESTION 3 OF 3 (NEED 7 PTS)",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "Iezen glances up at you, biting her lip hesitantly. “I don’t know…”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_iezen_pass",
+      "outPath": "assets/scene_auto_ch7_iezen_pass.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "SUCCESS! IEZEN JOINS THE INVESTIGATION!",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "You scored 7+ points! The tiny raincloud hovering near Iezen vanishes instantly—replaced by a tiny shimmering rainbow and the biggest, brightest smile you’ve ev",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_iezen_fail",
+      "outPath": "assets/scene_auto_ch7_iezen_fail.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "NOT ENOUGH POINTS (< 7 PTS) — IEZEN HOLDS BACK",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "Iezen’s smile fades and a tiny gray drizzle puffs above her shoulder. “Yeah… maybe I shouldn’t join after all. Good luck with Rockus, Lea.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_ylera_jawdrop",
+      "outPath": "assets/scene_auto_ch7_ylera_jawdrop.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "LINNET HALLWAY — YLERA’S REACTION!",
+      "actors": [
+        "ylera",
+        "lea",
+        "iezen"
+      ],
+      "snippet": "After Power Studies, when Ylera walks around the corner and sees you and Iezen chatting and laughing like lifelong friends, her jaw literally drops to the floor",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_night_rochin_call",
+      "outPath": "assets/scene_auto_ch7_night_rochin_call.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "TERSEN MANSION — LEA’S BEDROOM (THAT NIGHT)",
+      "actors": [
+        "lea",
+        "iezen"
+      ],
+      "snippet": "That very night, as you’re sitting on your bed under the glow of the opal moon, your Crystal Bird chimes loudly—it’s Iezen calling YOU!",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_heart_reflection",
+      "outPath": "assets/scene_auto_ch7_heart_reflection.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "LEA’S BEDROOM — WHO HAS YOUR HEART?",
+      "actors": [
+        "lea"
+      ],
+      "snippet": "Still… to be fair, you can’t judge Iezen too much. Staring up at the moonlit ceiling, your own mind keeps drifting right back to Birkz… or Weliem… or Torrence.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/story-ch7.js",
+      "nodeId": "ch7_finale",
+      "outPath": "assets/scene_auto_ch7_finale.png",
+      "currentBg": "assets/bg_lea_bedroom.png",
+      "locationLabel": "END OF CHAPTER 7 — OPERATION ROCKUS BEGINS!",
+      "actors": [
+        "lea"
+      ],
+      "snippet": "With a brand-new plan to entice Professor Rockus, unexpected allies, and hearts racing all across Linnet Academy, you drift off to sleep ready for whatever tomo",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_start",
+      "outPath": "assets/scene_auto_pov_torrence_start.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 1 — IOES’ MIST-AND-SNOW HOUSE (EVE OF LINNET)",
+      "actors": [
+        "torrence",
+        "ylera",
+        "niesea"
+      ],
+      "snippet": "Soft snow drifts past the mist-glass windows while Mom sets down a tray of warm dimpleberry muffins. “Colper and Lezel’s daughter finally crossed over today—and",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch1_bird",
+      "outPath": "assets/scene_auto_pov_torrence_ch1_bird.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 1 — IEZEN’S NONSTOP CRYSTAL BIRD",
+      "actors": [
+        "torrence",
+        "ylera"
+      ],
+      "snippet": "Before you can even finish your muffin, the Crystal Bird in your pocket hoots—once, twice, three times in a row. All glowing rain-blue.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch1_balcony",
+      "outPath": "assets/scene_auto_pov_torrence_ch1_balcony.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 1 — QUIET WIND UNDER THE SNOW",
+      "actors": [
+        "torrence"
+      ],
+      "snippet": "Later that night, you step out onto the frost-rimmed balcony. Silver mist curls through the pine trees below, answering the quiet pulse of your Wind.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch2_courtyard",
+      "outPath": "assets/scene_auto_pov_torrence_ch2_courtyard.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 2 — MEETING LEA IN THE SNOW COURTYARD",
+      "actors": [
+        "torrence",
+        "lea"
+      ],
+      "snippet": "The next morning, Ylera darts back inside for extra dimpleberry muffins—and the moment you step into the snow-swirled courtyard, you freeze. A girl with misty b",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch2_lockers",
+      "outPath": "assets/scene_auto_pov_torrence_ch2_lockers.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 2 — LINNET HALLWAY (LOCKERS 307 & 308)",
+      "actors": [
+        "torrence",
+        "lea",
+        "iezen"
+      ],
+      "snippet": "After Misting to Linnet’s soaring sky-spiked halls, you walk Lea to her locker—and can’t help grinning when you see the silver brass numbers. “No way. You’re 30",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch2_synergy_news",
+      "outPath": "assets/scene_auto_pov_torrence_ch2_synergy_news.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CHAPTER 2 — ALARM IN SYNERGY LAB!",
+      "actors": [
+        "torrence",
+        "coach_semenaia"
+      ],
+      "snippet": "Two periods later, word sweeps down the hallway like wildfire: something huge happened in Synergy Lab. Your stomach drops the second you hear Lea’s name.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch2_infirmary",
+      "outPath": "assets/scene_auto_pov_torrence_ch2_infirmary.png",
+      "currentBg": "assets/bg_infirmary.png",
+      "locationLabel": "CHAPTER 2 — LINNET INFIRMARY (RIVAL HANDS)",
+      "actors": [
+        "torrence",
+        "lea",
+        "birkz",
+        "doctor_leazi"
+      ],
+      "snippet": "When you burst into the Infirmary, five empty energy bottles line the counter. Doctor Leazi exhales in relief. “She’s waking up now. Give her space—and no more ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch2_hallway_talk",
+      "outPath": "assets/scene_auto_pov_torrence_ch2_hallway_talk.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 2 — OUTSIDE THE INFIRMARY",
+      "actors": [
+        "torrence",
+        "birkz"
+      ],
+      "snippet": "Once Doctor Leazi shoos you both into the hall so Lea can rest, Birkz scuffs his boot against the tile. A couple of stray pebbles float lazily around his ankles",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch3_lunch",
+      "outPath": "assets/scene_auto_pov_torrence_ch3_lunch.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "CHAPTER 3 — LINNET LUNCHROOM",
+      "actors": [
+        "ylera",
+        "torrence",
+        "lea",
+        "birkz"
+      ],
+      "snippet": "By lunchtime, Lea is back on her feet—and you made sure to save the seat right next to yours. Ylera beams as she slides a plate of dimpleberry muffins between y",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch3_woods_jealousy",
+      "outPath": "assets/scene_auto_pov_torrence_ch3_woods_jealousy.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 3 — AFTER SCHOOL BY THE PURPLE WOODS",
+      "actors": [
+        "torrence",
+        "lea",
+        "birkz"
+      ],
+      "snippet": "After school, you jog out to the edge of the Linnet grounds hoping to catch Lea before she Mists home—and stop dead in your tracks.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch4_evening",
+      "outPath": "assets/scene_auto_pov_torrence_ch4_evening.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 4 — EVENING TALK WITH YLERA",
+      "actors": [
+        "torrence",
+        "ylera"
+      ],
+      "snippet": "That evening, Ylera drops onto the sofa across from you with two mugs of cocoa and narrows her violet eyes. “Okay, spill. Your Wind has been knocking over lamps",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch4_lea_heart",
+      "outPath": "assets/scene_auto_pov_torrence_ch4_lea_heart.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 4 — HEAD OVER HEELS FOR LEA",
+      "actors": [
+        "torrence",
+        "ylera"
+      ],
+      "snippet": "You let out a shaky laugh and bury your face in your hands. “It’s Lea, Ylera. Ever since her hair turned pinkish-red in our courtyard… I can’t stop thinking abo",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch4_guarded",
+      "outPath": "assets/scene_auto_pov_torrence_ch4_guarded.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "CHAPTER 4 — STEADY WIND",
+      "actors": [
+        "torrence",
+        "ylera"
+      ],
+      "snippet": "“Lea literally just found out she’s a Natural,” you say evenly, steadying your breath. “And Birkz is my best friend. I’m not going to turn her first week into r",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch5_bloom_arrival",
+      "outPath": "assets/scene_auto_pov_torrence_ch5_bloom_arrival.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 5 — BLOOM PLAZA & THE MOVIE",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "On the afternoon of the Bloom outing, Ylera Mists back from the tea shop practically vibrating with secrets and drags you toward the sparkling plaza fountain.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch5_ylera_abandons",
+      "outPath": "assets/scene_auto_pov_torrence_ch5_ylera_abandons.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 5 — YLERA’S FOUNTAIN AMBUSH!",
+      "actors": [
+        "torrence",
+        "lea"
+      ],
+      "snippet": "As evening light turns the fountain gold, Ylera leans up on her tiptoes and whispers lightning-fast into your ear: *“She told me at the tea shop—she likes YOU, ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch5_romantic_moment",
+      "outPath": "assets/scene_auto_pov_torrence_ch5_romantic_moment.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 5 — A PROMISE IN GOLDEN LIGHT",
+      "actors": [
+        "torrence",
+        "lea"
+      ],
+      "snippet": "You lower your Bird and take both of Lea’s hands, interlacing your fingers with hers. “No Ylera spying, no hallway crowds—just you and me. Will you go on a real",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch5_confess_honest",
+      "outPath": "assets/scene_auto_pov_torrence_ch5_confess_honest.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 5 — HONEST HEARTS BY THE FOUNTAIN",
+      "actors": [
+        "torrence",
+        "lea"
+      ],
+      "snippet": "“Ylera told me what you said,” you admit gently, rubbing the back of your neck. “And Lea—you’re honestly one of the best things that’s happened to me. I just do",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch6_recruit",
+      "outPath": "assets/scene_auto_pov_torrence_ch6_recruit.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 6 — ALL IN FOR JEZZY",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "The very next day, Lea Mists to Bloom looking shaken and determined. She tells you and Ylera everything—about her missing younger brother Jezzy, the Normal Land",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-torrence.js",
+      "nodeId": "pov_torrence_ch6_big_question",
+      "outPath": "assets/scene_auto_pov_torrence_ch6_big_question.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 6 — BY THE FOUNTAIN: THE BIG QUESTION",
+      "actors": [
+        "torrence",
+        "lea"
+      ],
+      "snippet": "With a mischievous wink, Ylera Mists off to meet Iezen—leaving you and Lea alone by the sparkling Bloom fountain once again.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_start",
+      "outPath": "assets/scene_auto_pov_birkz_start.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "BIRKZ’S POV — CH 1: THE PURPLE-FLOWER CLEARING",
+      "actors": [
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "Dawn sunlight filters through the purple-flowered tree beside the stream. You exhale slowly, palm lifted, and six smooth river pebbles rise off the moss in a qu",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch1_rumors",
+      "outPath": "assets/scene_auto_pov_birkz_ch1_rumors.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "BIRKZ’S POV — CH 1: WHISPERS OF THE NORMAL LAND",
+      "actors": [
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "“My parents were whispering past midnight,” Weliem says, keeping his voice low as mist curls around your boots. “The Normal Land’s getting hit with strange poll",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch1_linnet_bell",
+      "outPath": "assets/scene_auto_pov_birkz_ch1_linnet_bell.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "BIRKZ’S POV — CH 1: FIRST GLIMPSE AT LINNET",
+      "actors": [
+        "birkz",
+        "weliem",
+        "lea"
+      ],
+      "snippet": "Five minutes later, you Mist into Linnet’s bright, towering hallway—and stop dead in your tracks halfway to your locker.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch2_synergy_pair",
+      "outPath": "assets/scene_auto_pov_birkz_ch2_synergy_pair.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "BIRKZ’S POV — CH 2: SYNERGY LAB PARTNERS",
+      "actors": [
+        "coach_semenaia",
+        "birkz",
+        "lea"
+      ],
+      "snippet": "“Boston! Tersen! Mat four!” Coach Semenaia’s whistle echoes across the high-ceilinged Synergy Lab. “Show me what Gravity and Bubbling can do together!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch2_infirmary_rush",
+      "outPath": "assets/scene_auto_pov_birkz_ch2_infirmary_rush.png",
+      "currentBg": "assets/bg_infirmary.png",
+      "locationLabel": "BIRKZ’S POV — CH 2: FIVE BOTTLES OF ENERGY",
+      "actors": [
+        "birkz",
+        "lea",
+        "doctor_leazi"
+      ],
+      "snippet": "“Five whole bottles of energy,” Doctor Leazi murmurs, setting the last empty glass vial onto the tray. “She pulled far too much at once—luckily she only blacked",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch2_hallway_after",
+      "outPath": "assets/scene_auto_pov_birkz_ch2_hallway_after.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "BIRKZ’S POV — CH 2: AFTER THE INFIRMARY",
+      "actors": [
+        "birkz"
+      ],
+      "snippet": "Once Doctor Leazi clears Lea for lunch, you step out into the sunlit corridor and lean back against the cool stone wall.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch3_lunch",
+      "outPath": "assets/scene_auto_pov_birkz_ch3_lunch.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "BIRKZ’S POV — CH 3: LINNET LUNCHROOM",
+      "actors": [
+        "birkz",
+        "lea",
+        "torrence",
+        "iezen"
+      ],
+      "snippet": "In the buzzing lunchroom, you hop up the instant Lea arrives without a tray. “I’ll show you the food room!” You and Ylera load her up with warm bread, sweet ora",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch3_woods_wait",
+      "outPath": "assets/scene_auto_pov_birkz_ch3_woods_wait.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "BIRKZ’S POV — CH 3: WEAVING THE PURPLE PETAL",
+      "actors": [
+        "birkz"
+      ],
+      "snippet": "After the final bell, you Mist back to your favorite spot—the quiet clearing past Colper and Lezel’s mansion, where the tiny stream murmurs beneath the purple-f",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch3_lea_arrives",
+      "outPath": "assets/scene_auto_pov_birkz_ch3_lea_arrives.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "BIRKZ’S POV — CH 3: NOT ALONE IN THE WOODS",
+      "actors": [
+        "lea",
+        "birkz"
+      ],
+      "snippet": "Lea stands in the golden light, practicing tiny flickers of water and light, her shoulders still worn out from Professor Zain’s Elemental class. You step out wi",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch4_weliem_tease",
+      "outPath": "assets/scene_auto_pov_birkz_ch4_weliem_tease.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "BIRKZ’S POV — CH 4: WELIEM KNOWS EVERYTHING",
+      "actors": [
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "The next evening, Weliem watches a pinecone levitate lazily behind your head and bursts out laughing. “You made her a purple-petal necklace?! Oh, you’ve got it ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch4_bed_rest_worry",
+      "outPath": "assets/scene_auto_pov_birkz_ch4_bed_rest_worry.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "BIRKZ’S POV — CH 4: WORRYING UNDER THE PURPLE TREE",
+      "actors": [
+        "birkz"
+      ],
+      "snippet": "Twilight settles over the purple-flower clearing. Alone by the stream, you pull out your Crystal Bird and stare at Lea’s smiling icon.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch5_jezzy_clue",
+      "outPath": "assets/scene_auto_pov_birkz_ch5_jezzy_clue.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "BIRKZ’S POV — CH 5: THE SECRET ABOUT JEZZY",
+      "actors": [
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "“Birkz—stop everything,” Weliem says, emerging from the shadows with his jaw tight. “I told Lea what I overheard. She has a younger brother—Jezzy. He disappeare",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch5_bloom_ache",
+      "outPath": "assets/scene_auto_pov_birkz_ch5_bloom_ache.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "BIRKZ’S POV — CH 5: ACROSS BLOOM PLAZA",
+      "actors": [
+        "birkz",
+        "lea",
+        "torrence",
+        "ylera"
+      ],
+      "snippet": "Later that afternoon, while running an errand for your mom in Bloom Plaza, you freeze beside the archway.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch5_bold_decision",
+      "outPath": "assets/scene_auto_pov_birkz_ch5_bold_decision.png",
+      "currentBg": "assets/bg_bloom_tea.png",
+      "locationLabel": "BIRKZ’S POV — CH 5: THE PROMISE TO YOURSELF",
+      "actors": [
+        "birkz"
+      ],
+      "snippet": "You slip into a quiet corner bench near Bloom Tea House, cupping a warm mug between your palms until your Gravity steadies.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch6_bird_call",
+      "outPath": "assets/scene_auto_pov_birkz_ch6_bird_call.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "BIRKZ’S POV — CH 6: CRYSTAL BIRD EMERGENCY",
+      "actors": [
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "The next morning, your Crystal Bird chimes urgently in your palm. You tap it open—and your heart drops.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-birkz.js",
+      "nodeId": "pov_birkz_ch6_confession_choice",
+      "outPath": "assets/scene_auto_pov_birkz_ch6_confession_choice.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "BIRKZ’S POV — CH 6: BEFORE WE SPLIT UP",
+      "actors": [
+        "birkz",
+        "lea"
+      ],
+      "snippet": "Together you form the plan—you’ll ask your parents about the Techies, Weliem will ask his, and Lea will recruit Torrence and Ylera. With a knowing wink, Weliem ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_start",
+      "outPath": "assets/scene_auto_pov_weliem_start.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CHAPTER 1 — NORMAL LAND BORDER",
+      "actors": [
+        "weliem"
+      ],
+      "snippet": "Dusk settles over the treeline where Nature meets the Normal Land—and the air tastes wrong. Bitter. Metallic.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch1_birkz_whisper",
+      "outPath": "assets/scene_auto_pov_weliem_ch1_birkz_whisper.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 1 — WHISPERS ABOUT A TERSEN BOY",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "Birkz steps into the purple-flowered clearing, two loose pebbles orbiting his sneakers out of sheer nerves. “Weliem? You’re gonna get grounded if you keep sneak",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch1_oath",
+      "outPath": "assets/scene_auto_pov_weliem_ch1_oath.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CHAPTER 1 — A PROMISE IN THE DARK",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "“So what’s the play, Captain Shadow? We can’t exactly march across the border alone.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch2_hallway_sprint",
+      "outPath": "assets/scene_auto_pov_weliem_ch2_hallway_sprint.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 2 — FASTEST RUNNER AT LINNET",
+      "actors": [
+        "weliem",
+        "iezen"
+      ],
+      "snippet": "Monday morning at Linnet Academy—and you barely make it ten steps past the archway before the whispers start.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch2_thousand_arrival",
+      "outPath": "assets/scene_auto_pov_weliem_ch2_thousand_arrival.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 2 — THE 1000-SCORE ARRIVAL",
+      "actors": [
+        "weliem",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "You duck into a quiet shadowed alcove by the far pillars to catch your breath—and then the entire hallway hushes.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch2_birkz_bond",
+      "outPath": "assets/scene_auto_pov_weliem_ch2_birkz_bond.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "CHAPTER 2 — LUNCHROOM OBSERVATION",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "At lunch, Birkz slides onto the bench across from you, already grinning like someone handed him a sunbeam. “Okay, I met her. Lea’s actually awesome, Weliem.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch2_shadow_watch",
+      "outPath": "assets/scene_auto_pov_weliem_ch2_shadow_watch.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 2 — CAUGHT IN THE SHADOWS",
+      "actors": [
+        "weliem",
+        "lea"
+      ],
+      "snippet": "After the final bell, you lean near the stairwell shadows waiting for Birkz—and spot Lea walking down the nearly empty hall alone.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch3_lunchroom_spark",
+      "outPath": "assets/scene_auto_pov_weliem_ch3_lunchroom_spark.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "CHAPTER 3 — STANDING HER GROUND",
+      "actors": [
+        "weliem",
+        "lea",
+        "iezen"
+      ],
+      "snippet": "Across the lunchroom, Iezen’s voice cuts sharp over the chatter. “Just because you got a flashy score doesn’t mean you understand how things work at Linnet, Lea",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch3_courtyard_dare",
+      "outPath": "assets/scene_auto_pov_weliem_ch3_courtyard_dare.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 3 — THE COURTYARD DARE",
+      "actors": [
+        "weliem",
+        "lea"
+      ],
+      "snippet": "After classes, you intercept Lea along the sunlit stone walkway near the courtyard fountain before the afternoon crowd spills out.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch3_afterglow",
+      "outPath": "assets/scene_auto_pov_weliem_ch3_afterglow.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 3 — UNGUARDED PULSE",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "Even after Lea waves goodbye and disappears down the hall, you can still see the way her hair flashed bright rose-pink the second you actually smiled at her.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch4_darkness_training",
+      "outPath": "assets/scene_auto_pov_weliem_ch4_darkness_training.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CHAPTER 4 — LATE-NIGHT DARKNESS TRAINING",
+      "actors": [
+        "weliem"
+      ],
+      "snippet": "Night wraps the woods in deep indigo. You spin a sphere of dense Darkness between your palms, threading silver-black spider silk through the edges until the air",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch4_birkz_debate",
+      "outPath": "assets/scene_auto_pov_weliem_ch4_birkz_debate.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 4 — SHOULD WE TELL LEA?",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "Birkz emerges from the trees, a soft glow of moonlight catching his hair. “Knew I’d find you out here. Lea’s doing way better, by the way—I made her a purple-pe",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch4_heart_confession_self",
+      "outPath": "assets/scene_auto_pov_weliem_ch4_heart_confession_self.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 4 — UNSPOKEN TRUTH",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "Birkz goes quiet for a long beat, studying you under the silver-lit branches. “Hey, Weliem… can I ask you something honest?”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch4_decision",
+      "outPath": "assets/scene_auto_pov_weliem_ch4_decision.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CHAPTER 4 — TOMORROW IN SYNERGY",
+      "actors": [
+        "weliem",
+        "birkz"
+      ],
+      "snippet": "Birkz lets out a soft, wry whistle—equal parts brotherly warmth and quiet rivalry. “Whoa. Weliem Hungha, actually falling for someone. Well… she’s worth it.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch5_synergy_pair",
+      "outPath": "assets/scene_auto_pov_weliem_ch5_synergy_pair.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CHAPTER 5 — SYNERGY LAB WITH LEA",
+      "actors": [
+        "weliem",
+        "lea",
+        "coach_semenaia"
+      ],
+      "snippet": "“Alright, Linnet! Pair up and show me some real power fusion!” Coach Semenaia’s whistle echoes across the gym. “Tersen—you’re with Hungha today!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch5_hallway_invite",
+      "outPath": "assets/scene_auto_pov_weliem_ch5_hallway_invite.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CHAPTER 5 — “IS THIS OUR FIRST DATE?”",
+      "actors": [
+        "weliem",
+        "lea"
+      ],
+      "snippet": "The second class lets out, you jog to catch up with Lea in the hallway, lowering your voice. “Lea! I… have a theory for why the Normal Land has so much pollutio",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch5_slow_burn_pact",
+      "outPath": "assets/scene_auto_pov_weliem_ch5_slow_burn_pact.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 5 — SLOW-BURN PACT IN THE WOODS",
+      "actors": [
+        "weliem",
+        "lea"
+      ],
+      "snippet": "“I’ll scout the trail ahead to make sure nobody followed us,” Birkz calls over his shoulder, leaving the two of you alone in the golden dusk.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch6_emergency_call",
+      "outPath": "assets/scene_auto_pov_weliem_ch6_emergency_call.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CHAPTER 6 — EMERGENCY BIRD CALL!",
+      "actors": [
+        "weliem"
+      ],
+      "snippet": "The next morning, your Crystal Bird chimes sharply in your palm—and the second Lea’s tear-streaked face flickers in the crystal, your stomach drops.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch6_birkzea_jealousy",
+      "outPath": "assets/scene_auto_pov_weliem_ch6_birkzea_jealousy.png",
+      "currentBg": "assets/bg_purple_woods.png",
+      "locationLabel": "CHAPTER 6 — “BIRKZEA” & A PANG OF JEALOUSY",
+      "actors": [
+        "birkz",
+        "lea",
+        "weliem"
+      ],
+      "snippet": "You burst into the purple-flower clearing a half-second behind Birkz—and freeze mid-stride.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-weliem.js",
+      "nodeId": "pov_weliem_ch6_private_moment",
+      "outPath": "assets/scene_auto_pov_weliem_ch6_private_moment.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CHAPTER 6 — AFTERNOON IN BLOOM",
+      "actors": [
+        "weliem",
+        "lea",
+        "ylera"
+      ],
+      "snippet": "Later in Bloom, while Lea recruits Torrence and Ylera into the mission, you linger near the sunlit archway of Bloom Tea Shop—making sure no Techie eyes are watc",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_start",
+      "outPath": "assets/scene_auto_pov_ylera_start.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "YLERA’S POV — CH. 1: MIST-AND-SNOW KITCHEN",
+      "actors": [
+        "ylera",
+        "niesea",
+        "torrence"
+      ],
+      "snippet": "Warm dimpleberry steam curls through your mist-and-snow kitchen as you swirl a playful ribbon of violet Mist to cool the frosting on Mom’s bomb pies.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch1_torrence_watch",
+      "outPath": "assets/scene_auto_pov_ylera_ch1_torrence_watch.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "YLERA’S POV — CH. 1: THE COURTYARD WATCH",
+      "actors": [
+        "ylera",
+        "torrence",
+        "lea"
+      ],
+      "snippet": "The next morning, you peek through the misty doorway with a fresh tray of muffins—and freeze mid-step. Torrence is already outside talking to Lea.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch1_misting_to_linnet",
+      "outPath": "assets/scene_auto_pov_ylera_ch1_misting_to_linnet.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "YLERA’S POV — CH. 1: MISTING TO LINNET",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "You sweep out into the snow in a dramatic puff of violet Mist, holding the muffin basket high. “Well, well, well! Look who forgot how to blink!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch2_linnet_hallway",
+      "outPath": "assets/scene_auto_pov_ylera_ch2_linnet_hallway.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "YLERA’S POV — CH. 2: FIRST DAY AT LINNET",
+      "actors": [
+        "ylera",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "Linnet’s sunlit corridors buzz with gossip the second you walk in—and every time Lea’s hair shimmers orange or pink, Torrence practically walks into a locker.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch2_birkz_bump",
+      "outPath": "assets/scene_auto_pov_ylera_ch2_birkz_bump.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "YLERA’S POV — CH. 2: GRAVITY & DIMPLEBERRIES",
+      "actors": [
+        "ylera",
+        "birkz"
+      ],
+      "snippet": "Six golden dimpleberry muffins freeze mid-air like tiny floating moons—and a warm hand catches your elbow, steadying you before you hit the floor!",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch2_weliem_bump",
+      "outPath": "assets/scene_auto_pov_ylera_ch2_weliem_bump.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "YLERA’S POV — CH. 2: THE FASTEST BOY STOPS",
+      "actors": [
+        "ylera",
+        "weliem"
+      ],
+      "snippet": "A whip of cool shadow flashes past—and before a single muffin can hit the tiles, Weliem skids to a dead stop, catching the tin with one hand and steadying your ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch2_class_swap",
+      "outPath": "assets/scene_auto_pov_ylera_ch2_class_swap.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "YLERA’S POV — CH. 2: LOCKER 308",
+      "actors": [
+        "ylera",
+        "lea",
+        "iezen"
+      ],
+      "snippet": "You hurry back to locker 308—still fanning your warm cheeks—just in time to see Torrence whisking Lea off toward Professor Rockus’s room while Iezen’s rain-ener",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch3_lunchroom",
+      "outPath": "assets/scene_auto_pov_ylera_ch3_lunchroom.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "YLERA’S POV — CH. 3: LUNCHROOM CHAOS",
+      "actors": [
+        "ylera",
+        "lea",
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "The Linnet lunchroom is glorious chaos! You’re in full hype-girl mode for Lea, cracking jokes so her hair stays sunny yellow while Torrence tries (and fails) to",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch3_crush_choice",
+      "outPath": "assets/scene_auto_pov_ylera_ch3_crush_choice.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "YLERA’S POV — CH. 3: SECRET FEELINGS",
+      "actors": [
+        "ylera",
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "While Lea chats with Torrence by the drink fountain, you slip over to the sunlit window and let out a tiny, dizzy breath.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch3_birkz_flirt",
+      "outPath": "assets/scene_auto_pov_ylera_ch3_birkz_flirt.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "YLERA’S POV — CH. 3: ORBITING BIRKZ",
+      "actors": [
+        "ylera",
+        "birkz"
+      ],
+      "snippet": "“Hiding by the window, Mist-queen?” Birkz asks, strolling up with two cups of chilled berry fizz. He lifts one finger, and a tiny sugar crystal orbits your wris",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch3_weliem_flirt",
+      "outPath": "assets/scene_auto_pov_ylera_ch3_weliem_flirt.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "YLERA’S POV — CH. 3: QUIET SHADOWS",
+      "actors": [
+        "ylera",
+        "weliem"
+      ],
+      "snippet": "Just outside the noisy lunchroom doors, a soft shadow slips beside you—and Weliem holds out a neatly folded napkin with a faint smudge of dimpleberry jam.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch3_matchmaker_vow",
+      "outPath": "assets/scene_auto_pov_ylera_ch3_matchmaker_vow.png",
+      "currentBg": "assets/bg_lunchroom.png",
+      "locationLabel": "YLERA’S POV — CH. 3: OPERATION MATCHMAKER",
+      "actors": [
+        "ylera",
+        "lea"
+      ],
+      "snippet": "You shake your head with a bright, confident grin and twirl a shimmering ribbon of Mist around your fingers. Crushes can wait—right now, you have a sacred missi",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch4_bloom_mist",
+      "outPath": "assets/scene_auto_pov_ylera_ch4_bloom_mist.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "YLERA’S POV — CH. 4: TWILIGHT MIST PRACTICE IN BLOOM",
+      "actors": [
+        "ylera"
+      ],
+      "snippet": "After dinner, Mom’s quiet warning about the Council sticks in your mind—along with a flutter of butterflies you can’t shake. You slip out to Bloom Plaza at twil",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch4_crush_birkz",
+      "outPath": "assets/scene_auto_pov_ylera_ch4_crush_birkz.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "YLERA’S POV — CH. 4: STARLIGHT & FLOATING MIST",
+      "actors": [
+        "ylera",
+        "birkz"
+      ],
+      "snippet": "“Whoa… don’t stop,” Birkz breathes, stepping softly into the ring of your violet mist-butterflies. “That’s seriously gorgeous, Ylera.”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch4_crush_weliem",
+      "outPath": "assets/scene_auto_pov_ylera_ch4_crush_weliem.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "YLERA’S POV — CH. 4: WARMTH IN THE SHADOWS",
+      "actors": [
+        "ylera",
+        "weliem"
+      ],
+      "snippet": "“You’re pretty easy to track when you’re painting the sky violet,” Weliem says softly, stepping out from the lantern-lit trees at the edge of Bloom.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch4_solo_bloom",
+      "outPath": "assets/scene_auto_pov_ylera_ch4_solo_bloom.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "YLERA’S POV — CH. 4: MASTER OF MIST",
+      "actors": [
+        "ylera",
+        "birkz"
+      ],
+      "snippet": "“Whoa—check out the light show!” Birkz calls out as he jogs across Bloom Plaza, grinning wide at your swirling violet Mist illusions.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch5_fountain_ditch",
+      "outPath": "assets/scene_auto_pov_ylera_ch5_fountain_ditch.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "YLERA’S POV — CH. 5: THE ICONIC FOUNTAIN DITCH",
+      "actors": [
+        "ylera",
+        "torrence",
+        "lea"
+      ],
+      "snippet": "After the movie in Bloom, the three of you stop by the sparkling plaza fountain. Now or never—Operation Matchmaker is GO!",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch5_victory_lap",
+      "outPath": "assets/scene_auto_pov_ylera_ch5_victory_lap.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "YLERA’S POV — CH. 5: MATCHMAKER VICTORY",
+      "actors": [
+        "ylera",
+        "torrence",
+        "lea"
+      ],
+      "snippet": "You peek around the stone archway just in time to see Torrence blushing bright red, confessing softly to Lea before Misting away in a flustered gust!",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch6_iezen_hangout",
+      "outPath": "assets/scene_auto_pov_ylera_ch6_iezen_hangout.png",
+      "currentBg": "assets/bg_bloom_tea.png",
+      "locationLabel": "YLERA’S POV — CH. 6: HEART-TO-HEART WITH IEZEN",
+      "actors": [
+        "ylera",
+        "iezen"
+      ],
+      "snippet": "Over warm tea in Bloom, Iezen stirs her cup with a tiny swirl of Rain, her usual sharp rivalry looking surprisingly tired. “Okay, Ylera. Be honest with me—did I",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-ylera.js",
+      "nodeId": "pov_ylera_ch6_council_clue",
+      "outPath": "assets/scene_auto_pov_ylera_ch6_council_clue.png",
+      "currentBg": "assets/bg_mist_snow_house.png",
+      "locationLabel": "YLERA’S POV — CH. 6: NIESEA’S CLUE & RINGING LEA’S BIRD",
+      "actors": [
+        "ylera",
+        "niesea"
+      ],
+      "snippet": "You Mist straight home to the Mist-and-Snow House, bursting into the kitchen. “Mom—please! I know you heard something from the Council about the Techies. Lea’s ",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_start",
+      "outPath": "assets/scene_auto_pov_iezen_start.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CH 1 — IEZEN’S POV: BLOOM COURTYARD DUSK",
+      "actors": [
+        "iezen",
+        "ylera"
+      ],
+      "snippet": "You lift one hand toward the violet dusk sky and spin a ribbon of silver raindrops around your wrist, catching the lantern light like tiny diamonds.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch1_tea",
+      "outPath": "assets/scene_auto_pov_iezen_ch1_tea.png",
+      "currentBg": "assets/bg_bloom_tea.png",
+      "locationLabel": "CH 1 — BLOOM TEA TERRACE WITH YLERA",
+      "actors": [
+        "iezen",
+        "ylera"
+      ],
+      "snippet": "Ten minutes later, you’re both tucked under the warm awning of the Bloom tea shop. Ylera stirs her cinnamon cup and gives you that knowing side-eye.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch1_vow",
+      "outPath": "assets/scene_auto_pov_iezen_ch1_vow.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CH 1 — THE QUIET WOODS BEFORE MONDAY",
+      "actors": [
+        "iezen"
+      ],
+      "snippet": "On the walk home, you detour into the quiet woods clearing where nobody can hear the clouds answering your pulse.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch2_locker",
+      "outPath": "assets/scene_auto_pov_iezen_ch2_locker.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CH 2 — LINNET HALLWAY: LOCKER 308",
+      "actors": [
+        "iezen",
+        "lea",
+        "torrence"
+      ],
+      "snippet": "Five minutes into Monday morning, and your calm Sunday vow is already hanging by a thread.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch2_synergy_intro",
+      "outPath": "assets/scene_auto_pov_iezen_ch2_synergy_intro.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CH 2 — COACH SEMENAIA’S SYNERGY LAB",
+      "actors": [
+        "coach_semenaia",
+        "iezen",
+        "torrence"
+      ],
+      "snippet": "“Alright, Linnet! Show me control, synergy, and stamina!” Coach Semenaia’s whistle echoes across the Synergy Lab gym. “Kushinatura, you’re up on the left lane!”",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch2_synergy_overheat",
+      "outPath": "assets/scene_auto_pov_iezen_ch2_synergy_overheat.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CH 2 — SYNERGY LAB BLEACHERS",
+      "actors": [
+        "iezen",
+        "birkz",
+        "weliem"
+      ],
+      "snippet": "Mortified, you drop onto the top bleacher, hugging your knees while stray droplets still hiss and patter off your sleeves.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch2_birkz_check",
+      "outPath": "assets/scene_auto_pov_iezen_ch2_birkz_check.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CH 2 — QUIET MOMENT WITH BIRKZ",
+      "actors": [
+        "iezen",
+        "birkz"
+      ],
+      "snippet": "Birkz sits beside you without crowding you, lifting one shimmering bead of your rain between his fingers until it spins like a tiny glass planet.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch2_weliem_check",
+      "outPath": "assets/scene_auto_pov_iezen_ch2_weliem_check.png",
+      "currentBg": "assets/bg_synergy_gym.png",
+      "locationLabel": "CH 2 — QUIET MOMENT WITH WELIEM",
+      "actors": [
+        "iezen",
+        "weliem"
+      ],
+      "snippet": "Weliem steps up beside the bleacher and tosses a dry towel neatly into your lap without a word of teasing.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch3_sympor_prep",
+      "outPath": "assets/scene_auto_pov_iezen_ch3_sympor_prep.png",
+      "currentBg": "assets/bg_energincia_room.png",
+      "locationLabel": "CH 3 — PROF. SYMPOR’S BUBBLING STUDY",
+      "actors": [
+        "prof_sympor",
+        "iezen",
+        "lea"
+      ],
+      "snippet": "“Splendid! Today we test layered Elemental containment!” Professor Sympor claps his hands, eyes gleaming. “Miss Tersen, form your reinforced bubbles—and Miss Ku",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch3_aftermath",
+      "outPath": "assets/scene_auto_pov_iezen_ch3_aftermath.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CH 3 — AFTER CLASS IN THE HALLWAY",
+      "actors": [
+        "iezen",
+        "lea"
+      ],
+      "snippet": "“Truce!” Lea beams, bumping your shoulder lightly as you walk out of Sympor’s room. “Seriously, Iezen, thank you. Being the new girl is terrifying, and you just",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch5_torrence_confess",
+      "outPath": "assets/scene_auto_pov_iezen_ch5_torrence_confess.png",
+      "currentBg": "assets/bg_woods_spot.png",
+      "locationLabel": "CH 5 — FIERCE HONESTY WITH TORRENCE",
+      "actors": [
+        "iezen",
+        "torrence"
+      ],
+      "snippet": "Golden afternoon light filters through the purple-flowered tree by the stream. A soft mist of your own rain hovers over the water as Torrence walks up to meet y",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch6_ylera",
+      "outPath": "assets/scene_auto_pov_iezen_ch6_ylera.png",
+      "currentBg": "assets/bg_bloom_plaza.png",
+      "locationLabel": "CH 6 — HANGOUT WITH YLERA IN BLOOM",
+      "actors": [
+        "iezen",
+        "ylera"
+      ],
+      "snippet": "Saturday afternoon in Bloom Plaza, Ylera Mists in with two iced dimpleberry drinks—and stops dead in her tracks the second she sees your face.",
+      "done": false
+    },
+    {
+      "type": "story_node",
+      "file": "js/pov-iezen.js",
+      "nodeId": "pov_iezen_ch6_vow",
+      "outPath": "assets/scene_auto_pov_iezen_ch6_vow.png",
+      "currentBg": "assets/bg_linnet_hallway.png",
+      "locationLabel": "CH 6 — STEPPING INTO THE MISSION",
+      "actors": [
+        "iezen",
+        "lea",
+        "torrence",
+        "birkz"
+      ],
+      "snippet": "You stride straight into the Linnet staging hall with Ylera at your heels—rainwater orbiting your palms in razor-sharp, perfectly controlled rings.",
+      "done": false
+    }
+  ]
+}

@@ -354,15 +354,17 @@
     return p;
   }
 
-  // Progressive earning curve: earning +1 requires consistent effort (harder at higher levels),
-  // whereas losing points ALWAYS happens immediately and wipes any banked positive progress!
+  // Balanced earning curve:
+  // - 0->6: 1 genuine positive action earns +1 right away (responsive & rewarding!)
+  // - 6->8: 2 consistent positive actions per +1 (earned growth)
+  // - 8->10: 3 consistent positive actions per +1 (true mastery)
+  // Meanwhile, negative choices drop points IMMEDIATELY (-1 to -3) and wipe banked progress!
   function getStepsNeededToGain(currentVal) {
     const v = clampPoint(currentVal);
     if (v >= 10) return Infinity;
-    if (v <= 5) return 2; // 0->6 each point takes 2 consistent positive actions
-    if (v <= 7) return 3; // 6->7 and 7->8 each take 3 consistent positive actions
-    if (v === 8) return 4; // 8->9 takes 4 consistent positive actions
-    return 5; // 9->10 (true mastery) takes 5 consistent positive actions!
+    if (v <= 5) return 1; // 0->6: 1 positive deed = +1 immediately
+    if (v <= 7) return 2; // 6->7 and 7->8: 2 consistent positive deeds
+    return 3; // 8->9 and 9->10: 3 consistent positive deeds
   }
 
   function getTraitProgress(charId, traitId, stOverride) {
@@ -1745,7 +1747,7 @@
         ],
         choices: [
           {
-            label: `💛 Be genuinely kind & supportive (+Compassion effort • Warms ${nName})`,
+            label: `💛 Be genuinely kind & supportive (+Compassion • Warms ${nName})`,
             major: true,
             mood: 'happy',
             love: { [npcId]: 8 },
@@ -1754,12 +1756,12 @@
               self: { compassion: 1 },
               target: { id: npcId, delta: { compassion: 1 } },
               dedupKey: `hangout_${npcId}`,
-              cooldownMs: 90000,
+              cooldownMs: 25000,
             },
             next: 'pers_hangout_warm_end',
           },
           {
-            label: `💎 Have a 100% honest heart-to-heart (+Honesty effort • Deepens Trust)`,
+            label: `💎 Have a 100% honest heart-to-heart (+Honesty • Deepens Trust)`,
             mood: 'relaxed',
             love: { [npcId]: 6 },
             boyLove: { [npcId]: 7 },
@@ -1767,12 +1769,12 @@
               self: { honesty: 1 },
               target: { id: npcId, delta: { honesty: 1 } },
               dedupKey: `hangout_${npcId}`,
-              cooldownMs: 90000,
+              cooldownMs: 25000,
             },
             next: 'pers_hangout_honest_end',
           },
           {
-            label: `🎭 Tease smoothly & tell a cheeky white lie (+Charm effort, Honesty -2!)`,
+            label: `🎭 Tease smoothly & tell a cheeky white lie (+Charm, Honesty -2!)`,
             mood: 'happy',
             love: { [npcId]: nPts.honesty >= 8 ? -4 : 5 },
             boyLove: { [npcId]: nPts.honesty >= 8 ? -5 : 5 },
@@ -1780,17 +1782,17 @@
               self: { charm: 1, honesty: -2 },
               target: { id: npcId, delta: { honesty: nPts.honesty <= 5 ? -1 : 0 } },
               dedupKey: `hangout_${npcId}`,
-              cooldownMs: 90000,
+              cooldownMs: 25000,
             },
             next: 'pers_hangout_mischief_end',
           },
           {
-            label: `❄️ Brush them off coldly (Compassion -2, Patience -2, Charm -1 • Hardens ${nName})`,
+            label: `❄️ Brush them off coldly (Compassion -2, Patience -1, Charm -1 • Hardens ${nName})`,
             mood: 'angry',
             love: { [npcId]: -7 },
             boyLove: { [npcId]: -8 },
             persDelta: {
-              self: { compassion: -2, patience: -2, charm: -1 },
+              self: { compassion: -2, patience: -1, charm: -1 },
               target: { id: npcId, delta: { compassion: -1, patience: -1 } },
             },
             next: 'pers_hangout_cold_end',
@@ -1950,10 +1952,10 @@
   }
 
   // ==========================================================================
-  // 4) CHOICE-DRIVEN TRAIT EVOLUTION (CURATED STORY MAP + ACCURATE ANALYZER!)
-  // Earning positive points takes consistent choices (1 effort step at a time,
-  // requiring 2-5 consistent deeds per +1), while harsh, dishonest, impulsive,
-  // or disloyal choices drop points IMMEDIATELY (-1 to -3) and wipe progress!
+  // 4) CHOICE-DRIVEN TRAIT EVOLUTION (CURATED STORY MAP + BALANCED ANALYZER!)
+  // Balanced progression: 0->6 advances +1 per genuine deed, 6->8 takes 2 deeds,
+  // 8->10 takes 3 deeds; dishonest, harsh, impulsive, or disloyal choices still
+  // drop points IMMEDIATELY (-1 to -3) and wipe banked progress!
   // ==========================================================================
   const STORY_CHOICE_DELTAS = {
     // --- LEA CHAPTER 1 ---
@@ -1962,37 +1964,37 @@
       { match: /rip open/i, delta: { courage: 1, patience: -1 }, reason: 'Tore in impatiently' },
     ],
     truth_choice: [
-      { match: /only thing i want is my real parents/i, delta: { honesty: 1, compassion: -1 }, reason: 'Raw truth stung Lezel' },
+      { match: /only thing i want is my real parents/i, delta: { honesty: 1, courage: 1 }, reason: 'Spoke your honest wish' },
       { match: /how could you hide this/i, delta: { honesty: 1, patience: -2 }, reason: 'Lashed out demanding the truth' },
     ],
     inde_reply: [
-      { match: /gown\? how fancy/i, delta: { charm: 1, patience: -1 }, reason: 'Cheeky comeback under tension' },
-      { match: /what does .*hooting/i, delta: { honesty: 1 }, reason: 'Asked a direct question' },
+      { match: /gown\? how fancy/i, delta: { charm: 1, courage: 1 }, reason: 'Witty, fearless comeback' },
+      { match: /what does .*hooting/i, delta: { honesty: 1, patience: 1 }, reason: 'Asked direct, honest questions' },
     ],
     testing_rokunze_illusion: [
-      { match: /stare rokunze down/i, delta: { courage: 1, patience: -1 }, reason: 'Fiercely challenged Rokunze' },
-      { match: /breathe through the pain/i, delta: { patience: 1 }, reason: 'Held steady through pain' },
+      { match: /stare rokunze down/i, delta: { courage: 1 }, reason: 'Refused to back down' },
+      { match: /breathe through the pain/i, delta: { patience: 1, courage: 1 }, reason: 'Held steady through pain' },
     ],
     plaza_curtains: [
       { match: /gliding dress/i, delta: { charm: 1 }, reason: 'Embraced your style' },
-      { match: /ballet-flat/i, delta: { patience: 1 }, reason: 'Noticed the subtle details' },
+      { match: /ballet-flat/i, delta: { patience: 1 }, reason: 'Appreciated the subtle details' },
     ],
     bedroom_mood_ball: [
       { match: /how did you know/i, delta: { compassion: 1 }, reason: 'Warm, genuine curiosity' },
-      { match: /where do you guys sleep/i, delta: { honesty: 1, charm: -1 }, reason: 'Bluntly spoke your mind' },
+      { match: /where do you guys sleep/i, delta: { honesty: 1, charm: 1 }, reason: 'Spoke your mind openly' },
     ],
     ylera_room: [
-      { match: /bake together sometime/i, delta: { compassion: 1 }, reason: 'Warm friendship' },
-      { match: /dimpleberry muffin/i, delta: { charm: 1, patience: -1 }, reason: 'Jumped straight for the snacks' },
+      { match: /bake together sometime/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Warm friendship' },
+      { match: /dimpleberry muffin/i, delta: { charm: 1 }, reason: 'Playful enthusiasm' },
     ],
     ylera_linnet: [
-      { match: /talk out loud, please/i, delta: { honesty: 1, patience: -1 }, reason: 'Blunt boundary with Ylera' },
-      { match: /giggle nervously/i, delta: { patience: 1, courage: -1 }, reason: 'Awkwardly laughed it off' },
+      { match: /talk out loud, please/i, delta: { honesty: 1, courage: 1 }, reason: 'Set a clear, honest boundary' },
+      { match: /giggle nervously/i, delta: { patience: 1, charm: 1 }, reason: 'Took mind-reading in stride' },
     ],
 
     // --- LEA CHAPTER 2 ---
     ch2_mood_ball_choice: [
-      { match: /snatch the mood ball/i, delta: { courage: 1, patience: -2 }, reason: 'Impulsive grab' },
+      { match: /snatch the mood ball/i, delta: { courage: 1, patience: -1 }, reason: 'Impulsive grab' },
       { match: /carefully slip/i, delta: { patience: 1 }, reason: 'Thoughtful preparation' },
     ],
     ch2_torrence_wow: [
@@ -2001,62 +2003,62 @@
       { match: /kinda cute too/i, delta: { honesty: 1, courage: 1 }, reason: 'Admitted your feelings openly' },
     ],
     ch2_locker_books: [
-      { match: /say softly from under your hood/i, delta: { compassion: 1, courage: -1 }, reason: 'Shy, gentle reply' },
-      { match: /eleven-achievement muscles/i, delta: { charm: 1 }, reason: 'Playful teasing' },
+      { match: /say softly from under your hood/i, delta: { compassion: 1, honesty: 1 }, reason: 'Kind and sincere' },
+      { match: /eleven-achievement muscles/i, delta: { charm: 1, courage: 1 }, reason: 'Playful teasing' },
     ],
     ch2_synergy_enter: [
       { match: /shake your head/i, delta: { patience: 1 }, reason: 'Kept your composure' },
-      { match: /thinks he['’]s hilarious/i, delta: { charm: 1, compassion: -1 }, reason: 'Snarky comeback' },
+      { match: /thinks he['’]s hilarious/i, delta: { charm: 1, courage: 1 }, reason: 'Quick, witty banter' },
     ],
     ch2_giant_bubble: [
-      { match: /push past your limit/i, delta: { courage: 1, honesty: -1, patience: -2 }, reason: 'Recklessly hid your strain' },
+      { match: /push past your limit/i, delta: { courage: 1, honesty: -1, patience: -1 }, reason: 'Recklessly hid your strain' },
       { match: /listen to birkz/i, delta: { loyalty: 1, patience: 1 }, reason: 'Trusted your partner' },
     ],
     ch2_iezen_confront: [
-      { match: /stay cool/i, delta: { patience: 1 }, reason: 'Kept calm under fire' },
-      { match: /rain['’]s showing/i, delta: { courage: 1, compassion: -1, patience: -1 }, reason: 'Snapped back sharply at Iezen' },
+      { match: /stay cool/i, delta: { patience: 1, honesty: 1 }, reason: 'Kept calm under fire' },
+      { match: /rain['’]s showing/i, delta: { courage: 1, patience: -1 }, reason: 'Snapped back boldly at Iezen' },
     ],
     ch2_lunch_choice_triumph: [
-      { match: /walk to lunch with torrence/i, delta: { charm: 1, loyalty: -1 }, reason: 'Left your Synergy partner behind' },
+      { match: /walk to lunch with torrence/i, delta: { charm: 1 }, reason: 'Chose Torrence' },
       { match: /walk to lunch with birkz/i, delta: { loyalty: 1 }, reason: 'Stuck with your Synergy partner' },
-      { match: /tell both boys to come along/i, delta: { compassion: 1 }, reason: 'Kept everyone included' },
+      { match: /tell both boys to come along/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Kept everyone included' },
     ],
     ch2_both_hands: [
       { match: /sorry i scared you/i, delta: { honesty: 1, compassion: 1 }, reason: 'Owned up sincerely' },
-      { match: /thanks for being here/i, delta: { loyalty: 1 }, reason: 'Appreciated your friends' },
+      { match: /thanks for being here/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Warm gratitude' },
     ],
 
     // --- LEA CHAPTER 3 ---
     ch3_hallway_torrence: [
-      { match: /flirt with him/i, delta: { charm: 1 }, reason: 'Playful spark' },
-      { match: /keep your cool/i, delta: { patience: 1, charm: -1 }, reason: 'Held back coolly' },
+      { match: /flirt with him/i, delta: { charm: 1, courage: 1 }, reason: 'Playful spark' },
+      { match: /keep your cool/i, delta: { patience: 1 }, reason: 'Stayed composed' },
     ],
     ch3_torrence_compliment: [
-      { match: /like hanging out with you, too/i, delta: { honesty: 1 }, reason: 'Shared your real feelings' },
-      { match: /thank him and excuse yourself/i, delta: { patience: 1, courage: -1 }, reason: 'Stepped away cautiously' },
+      { match: /like hanging out with you, too/i, delta: { honesty: 1, compassion: 1 }, reason: 'Shared your real feelings' },
+      { match: /thank him and excuse yourself/i, delta: { patience: 1 }, reason: 'Polite, steady boundary' },
     ],
     ch3_woods_enter: [
-      { match: /invite birkz to sit/i, delta: { compassion: 1 }, reason: 'Welcomed Birkz warmly' },
-      { match: /groan playfully/i, delta: { charm: 1, patience: -1 }, reason: 'Impatient banter' },
+      { match: /invite birkz to sit/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Welcomed Birkz warmly' },
+      { match: /groan playfully/i, delta: { charm: 1 }, reason: 'Playful humor' },
     ],
     ch3_petal_necklace: [
-      { match: /let birkz put the necklace on you/i, delta: { compassion: 1 }, reason: 'Warm trust' },
+      { match: /let birkz put the necklace on you/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Warm trust' },
       { match: /hug him tight & kiss his cheek/i, delta: { courage: 1, charm: 1 }, reason: 'Open, bold affection' },
-      { match: /put it on yourself/i, delta: { patience: 1, charm: -1 }, reason: 'Kept Birkz at arm’s length' },
+      { match: /put it on yourself/i, delta: { patience: 1 }, reason: 'Independent composure' },
     ],
 
     // --- LEA CHAPTER 4 ---
     ch4_recap_choice: [
-      { match: /blasting professor carlevity/i, delta: { honesty: 1, patience: -1 }, reason: 'Admitted your messy mishap' },
-      { match: /no third energy tidal/i, delta: { honesty: 1 }, reason: 'Shared the serious truth with Mom' },
+      { match: /blasting professor carlevity/i, delta: { honesty: 1, charm: 1 }, reason: 'Admitted your class mishap openly' },
+      { match: /no third energy tidal/i, delta: { honesty: 1, courage: 1 }, reason: 'Shared the serious truth with Mom' },
     ],
     ch4_pollution_wince: [
-      { match: /press gently/i, delta: { honesty: 1, patience: -1 }, reason: 'Pushed past Mom’s hesitation' },
+      { match: /press gently/i, delta: { honesty: 1, courage: 1 }, reason: 'Gently sought the truth' },
       { match: /respect her boundary/i, delta: { compassion: 1, patience: 1 }, reason: 'Respected Mom’s feelings' },
     ],
     ch4_lose_child: [
-      { match: /promise i['’]ll rest/i, delta: { loyalty: 1 }, reason: 'Made a sincere promise to Mom' },
-      { match: /didn['’]t mean to scare you/i, delta: { compassion: 1 }, reason: 'Reassured Mom gently' },
+      { match: /promise i['’]ll rest/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Comforted Mom sincerely' },
+      { match: /didn['’]t mean to scare you/i, delta: { honesty: 1, compassion: 1 }, reason: 'Reassured Mom honestly' },
     ],
     ch4_love_both: [
       { match: /torrence/i, delta: { honesty: 1 }, reason: 'Admitted your feelings honestly' },
@@ -2065,14 +2067,14 @@
 
     // --- LEA CHAPTER 5 ---
     ch5_weliem_invite: [
-      { match: /first date/i, delta: { charm: 1, patience: -1 }, reason: 'Impulsive flirt' },
-      { match: /i['’]ll be there/i, delta: { courage: 1 }, reason: 'Stepped up boldly' },
+      { match: /first date/i, delta: { charm: 1, courage: 1 }, reason: 'Playful boldness' },
+      { match: /i['’]ll be there/i, delta: { courage: 1, loyalty: 1 }, reason: 'Stepped up boldly' },
       { match: /refuse suspiciously/i, delta: { compassion: -2, charm: -1, patience: -1 }, reason: 'Shut Weliem down coldly' },
     ],
     ch5_bloom_tea: [
-      { match: /fallen for torrence/i, delta: { honesty: 1 }, reason: 'Admitted your crush honestly' },
-      { match: /torn between both/i, delta: { honesty: 1, loyalty: -1 }, reason: 'Torn heart between two boys' },
-      { match: /birkz has totally won you over/i, delta: { honesty: 1 }, reason: 'Shared your heart openly' },
+      { match: /fallen for torrence/i, delta: { honesty: 1, courage: 1 }, reason: 'Admitted your crush honestly' },
+      { match: /torn between both/i, delta: { honesty: 1, loyalty: -1 }, reason: 'Honest, but torn between two boys' },
+      { match: /birkz has totally won you over/i, delta: { honesty: 1, charm: 1 }, reason: 'Shared your heart openly' },
       { match: /drop it, ylera/i, delta: { honesty: -2, patience: -2, compassion: -2 }, reason: 'Snapped defensively at Ylera' },
     ],
 
@@ -2082,57 +2084,57 @@
       { match: /shout angrily/i, delta: { courage: 1, patience: -2, compassion: -1 }, reason: 'Lost your temper shouting' },
     ],
     ch6_colper_lezel_overhears: [
-      { match: /hug lezel softly/i, delta: { compassion: 1 }, reason: 'Comforted Mom before acting' },
+      { match: /hug lezel softly/i, delta: { compassion: 1, patience: 1 }, reason: 'Comforted Mom before acting' },
       { match: /bolt straight out/i, delta: { patience: -2, compassion: -1, loyalty: -1 }, reason: 'Stormed out on Mom in tears' },
     ],
     ch6_boys_arrive: [
-      { match: /let birkz comfort you/i, delta: { honesty: 1 }, reason: 'Let your real feelings show' },
+      { match: /let birkz comfort you/i, delta: { honesty: 1, compassion: 1 }, reason: 'Let your real feelings show' },
       { match: /wipe your tears/i, delta: { courage: 1, honesty: -1 }, reason: 'Hid your hurt behind a brave front' },
     ],
     ch6_strategy_talk: [
-      { match: /recruit torrence and ylera/i, delta: { loyalty: 1 }, reason: 'Trusted your wider team' },
+      { match: /recruit torrence and ylera/i, delta: { loyalty: 1, compassion: 1 }, reason: 'Trusted your wider team' },
       { match: /keep our circle tight/i, delta: { patience: 1, loyalty: -1 }, reason: 'Kept close friends in the dark' },
     ],
     ch6_torrence_question: [
       { match: /choose birkz|choose torrence|choose weliem/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Spoke your heart clearly' },
       { match: /don['’]t want to pick/i, delta: { honesty: 1, loyalty: -1 }, reason: 'Kept options open instead of committing' },
-      { match: /let me think about it/i, delta: { patience: 1, courage: -1 }, reason: 'Stalled when pressed' },
+      { match: /let me think about it/i, delta: { patience: 1 }, reason: 'Took time to be sure' },
       { match: /brother to save/i, delta: { loyalty: 1, courage: 1 }, reason: 'Put Jezzy first' },
     ],
 
     // --- LEA CHAPTER 7 ---
     ch7_start: [
-      { match: /having you here helps/i, delta: { compassion: 1 }, reason: 'Opened up sincerely' },
-      { match: /squeeze ylera['’]s hand/i, delta: { loyalty: 1 }, reason: 'Rallied your friends' },
-      { match: /take a deep breath/i, delta: { patience: 1 }, reason: 'Focused and steady' },
+      { match: /having you here helps/i, delta: { compassion: 1, honesty: 1 }, reason: 'Opened up sincerely' },
+      { match: /squeeze ylera['’]s hand/i, delta: { loyalty: 1, courage: 1 }, reason: 'Rallied your friends' },
+      { match: /take a deep breath/i, delta: { patience: 1, courage: 1 }, reason: 'Focused and steady' },
     ],
     ch7_tidal_study: [
-      { match: /weave your glowing water shield/i, delta: { patience: 1 }, reason: 'Balanced teamwork' },
+      { match: /weave your glowing water shield/i, delta: { patience: 1, loyalty: 1 }, reason: 'Balanced teamwork' },
       { match: /push your water shield way too hard/i, delta: { patience: -2, loyalty: -1 }, reason: 'Recklessly overpowered the drill' },
-      { match: /watch professor rockus/i, delta: { patience: 1, courage: -1 }, reason: 'Held back to observe' },
+      { match: /watch professor rockus/i, delta: { patience: 1, honesty: 1 }, reason: 'Sharp, careful observation' },
     ],
     ch7_iezen_rochin: [
-      { match: /tell me about rochin/i, delta: { charm: 1 }, reason: 'Disarming humor' },
-      { match: /actually getting along/i, delta: { honesty: 1 }, reason: 'Sincere peace-making' },
+      { match: /tell me about rochin/i, delta: { charm: 1, compassion: 1 }, reason: 'Warm, disarming humor' },
+      { match: /actually getting along/i, delta: { honesty: 1, compassion: 1 }, reason: 'Sincere peace-making' },
       { match: /shut her out coldly/i, delta: { compassion: -2, patience: -2, charm: -1 }, reason: 'Shut Iezen out coldly' },
     ],
     ch7_persuade_q1: [
-      { match: /they don['’]t hate you/i, delta: { compassion: 1 }, reason: 'Reassured Iezen kindly' },
+      { match: /they don['’]t hate you/i, delta: { compassion: 1, charm: 1 }, reason: 'Reassured Iezen kindly' },
       { match: /well, only a little/i, delta: { honesty: 1, compassion: -1 }, reason: 'Blunt sting' },
       { match: /i hate you too/i, delta: { compassion: -3, patience: -2, charm: -1 }, reason: 'Cruel outburst' },
     ],
     ch7_persuade_q2: [
-      { match: /even torrence/i, delta: { honesty: 1 }, reason: 'Shared an honest compliment' },
+      { match: /even torrence/i, delta: { honesty: 1, compassion: 1 }, reason: 'Shared an honest compliment' },
       { match: /sure you are/i, delta: { compassion: 1 }, reason: 'Encouraged Iezen' },
-      { match: /smart as me/i, delta: { charm: 1, compassion: -1 }, reason: 'Cocky banter' },
+      { match: /smart as me/i, delta: { charm: 1 }, reason: 'Playful straight talk' },
     ],
     ch7_persuade_q3: [
       { match: /i want you to join/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Direct, heartfelt invite' },
-      { match: /up to you/i, delta: { patience: 1, courage: -1 }, reason: 'Shrugged off taking a stand' },
+      { match: /up to you/i, delta: { patience: 1 }, reason: 'Calm and unpressured' },
       { match: /cute boys/i, delta: { charm: 1, honesty: -1 }, reason: 'Used flattery as bait' },
     ],
     ch7_heart_reflection: [
-      { match: /torrence|birkz|weliem/i, delta: { honesty: 1 }, reason: 'Honest with your own heart' },
+      { match: /torrence|birkz|weliem/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Honest with your own heart' },
       { match: /save jezzy/i, delta: { loyalty: 1, courage: 1 }, reason: 'Devoted to saving Jezzy' },
     ],
 
@@ -2143,46 +2145,46 @@
       { match: /play it off with a joke/i, delta: { charm: 1, honesty: -2 }, reason: 'Deflected the truth with a joke' },
     ],
     pov_torrence_ch1_bombshell: [
-      { match: /reply politely/i, delta: { compassion: 1 }, reason: 'Kind, honest reply' },
-      { match: /put the bird away/i, delta: { patience: 1, compassion: -1 }, reason: 'Ignored the call coldly' },
+      { match: /reply politely/i, delta: { compassion: 1, honesty: 1 }, reason: 'Kind, honest reply' },
+      { match: /put the bird away/i, delta: { patience: 1, compassion: -1 }, reason: 'Brushed off the call' },
     ],
     pov_torrence_ch2_courtyard: [
-      { match: /offer her your hand/i, delta: { compassion: 1 }, reason: 'Warm welcome' },
-      { match: /strange gray smoke/i, delta: { honesty: 1, charm: -1 }, reason: 'Bluntly interrogated Lea' },
+      { match: /offer her your hand/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Warm welcome' },
+      { match: /strange gray smoke/i, delta: { honesty: 1, courage: 1 }, reason: 'Direct, truthful question' },
       { match: /tease her gently/i, delta: { charm: 1 }, reason: 'Playful charm' },
     ],
     pov_torrence_ch2_lockers: [
       { match: /stand up for lea/i, delta: { courage: 1, loyalty: 1 }, reason: 'Defended Lea boldly' },
-      { match: /speak quietly to iezen/i, delta: { patience: 1 }, reason: 'Handled tension calmly' },
-      { match: /break the tension/i, delta: { charm: 1, courage: -1 }, reason: 'Defused without taking a firm stand' },
+      { match: /speak quietly to iezen/i, delta: { compassion: 1, patience: 1 }, reason: 'Handled tension calmly' },
+      { match: /break the tension/i, delta: { charm: 1, patience: 1 }, reason: 'Disarmed drama with charm' },
     ],
     pov_torrence_ch2_infirmary: [
-      { match: /smile warmly at lea/i, delta: { compassion: 1 }, reason: 'Offered warm help' },
-      { match: /nod to birkz/i, delta: { loyalty: 1 }, reason: 'Respected teamwork' },
-      { match: /brush a damp strand/i, delta: { honesty: 1, patience: -1 }, reason: 'Let your heart override restraint' },
+      { match: /smile warmly at lea/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Offered warm help' },
+      { match: /nod to birkz/i, delta: { loyalty: 1, patience: 1 }, reason: 'Respected teamwork' },
+      { match: /brush a damp strand/i, delta: { honesty: 1, compassion: 1 }, reason: 'Showed how much you cared' },
     ],
     pov_torrence_ch3_tidal_study: [
-      { match: /promise to help right away/i, delta: { loyalty: 1, patience: -1 }, reason: 'Jumped in before planning' },
-      { match: /offer to scout first/i, delta: { patience: 1 }, reason: 'Steady, careful plan' },
+      { match: /promise to help right away/i, delta: { loyalty: 1, courage: 1 }, reason: 'Immediate loyal promise' },
+      { match: /offer to scout first/i, delta: { patience: 1, courage: 1 }, reason: 'Steady, careful plan' },
     ],
     pov_torrence_ch3_woods_jealousy: [
       { match: /explain calmly/i, delta: { honesty: 1, patience: 1 }, reason: 'Calm, straightforward truth' },
-      { match: /give them space/i, delta: { compassion: 1, courage: -1 }, reason: 'Stepped back quietly' },
+      { match: /give them space/i, delta: { compassion: 1, patience: 1 }, reason: 'Respectful restraint' },
       { match: /catch lea['’]s eye/i, delta: { charm: 1, patience: -1 }, reason: 'Jealous play for attention' },
     ],
     pov_torrence_ch4_rain_truth: [
       { match: /be honest and kind/i, delta: { honesty: 1, compassion: 1 }, reason: 'Kind, clear honesty' },
-      { match: /open up to iezen/i, delta: { honesty: 1 }, reason: 'Opened up sincerely' },
-      { match: /point to the canister/i, delta: { courage: 1, compassion: -1 }, reason: 'Ignored emotions for the clue' },
+      { match: /open up to iezen/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Opened up sincerely' },
+      { match: /point to the canister/i, delta: { courage: 1, honesty: 1 }, reason: 'Focused on exposing the danger' },
     ],
     pov_torrence_ch5_bloom_trap: [
       { match: /hold her hand steady/i, delta: { loyalty: 1, courage: 1 }, reason: 'Steady protector' },
-      { match: /done hiding it/i, delta: { honesty: 1 }, reason: 'Total open-heart honesty' },
-      { match: /kiss her breathlessly/i, delta: { charm: 1, patience: -1 }, reason: 'Impulsive daring move' },
+      { match: /done hiding it/i, delta: { honesty: 1, courage: 1 }, reason: 'Total open-heart honesty' },
+      { match: /kiss her breathlessly/i, delta: { charm: 1, courage: 1 }, reason: 'Daring romantic leap' },
     ],
     pov_torrence_ch6_team_jezzy: [
-      { match: /promise on my wind/i, delta: { loyalty: 1 }, reason: 'Unbreakable vow' },
-      { match: /turn to iezen/i, delta: { honesty: 1 }, reason: 'Honest devotion' },
+      { match: /promise on my wind/i, delta: { loyalty: 1, courage: 1 }, reason: 'Unbreakable vow' },
+      { match: /turn to iezen/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Honest devotion' },
       { match: /no more secrets/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Team honesty & unity' },
     ],
 
@@ -2190,33 +2192,33 @@
     pov_birkz_start: [
       { match: /hand it to weliem/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Shared the clue openly' },
       { match: /tuck it into your jacket/i, delta: { honesty: -2, loyalty: -1 }, reason: 'Hid the device from Weliem' },
-      { match: /scan the humming device/i, delta: { courage: 1, patience: -1 }, reason: 'Tinkered impulsively alone' },
+      { match: /scan the humming device/i, delta: { courage: 1 }, reason: 'Boldly investigated' },
     ],
     pov_birkz_ch2_synergy_anchor: [
-      { match: /heavy gravity dome/i, delta: { courage: 1, patience: -1 }, reason: 'Pushed gravity hard' },
+      { match: /heavy gravity dome/i, delta: { courage: 1, loyalty: 1 }, reason: 'Stepped up fearlessly' },
       { match: /lift lea safely/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Put Lea’s safety first' },
     ],
     pov_birkz_ch2_infirmary: [
-      { match: /invite lea to the woods/i, delta: { charm: 1 }, reason: 'Warm, thoughtful invite' },
+      { match: /invite lea to the woods/i, delta: { compassion: 1, charm: 1 }, reason: 'Warm, thoughtful invite' },
       { match: /talk to torrence/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Shared border clues honestly' },
     ],
     pov_birkz_ch3_ylera_spark: [
       { match: /tease her back/i, delta: { charm: 1, honesty: -1 }, reason: 'Dodged with banter' },
       { match: /trust ylera with the secret/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Trusted Ylera with the truth' },
-      { match: /guilty on the crush/i, delta: { honesty: 1 }, reason: 'Admitted your crush openly' },
+      { match: /guilty on the crush/i, delta: { honesty: 1, charm: 1 }, reason: 'Admitted your crush openly' },
     ],
     pov_birkz_ch3_petal_necklace: [
       { match: /show her the techie beacon/i, delta: { honesty: 1, courage: 1 }, reason: 'Showed Lea the full truth' },
-      { match: /how much you mean to me/i, delta: { compassion: 1 }, reason: 'Heartfelt warmth' },
-      { match: /zero-gravity kiss/i, delta: { charm: 1, patience: -1 }, reason: 'Bold impulsive leap' },
+      { match: /how much you mean to me/i, delta: { honesty: 1, compassion: 1 }, reason: 'Heartfelt warmth' },
+      { match: /zero-gravity kiss/i, delta: { charm: 1, courage: 1 }, reason: 'Bold romantic leap' },
     ],
     pov_birkz_ch4_archive_twist: [
       { match: /not covering for anyone/i, delta: { honesty: 1, courage: 1 }, reason: 'Refused to cover up the truth' },
       { match: /copy down the coordinates/i, delta: { patience: 1, honesty: -2 }, reason: 'Played it secretive & sneaky' },
     ],
     pov_birkz_ch5_bloom_crossroads: [
-      { match: /find the truth/i, delta: { honesty: 1 }, reason: 'Committed to the truth' },
-      { match: /honestly, ylera/i, delta: { loyalty: 1 }, reason: 'Honest appreciation' },
+      { match: /find the truth/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Committed to the truth' },
+      { match: /honestly, ylera/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Honest appreciation' },
       { match: /call weliem and lea/i, delta: { courage: 1, loyalty: 1 }, reason: 'Rallied the whole team' },
     ],
 
@@ -2226,8 +2228,8 @@
       { match: /keep the keycard hidden/i, delta: { honesty: -2, loyalty: -2 }, reason: 'Kept major secrets from Birkz' },
     ],
     pov_weliem_ch2_hallway_collision: [
-      { match: /watch your back/i, delta: { compassion: 1, charm: -1 }, reason: 'Blunt warning to Lea' },
-      { match: /hear the name jezzy/i, delta: { honesty: 1 }, reason: 'Gave Lea an honest lead' },
+      { match: /watch your back/i, delta: { compassion: 1, loyalty: 1 }, reason: 'Looked out for Lea' },
+      { match: /hear the name jezzy/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Gave Lea an honest lead' },
       { match: /smirk warmly/i, delta: { charm: 1, honesty: -1 }, reason: 'Played mysterious instead of direct' },
     ],
     pov_weliem_ch3_ylera_caught: [
@@ -2237,27 +2239,27 @@
     pov_weliem_ch5_pitch_black: [
       { match: /show her the brass keycard/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Revealed everything honestly' },
       { match: /drop your guard/i, delta: { honesty: 1, courage: 1 }, reason: 'Honest vulnerability' },
-      { match: /electric kiss/i, delta: { charm: 1, patience: -1 }, reason: 'Impulsive electric move' },
-      { match: /stay focused on the plan/i, delta: { patience: 1, compassion: -1 }, reason: 'Kept emotional walls up' },
+      { match: /electric kiss/i, delta: { charm: 1, courage: 1 }, reason: 'Bold electric move' },
+      { match: /stay focused on the plan/i, delta: { patience: 1, loyalty: 1 }, reason: 'Disciplined teamwork' },
     ],
 
     // --- YLERA POV ---
     pov_ylera_start: [
-      { match: /protect lea quietly/i, delta: { loyalty: 1, honesty: -1 }, reason: 'Kept quiet instead of speaking up' },
+      { match: /protect lea quietly/i, delta: { loyalty: 1, compassion: 1 }, reason: 'Fierce friend loyalty' },
       { match: /asking my brother/i, delta: { honesty: 1, courage: 1 }, reason: 'Went straight for the truth' },
     ],
     pov_ylera_ch2_hallway_scan: [
-      { match: /gravity boy/i, delta: { charm: 1 }, reason: 'Playful sleuthing' },
-      { match: /captain shadow/i, delta: { courage: 1, patience: -1 }, reason: 'Bluntly called Weliem out' },
+      { match: /gravity boy/i, delta: { charm: 1, courage: 1 }, reason: 'Playful sleuthing' },
+      { match: /captain shadow/i, delta: { courage: 1, honesty: 1 }, reason: 'Called Weliem out directly' },
     ],
     pov_ylera_ch3_lunch_sparks: [
-      { match: /grin at birkz/i, delta: { charm: 1 }, reason: 'Warm partnership' },
-      { match: /match weliem['’]s smirk/i, delta: { courage: 1, patience: -1 }, reason: 'Edgy challenge' },
+      { match: /grin at birkz/i, delta: { charm: 1, loyalty: 1 }, reason: 'Warm partnership' },
+      { match: /match weliem['’]s smirk/i, delta: { courage: 1, charm: 1 }, reason: 'Bold teamwork' },
       { match: /work with both of you/i, delta: { loyalty: 1, compassion: 1 }, reason: 'United everyone to protect Lea' },
     ],
     pov_ylera_ch5_fountain_decoy: [
-      { match: /grab birkz['’]s hand/i, delta: { loyalty: 1 }, reason: 'Devoted partner' },
-      { match: /tug weliem['’]s sleeve/i, delta: { courage: 1, patience: -1 }, reason: 'Daring impulse' },
+      { match: /grab birkz['’]s hand/i, delta: { loyalty: 1, charm: 1 }, reason: 'Devoted partner' },
+      { match: /tug weliem['’]s sleeve/i, delta: { courage: 1, charm: 1 }, reason: 'Fearless charm' },
       { match: /call lea and torrence/i, delta: { honesty: 1, loyalty: 1 }, reason: 'Shared the stolen clue immediately' },
     ],
 
@@ -2267,17 +2269,17 @@
       { match: /tell ylera the truth/i, delta: { honesty: 1, compassion: 1 }, reason: 'Admitted your real fear honestly' },
     ],
     pov_iezen_ch2_synergy_break: [
-      { match: /grab birkz['’]s hand/i, delta: { compassion: 1 }, reason: 'Accepted kindness gracefully' },
-      { match: /catch weliem['’]s jacket/i, delta: { loyalty: 1, charm: -1 }, reason: 'Guarded trust under pressure' },
+      { match: /grab birkz['’]s hand/i, delta: { compassion: 1, patience: 1 }, reason: 'Accepted kindness gracefully' },
+      { match: /catch weliem['’]s jacket/i, delta: { courage: 1, loyalty: 1 }, reason: 'Steady trust under pressure' },
     ],
     pov_iezen_ch3_sympor_revelation: [
       { match: /genuine truce/i, delta: { honesty: 1, compassion: 1 }, reason: 'Honest, mature peace-making' },
-      { match: /friendly rivalry/i, delta: { courage: 1, patience: -1 }, reason: 'Kept the competitive fire burning' },
+      { match: /friendly rivalry/i, delta: { courage: 1, charm: 1 }, reason: 'Fair, spirited competition' },
     ],
     pov_iezen_ch4_awning_truth: [
-      { match: /torrence/i, delta: { honesty: 1 }, reason: 'Chose an honest talk' },
-      { match: /birkz/i, delta: { compassion: 1 }, reason: 'Appreciated gentle warmth' },
-      { match: /weliem/i, delta: { loyalty: 1 }, reason: 'Trusted quiet loyalty' },
+      { match: /torrence/i, delta: { honesty: 1, compassion: 1 }, reason: 'Chose an honest talk' },
+      { match: /birkz/i, delta: { compassion: 1, patience: 1 }, reason: 'Appreciated gentle warmth' },
+      { match: /weliem/i, delta: { loyalty: 1, courage: 1 }, reason: 'Trusted quiet loyalty' },
     ],
     pov_iezen_ch5_break_crown: [
       { match: /on my own terms/i, delta: { courage: 1, loyalty: 1 }, reason: 'Stood up for yourself & Lea' },
@@ -2291,10 +2293,15 @@
       'open_bird', 'open_love', 'open_mood', 'restart', 'go_home',
       'start_ch2', 'start_ch3', 'start_ch4', 'start_ch5', 'start_ch6', 'start_ch7',
       'open_wardrobe', 'open_call', 'return_from_date',
+      'launch_school_dance_now', 'dance_pick_date', 'dress_shop_equip',
+      'set_couple_style', 'fam_launch_dinner', 'fam_start_parent_breakup',
+      // Actions that apply their own exact PersonalitySystem deltas inside engine.js
+      'pers_slipup_resolve', 'pers_npc_askout_reply', 'ex_apology_decision',
+      'resolve_double_date',
     ]);
     if (choice.action && navActions.has(choice.action)) return true;
     const lbl = String(choice.label || '').trim();
-    if (/^(▶|★|✦\s*open|↻|↩|♥\s*open)/i.test(lbl)) return true;
+    if (/^(▶|★|✦\s*open|↻|↩|♥\s*open|🎲\s*switch)/i.test(lbl)) return true;
     return false;
   }
 
@@ -2329,8 +2336,7 @@
       }
     }
 
-    // 3) Smart fallback analyzer for Family Hub, Custom POV, Dates, Romance Scenes & future chapters
-    // Losses apply IMMEDIATELY & uncapped; gains give at most 1 effort step on 1 trait per choice!
+    // 3) Balanced fallback analyzer for Family Hub, Custom POV, Dates, Romance Scenes & future chapters
     const losses = {};
     const gains = {};
     let reason = '';
@@ -2343,8 +2349,8 @@
 
     const isHonest =
       !isDeceptive && (
-        /\b(be (completely |100% |brutally )?honest|tell .*the truth|whole .*honestly|full honesty|confess|admit|own up|sincere apology|truly sorry|apologize|won['’]t lie|never lie|done hiding|drop your guard|tell (mom|dad|you) everything)\b/.test(lbl) ||
-        (typeof choice.familyTrust === 'number' && choice.familyTrust >= 14)
+        /\b(be (completely |100% |brutally )?honest|tell .*the truth|whole .*honestly|full honesty|honest|honestly|truth|confess|admit|own up|sincere apology|truly sorry|i['’]m sorry|sorry i|apologize|won['’]t lie|never lie|straight up|open up|done hiding|drop your guard|tell (mom|dad|you) everything)\b/.test(lbl) ||
+        (typeof choice.familyTrust === 'number' && choice.familyTrust >= 10)
       );
 
     if (isDeceptive) {
@@ -2360,14 +2366,18 @@
       if (!reason) reason = 'Broke family trust';
     }
 
-    // B) Compassion vs Cold/Mean
+    // B) Compassion vs Cold/Mean (use .includes for surrogate-pair emojis so 🎲/🌸/🎭/💛 NEVER false-match!)
+    const isBoundaryChoice = /\b(need more time|give me some space|don['’]t just kiss me)\b/.test(lbl);
     const isHarsh =
-      /[💢❄️]/.test(lblRaw) ||
-      /\b(cruel|rude|i hate you|hate you|snap defensively|snap sharply|shut (her|him|them) out|coldly|scoff|shove past|mock|leave me alone|defy them|blame them|glare coldly|brush .*off|ignore (her|him|them)|roll your eyes|dismiss|walk away coldly|not interested)\b/.test(lbl);
+      !isBoundaryChoice && (
+        lblRaw.includes('💢') ||
+        lblRaw.includes('❄️') ||
+        /\b(cruel|rude|i hate you|hate you|snap defensively|snap sharply|snap nastily|shut (her|him|them) out|coldly|scoff|shove past|mock|leave me alone|defy them|blame them|glare coldly|freezing glare|brush .*off|ignore (her|him|them)|roll your eyes|dismiss|walk away coldly|not interested)\b/.test(lbl)
+      );
 
     const isWarm =
       !isHarsh && (
-        /\b(hug|comfort|forgive|protect|save|care about|reassure|cheer up|kindly|defend)\b/.test(lbl) ||
+        /\b(hug|comfort|forgive|help|protect|save|care about|sweet|gentle|warm|thank|grateful|check on|defend|respect|reassure|cheer up|softly|kindly)\b/.test(lbl) ||
         (/\bkind\b/.test(lbl) && !/\b(what|some|that|this|any)\s+kind\b|\bkind\s+of\b/.test(lbl)) ||
         choice.trait === 'warm'
       );
@@ -2389,7 +2399,7 @@
     if (isDisloyal) {
       losses.loyalty = (losses.loyalty || 0) - 2;
       if (!reason) reason = 'Disloyal choice';
-    } else if (/\b(got your back|promise|loyal|stick with|never leave|team jezzy|stand by|by your side|save jezzy|rescue|one team)\b/.test(lbl)) {
+    } else if (/\b(got your back|promise|loyal|count me in|together|stick with|never leave|team jezzy|stand by|by your side|stay close|save jezzy|rescue|one team)\b/.test(lbl)) {
       gains.loyalty = 1;
       if (!reason) reason = 'Stood loyal';
     }
@@ -2399,7 +2409,7 @@
     if (isTimid) {
       losses.courage = (losses.courage || 0) - 1;
       if (!reason) reason = 'Backed down';
-    } else if (choice.trait === 'bold' || /\b(stand up|speak up|challenge|fight|brave|bold|confront|fearless|take charge|own terms|not backing down)\b/.test(lbl)) {
+    } else if (choice.trait === 'bold' || /\b(stand up|speak up|challenge|fight|brave|bold|confront|step in|dare|not scared|fearless|take charge|own terms|not backing down)\b/.test(lbl)) {
       gains.courage = 1;
       if (!reason) reason = 'Acted courageously';
     }
@@ -2409,7 +2419,7 @@
     if (isAwkward) {
       losses.charm = (losses.charm || 0) - 1;
       if (!reason) reason = 'Awkward / blunt delivery';
-    } else if (choice.trait === 'playful' || /\b(flirt|wink|tease|charm|smooth|banter|compliment|lighten the mood)\b/.test(lbl)) {
+    } else if (choice.trait === 'playful' || /\b(flirt|grin|wink|joke|tease|laugh|charm|smooth|smirk|banter|compliment|lighten the mood)\b/.test(lbl)) {
       gains.charm = 1;
       if (!reason) reason = 'Playful charm';
     }
@@ -2418,17 +2428,16 @@
     if (/\b(yell|scream|shout angrily|storm off|furious|explode|slap|punch|bolt straight out|slam|interrupt|snap at|lash out|impatiently|rush)\b/.test(lbl)) {
       losses.patience = (losses.patience || 0) - 2;
       if (!reason) reason = 'Lost patience';
-    } else if (/\b(calm|breathe|truce|patient|steady|carefully|stay cool|keep your cool|give them space|respect .*boundary)\b/.test(lbl)) {
+    } else if (/\b(calm|breathe|listen|truce|patient|understand|steady|carefully|stay cool|keep your cool|give them space|respect .*boundary|think about it|relax)\b/.test(lbl)) {
       gains.patience = 1;
       if (!reason) reason = 'Stayed patient';
     }
 
-    // Apply ALL losses immediately + at most 1 positive effort trait (never duplicate positive traits!)
+    // Apply ALL losses immediately + up to 2 fitting positive traits (1 when paired with a trade-off)
     const finalDeltas = { ...losses };
     const gainKeys = Object.keys(gains).filter((k) => !finalDeltas[k]);
-    if (gainKeys.length > 0 && Object.keys(losses).length === 0) {
-      finalDeltas[gainKeys[0]] = 1;
-    }
+    const maxGains = Object.keys(losses).length > 0 ? 1 : 2;
+    gainKeys.slice(0, maxGains).forEach((k) => { finalDeltas[k] = 1; });
 
     if (Object.keys(finalDeltas).length > 0) {
       const dedupKey = activeNodeId ? `story_${activeNodeId}` : null;
@@ -2443,7 +2452,7 @@
     if (loveObj && typeof loveObj === 'object') {
       for (const [npcId, val] of Object.entries(loveObj)) {
         if (!npcId || npcId === povId || !window.CHARACTERS || !window.CHARACTERS[npcId]) continue;
-        if (val >= 10) {
+        if (val >= 9) {
           adjustPoints(npcId, { compassion: 1 }, `Warmed by ${getCharShortName(povId)}`, { silent: true, log: false });
         } else if (val <= -6) {
           adjustPoints(npcId, { patience: -1 }, `Stung by ${getCharShortName(povId)}`, { silent: true, log: false });
@@ -2511,49 +2520,48 @@
       if (!reason) reason = 'Rude / awkward comment';
     }
 
-    // 2) POSITIVE DETECTION — Requires genuine effort (>= 8 chars, >= 2 words, not repeated, max 1 trait, anti-spam cooldown!)
-    const wordCount = low.split(/\s+/).filter(Boolean).length;
+    // 2) POSITIVE DETECTION — Natural & responsive (min 4 chars, not a duplicate repeat, max 1 trait, fair anti-spam cooldown!)
     const repeatKey = `${povId}|${channel}`;
     const isRepeatText = lastFreeTextByChar[repeatKey] === low;
     lastFreeTextByChar[repeatKey] = low;
     const hasLosses = Object.keys(myLosses).length > 0;
-    const eligibleForPositive = !hasLosses && !isRepeatText && low.length >= 8 && wordCount >= 2;
+    const eligibleForPositive = !hasLosses && !isRepeatText && low.length >= 4;
 
     if (eligibleForPositive) {
-      if (/\b(tell you the truth|be completely honest|being honest|i confess|i admit|truly sorry|i apologize|won['’]?t lie|never lie|be real with you)\b/.test(low)) {
+      if (/\b(truth|honest|honestly|confess|admit|sorry|apologize|forgive|won['’]?t lie|never lie|be real with you|straight up)\b/.test(low)) {
         myGains.honesty = 1;
-        reason = 'Genuine honesty';
-      } else if (/\b(are you okay|care about you|here for you|comfort you|so proud of you|feel better|thank you so much|really appreciate you)\b/.test(low)) {
+        reason = 'Honest words';
+      } else if (/\b(are you okay|care about|here for you|hug|comfort|thank|thanks|sweet|kind|proud of you|love you|cheer up|feel better|appreciate)\b/.test(low)) {
         myGains.compassion = 1;
         npcDeltas.compassion = 1;
-        reason = 'Genuine kindness';
-      } else if (/\b(always have your back|got your back|always loyal|never leave you|stay with you|only you|count on me)\b/.test(low)) {
+        reason = 'Compassionate words';
+      } else if (/\b(have your back|got your back|loyal|trust you|never leave|stay with you|faithful|only you|promise|count on me)\b/.test(low)) {
         myGains.loyalty = 1;
         npcDeltas.loyalty = 1;
-        reason = 'Loyal reassurance';
-      } else if (/\b(stand up for|protect you|not scared|face it together|i['’]?ll fight|count me in)\b/.test(low)) {
+        reason = 'Loyal words';
+      } else if (/\b(brave|protect|fight|stand up|not scared|fearless|dare|face it together|count me in)\b/.test(low)) {
         myGains.courage = 1;
         reason = 'Courageous words';
-      } else if (/\b(you['’]?re adorable|so handsome|so pretty|you look gorgeous|made me laugh|you['’]?re smooth)\b/.test(low)) {
+      } else if (/\b(cute|handsome|pretty|gorgeous|flirt|wink|smooth|funny|laugh|adorable)\b/.test(low)) {
         myGains.charm = 1;
-        reason = 'Warm charm';
-      } else if (/\b(take a deep breath|take your time|no rush|i understand|it['’]?s going to be okay|stay calm)\b/.test(low)) {
+        reason = 'Charming words';
+      } else if (/\b(calm|breath|breathe|patient|take your time|no rush|understand|it['’]?s okay|its okay)\b/.test(low)) {
         myGains.patience = 1;
-        reason = 'Patient composure';
+        reason = 'Patient words';
       }
     }
 
     const myDeltas = hasLosses ? myLosses : myGains;
     const activeNodeId = (boundApi && boundApi.getCurrentNodeId && boundApi.getCurrentNodeId()) || 'scene';
     const gainOpts = channel === 'bird_call'
-      ? { dedupKey: `ftxt_bird_${targetId}`, cooldownMs: 75000 }
+      ? { dedupKey: `ftxt_bird_${targetId}`, cooldownMs: 25000 }
       : { dedupKey: `ftxt_scene_${activeNodeId}` };
 
     const appliedSelf = Object.keys(myDeltas).length
       ? adjustPoints(povId, myDeltas, reason || `Spoke to ${tName}`, gainOpts)
       : Object.assign([], { progressed: [] });
     if (Object.keys(npcDeltas).length) {
-      adjustPoints(targetId, npcDeltas, `Reacted to ${povShort}`, { silent: true, dedupKey: `npc_ftxt_${activeNodeId}`, cooldownMs: 60000 });
+      adjustPoints(targetId, npcDeltas, `Reacted to ${povShort}`, { silent: true, dedupKey: `npc_ftxt_${activeNodeId}`, cooldownMs: 25000 });
     }
 
     // 2) Personality-Driven Reply Overrides!
@@ -2753,7 +2761,7 @@
       }
       if (!event) {
         const traitPick = TRAIT_IDS[Math.floor(Math.random() * TRAIT_IDS.length)];
-        const isSlip = Math.random() < 0.65;
+        const isSlip = Math.random() < 0.50;
         const delta = isSlip ? -1 : 1;
         adjustPoints(actorId, { [traitPick]: delta }, `Autonomous Linnet moment with ${otherName}`, { silent: true, log: false });
         p.npcActivities[actorId] = {
@@ -2970,8 +2978,8 @@
     const povId = getActivePovIdSafe();
     const pts = getPoints(povId);
     const arch = getArchetype(povId, pts);
-    chip.innerHTML = `<span class="hud-pers-icon">${arch.icon}</span><span class="hud-pers-text">${escapeHtml(arch.title.toUpperCase())}</span><span class="hud-pers-mini">💎${pts.honesty} 💛${pts.compassion} 🛡️${pts.loyalty}</span>`;
-    chip.title = `${getCharShortName(povId)}’s Personality Points — Click to open Personality & NPCs Studio [P]`;
+    chip.innerHTML = `<span class="hud-pers-text">${escapeHtml(arch.title)}</span><span class="hud-pers-mini"> · Hon ${pts.honesty} · Com ${pts.compassion} · Loy ${pts.loyalty}</span>`;
+    chip.title = `${getCharShortName(povId)}’s Personality — Click to open [P]`;
     renderStartPersonalityPreview();
   }
 
@@ -2992,7 +3000,7 @@
     box.innerHTML = `
       <div class="start-pers-head">
         <span class="start-pers-arch">${arch.icon} ${escapeHtml(arch.title)}</span>
-        <button type="button" class="start-pers-npc-tag start-pers-open-btn" id="btn-start-open-pers" title="Open Personality Points &amp; NPCs Studio">🎛 Tune ▸</button>
+        <button type="button" class="start-pers-npc-tag start-pers-open-btn" id="btn-start-open-pers" title="Open Personality Points &amp; NPCs Studio">Edit Traits</button>
       </div>
       <div class="start-pers-pills">${pillsHtml}</div>
     `;
@@ -3082,7 +3090,9 @@
         `<span class="pers-seg ${idx < v ? 'filled' : ''}" style="--trait-color:${t.color}"></span>`
       ).join('');
       const progHint = v < 10
-        ? `<div class="pers-trait-progress">${prog.current > 0 ? `✦ Effort toward ${prog.nextTarget}/10: <strong>${prog.current}/${prog.needed}</strong>` : `Needs ${prog.needed} consistent actions for ${prog.nextTarget}/10 • Slips drop immediately`}</div>`
+        ? (prog.needed <= 1
+          ? `<div class="pers-trait-progress">Next positive action earns <strong>${prog.nextTarget}/10</strong> • Slips drop immediately</div>`
+          : `<div class="pers-trait-progress">${prog.current > 0 ? `✦ Progress toward ${prog.nextTarget}/10: <strong>${prog.current}/${prog.needed}</strong>` : `Needs ${prog.needed} consistent actions for ${prog.nextTarget}/10 • Slips drop immediately`}</div>`)
         : `<div class="pers-trait-progress is-max">★ Maxed (10/10) — one careless slip can still drop it!</div>`;
       return `
         <div class="pers-trait-card tier-${tier}" style="--trait-color:${t.color};--trait-glow:${t.glow}">

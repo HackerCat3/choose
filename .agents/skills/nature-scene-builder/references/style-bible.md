@@ -73,3 +73,15 @@ Before accepting any generated scene, compare it side-by-side with
 4. **Proportions unified?** Do all characters look like they belong to the exact same hand-drawn universe as Lea?
 
 If ANY answer is **No**, reject the image and regenerate with tighter negative constraints on the exact drift observed.
+
+---
+
+## 7. Canonical Main Cast Designs (NEVER Deviate From `assets/*.png`!)
+Visual reference sheet: [canonical_cast_sheet.png](../resources/canonical_cast_sheet.png)
+
+- **Lea** (`lea_style_ref.png`): Girl with long flowing opalescent hair (bright pink when blushing/romantic, white/pale-lilac when neutral/surprised), blue-grey tunic with dark belt, dark leggings, **wide white/pale-lilac cape** with soft taupe inner shadow and round pink clasp.
+- **Torrence** (`assets/torrence.png`): Boy with short tousled **silver-grey hair and a cobalt-blue front streak**, dark blue eyes, **royal-blue tunic with gold neckline trim, gold belt, and gold hem**, dark pants, **wide light-blue cape with warm gold-yellow lining**.
+- **Birkz** (`assets/birkz.png`): Boy with short **olive/golden-brown striped hair**, brown eyes, **warm rust-orange tunic with dark belt and charcoal hem**, dark pants, **wide pale-tan/wheat-gold cape**.
+- **Weliem** (`assets/weliem.png`): Boy with messy **pale ice-silver/white hair**, dark eyes, **slate-indigo/charcoal tunic with black belt**, dark pants, **wide dark slate-grey cape**.
+- **Ylera** (`assets/ylera.png`): Girl with long **silver-white hair fading to soft purple-lavender tips**, purple eyes, **purple tunic with pale-grey Y-panel**, dark leggings, **wide pale-lavender cape** with purple clasp.
+- **Iezen** (`assets/iezen.png`): **Girl** with **shoulder-length dark brown hair**, bright blue eyes, **medium-blue tunic with light sky-blue center panel & trim**, dark leggings, **wide sky-blue cape** with pale grey-purple inner shadow and blue clasp. (NEVER draw Iezen as a boy or with black hair/grey cape!)

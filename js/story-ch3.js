@@ -90,8 +90,8 @@ Object.assign(window.STORY_CH1, {
     mood: 'happy',
     stage: { left: 'lea', right: 'torrence' },
     speaker: 'torrence',
-    timed: { seconds: 11, prompt: 'THE LATE BELL IS SECONDS AWAY — ANSWER TORRENCE!', defaultChoiceIdx: 1 },
-    text: '“Come on, Lea,” Torrence says, taking your hand. You ignore your hair turning yellow with pink streaks. “It’s Individual Power Studies—just the two of us! We’re Tidals: people who control wind, water, and energy. We have wind—ME—water—you—and… I don’t know who energy is.”',
+    timed: { seconds: 11, prompt: 'The late bell is seconds away — answer Torrence', defaultChoiceIdx: 1 },
+    text: '“Come on, Lea.” Torrence takes your hand. You ignore your hair turning yellow with pink streaks. “It’s Individual Power Studies—just the two of us! We’re Tidals: people who control wind, water, and energy. We have wind—ME—water—you—and… I don’t know who energy is.”',
     choices: [
       {
         label: 'Flirt with him—“But for now… it’s just us.”',
@@ -126,7 +126,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'in_love',
     stage: [],
     speaker: 'lea',
-    text: '“But for now,” you say, standing on your tiptoes and tilting your head, “it’s just us.” Impressed by your own nerve, you lean closer—and Torrence leans forward too, still holding your hands! You flush and lean even closer—when BUZZ! The bell rings and Torrence lets go!',
+    text: '“But for now…” You stand on your tiptoes and tilt your head. “It’s just us.” Impressed by your own nerve, you lean closer—and Torrence leans forward too, still holding your hands! You flush and lean even closer—when BUZZ! The bell rings and Torrence lets go!',
     next: 'ch3_bell_dash',
   },
   ch3_bell_dash: {
@@ -187,7 +187,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'relaxed',
     stage: { left: 'lea', right: 'torrence' },
     speaker: 'torrence',
-    text: 'Professor Rockus finally lets you out ten minutes early. “Sorry, I didn’t know how intense Professor Rockus is,” Torrence sighs as you step into the hall. “It’s fine,” you reply, glad for a breather before your next class.',
+    text: 'Professor Rockus finally lets you out ten minutes early. “Sorry, I didn’t know how intense Professor Rockus is.” Torrence sighs as you step into the hall. “It’s fine.” You’re glad for a breather before your next class.',
     nextIf: [
       { flag: 'ch3FlirtedTorrence', value: true, next: 'ch3_torrence_compliment' },
     ],
@@ -392,7 +392,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'birkz', x: 62, y: 14, scale: 0.88, pose: 'sit', z: 6 },
     ],
     speaker: 'birkz',
-    text: 'Dozens of tiny stream droplets rise at your fingertip and orbit Birkz’s suspended purple petals like miniature moons! Birkz’s eyes light up in genuine amazement: “Whoa… Lea, our powers literally harmonize. No wonder your parents let me hang out in this clearing—I had a feeling you’d love it here.”',
+    text: 'Tiny droplets rise from the stream at your fingertip and circle Birkz’s suspended purple petals. Birkz watches, genuinely surprised. “Whoa. Lea, our powers work together. No wonder your parents let me come out to this clearing. I had a feeling you’d like it here.”',
     next: 'ch3_petal_necklace',
   },
   ch3_birkz_sit_invite: {
@@ -406,7 +406,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'birkz', x: 62, y: 14, scale: 0.88, pose: 'sit', z: 6 },
     ],
     speaker: 'birkz',
-    text: 'You pat the mossy grass beside you and Birkz sits down with an easy grin. “What are you doing here, Birkz?” “Your parents let me hang out here,” he replies, absentmindedly fiddling with a bunch of purple flowers.',
+    text: 'You pat the mossy grass beside you and Birkz sits down with an easy grin. “What are you doing here, Birkz?” “Your parents let me hang out here.” He absentmindedly fiddles with a bunch of purple flowers.',
     next: 'ch3_petal_necklace',
   },
   ch3_birkz_sit_groan: {
@@ -420,7 +420,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'birkz', x: 62, y: 14, scale: 0.88, pose: 'sit', z: 6 },
     ],
     speaker: 'birkz',
-    text: 'You groan as Birkz grins and plops down right next to you anyway. “What are you doing here, Birkz?” “Your parents let me hang out here,” he replies, absentmindedly fiddling with a bunch of purple flowers.',
+    text: 'You groan as Birkz grins and plops down right next to you anyway. “What are you doing here, Birkz?” “Your parents let me hang out here.” He absentmindedly fiddles with a bunch of purple flowers.',
     next: 'ch3_petal_necklace',
   },
   ch3_petal_necklace: {
@@ -433,6 +433,7 @@ Object.assign(window.STORY_CH1, {
     stage: [],
     speaker: 'birkz',
     text: 'He holds up a delicate piece of gold string with a purple petal tied at the end, and offers it to you. “For you.”',
+    timed: { seconds: 11, prompt: 'Birkz is holding out the necklace — decide how to react', defaultChoiceIdx: 2 },
     choices: [
       {
         label: 'Let Birkz put the necklace on you',
@@ -501,7 +502,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'happy',
     stage: [],
     speaker: 'lea',
-    text: '“Thanks,” you say, smiling as you slip the gold string and purple petal around your neck.',
+    text: '“Thanks.” Smiling, you slip the gold string and purple petal around your neck.',
     next: 'ch3_finale',
   },
   ch3_finale: {

@@ -85,14 +85,14 @@ Object.assign(window.STORY_CH1, {
     text: 'As I start to exit my room, I spot my mood ball perched precariously on its stand...',
     choices: [
       {
-        label: 'Snatch the mood ball off the stand (oops—knocking the stand to the floor!)',
+        label: 'Grab the mood ball off its stand',
         sfx: 'bubble',
         mood: 'nervous',
         trait: 'bold',
         next: 'ch2_react_snatch',
       },
       {
-        label: 'Carefully slip the mood ball into your bag—just in case you need it at Linnet',
+        label: 'Tuck the mood ball into your bag carefully',
         mood: 'relaxed',
         trait: 'curious',
         next: 'ch2_react_careful',
@@ -161,7 +161,7 @@ Object.assign(window.STORY_CH1, {
     setRel: { torrence: 'friend' },
     stage: [{"id":"lea","x":30,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"torrence","x":70,"y":4,"scale":0.96,"pose":"stand","z":6}],
     speaker: 'torrence',
-    text: '“Ylera? Ylera, are you there?” Standing lost before the Ioes’ mansion, you see a boy with silver hair, dark blue ends, and dark blue eyes walking toward you with a grin. “Hi. You must be Lea. I’m Torrence.” “Wow,” you blurt—and your hair instantly turns bright orange!',
+    text: '“Ylera? Ylera, are you there?” Standing lost before the Ioes’ mansion, you see a boy with silver hair, dark blue ends, and dark blue eyes walking toward you with a grin. “Hi. You must be Lea. I’m Torrence.” “Wow.” Your hair instantly turns bright orange!',
     next: 'ch2_torrence_wow',
   },
   ch2_torrence_wow: {
@@ -172,7 +172,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'in_love',
     stage: [{"id":"lea","x":30,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"torrence","x":70,"y":4,"scale":0.96,"pose":"stand","z":6}],
     speaker: 'torrence',
-    text: '“Whoa! You can change the color of your hair?” “It does that based on my mood,” you explain. “Still…” Torrence breathes, looking straight at you. “Wow.” Your face—and your hair—turn bright pinkish-red! Torrence recognizes the color and looks down.',
+    text: '“Whoa! You can change the color of your hair?” “It does that based on my mood.” “Still…” Torrence looks straight at you. “Wow.” Your face—and your hair—turn bright pinkish-red! Torrence recognizes the color and looks down.',
     choices: [
       {
         label: 'Take deep breaths to turn your hair calm green—pretend nothing happened!',
@@ -249,7 +249,7 @@ Object.assign(window.STORY_CH1, {
     item: { img: 'assets/item_pendant_opal.png', label: 'PERFECTLY ROUND 1000 PENDANT' },
     stage: [],
     speaker: 'torrence',
-    text: 'Linnet looks straight out of a surrealistic painting—blocky spires with cones spiking toward the sky. Torrence and Ylera press their slightly lopsided pendants into the door slots, then Torrence stares at yours: “It’s perfectly round… and perfectly white. 1000.” The doors whir open and three daily schedules flutter from the ceiling!',
+    text: 'Linnet looks like a surrealist painting, with blocky spires and cones pointing toward the sky. Torrence and Ylera press their slightly lopsided pendants into the door slots, then Torrence stares at yours. “It’s perfectly round. And completely white. 1000.” The doors whir open and three schedules flutter down from the ceiling.',
     next: 'ch2_lockers',
   },
   ch2_lockers: {
@@ -276,7 +276,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'in_love',
     stage: [],
     speaker: 'torrence',
-    text: 'Your arms cramp under your heavy stack of books. “Here, let me help,” Torrence says, lifting half your stack into locker 308 with a grunt. You feel your hair shifting colors and quickly yank your opalescent hood up!',
+    text: 'Your arms cramp under your heavy stack of books. “Here, let me help.” Torrence lifts half your stack into locker 308 with a grunt. You feel your hair shifting colors and quickly yank your opalescent hood up!',
     choices: [
       {
         label: '“Thanks,” you say softly from under your hood. “I have Energincia first.”',
@@ -302,7 +302,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'relaxed',
     stage: [],
     speaker: 'torrence',
-    text: 'Torrence grins. “Yes, we all have Energincia first. Let’s go.” As you walk, Ylera explains: “Energy gathering, breathwork, and emotional shielding—it’s pretty fun!”',
+    text: 'Torrence grins. “Yes, we all have Energincia first. Let’s go.” Ylera walks beside you. “Energy gathering, breathwork, and emotional shielding—it’s pretty fun!”',
     next: 'ch2_energincia_enter',
   },
   ch2_locker_react_tease: {
@@ -343,7 +343,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'surprised',
     stage: [],
     speaker: 'prof_carlevity',
-    text: 'Professor Carlevity puts a hand over his mouth in amazement and carefully pokes the bubble—BOOM!! A blast of energy sends him toppling backwards and you scream! Dusting himself off, he says calmly: “Well, Lea… looks like we may have to edit your schedule.”',
+    text: 'Professor Carlevity puts a hand over his mouth in amazement and carefully pokes the bubble—BOOM! A blast of energy sends him toppling backwards. He dusts himself off calmly. “Well, Lea… looks like we may have to edit your schedule.”',
     next: 'ch2_after_energincia',
   },
   ch2_after_energincia: {
@@ -445,7 +445,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'nervous',
     stage: [],
     speaker: 'birkz',
-    timed: { seconds: 12, prompt: 'THE GIANT BUBBLE IS SHAKING — DECIDE NOW!', defaultChoiceIdx: 0 },
+    timed: { seconds: 12, prompt: 'The bubble is shaking—decide now', defaultChoiceIdx: 0 },
     text: 'You channel energy into a giant bubble THREE TIMES your size! Birkz freezes it, steps right inside, and you thicken the bubble floor. “Your hands are shaking,” Birkz notes with concern. “If this is too hard, we can stop and bring it down together—”',
     choices: [
       {
@@ -526,6 +526,7 @@ Object.assign(window.STORY_CH1, {
     stage: [{"id":"lea","x":30,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"iezen","x":70,"y":4,"scale":0.96,"pose":"stand","z":6}],
     speaker: 'iezen',
     text: 'Outside the gym, Torrence rushes up—eyes shining: “Lea, that bubble-gravity glide was INSANE!” Beside him, Iezen crosses her arms, tiny raindrops sizzling off her hair as she glares at you: “Score 1000, Bubbling, AND stealing all the attention on day one? Don’t get too comfortable, Opal.”',
+    timed: { seconds: 10, prompt: 'Iezen is waiting for your answer in front of the hall', defaultChoiceIdx: 0 },
     choices: [
       {
         label: 'Stay cool—“Hey, I’m just trying to survive Monday like everyone else.”',
@@ -689,7 +690,8 @@ Object.assign(window.STORY_CH1, {
     love: { lezel: 4, colper: 4 },
     stage: [],
     speaker: 'torrence',
-    text: '“Only?” says another voice at your OTHER side—Torrence, holding your other hand! Ylera peeks over his shoulder: “Lea… Leazi had to have you drink FIVE whole bottles of energy before you woke up!”',
+    text: '“Only?” Torrence is at your other side, holding your other hand! Ylera peeks over his shoulder. “Lea… Leazi had to have you drink FIVE whole bottles of energy before you woke up!”',
+    timed: { seconds: 10, prompt: 'Both of them are looking right at you — who do you answer first?', defaultChoiceIdx: 0 },
     choices: [
       {
         label: 'Look at Birkz first—“I’m sorry I scared you up in that bubble.”',

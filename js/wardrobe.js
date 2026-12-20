@@ -147,6 +147,7 @@
 
   function getBaseImg(charId, outfit) {
     const meta = getCharMeta(charId);
+    if (meta.isCustom) return meta.img;
     const fullSpec = getFullLeaSpec(outfit, charId);
     if (fullSpec) return fullSpec.fullLea;
     if (isPaperDollNeeded(outfit, charId)) {
@@ -292,8 +293,8 @@
     const btnStart = document.getElementById('btn-new-game');
     if (btnStart) {
       btnStart.textContent = active.id === 'lea'
-        ? '▶ CHAPTER 1 (LEA)'
-        : `▶ PLAY ${active.short.toUpperCase()}’S STORY`;
+        ? 'Start Chapter 1 (Lea)'
+        : `Start ${active.short}’s Story`;
     }
     applyPreviewToRig(leaRig, otherImg, overlay);
     if (window.PersonalitySystem && window.PersonalitySystem.renderStartPersonalityPreview) {
@@ -553,9 +554,10 @@
       btnRand.addEventListener('click', () => {
         if (window.ArcadeAudio) window.ArcadeAudio.chime();
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+        const allowedTops = TOPS.filter((t) => t.id !== 'default' && (data.charId === 'lea' || !t.fullLea));
         data.outfit = {
           cape: pick(CAPES),
-          top: pick(TOPS.filter((t) => t.id !== 'default')),
+          top: pick(allowedTops.length ? allowedTops : TOPS),
           shoes: pick(SHOES.filter((s) => s.id !== 'default')),
           accessory: pick(ACCESSORIES),
           palette: pick(PALETTES),
@@ -614,6 +616,8 @@
       data.charId = 'lea';
       saveData();
     }
+    wardrobeCharCount = -1;
+    titleSamplerCharCount = -1;
     renderTitleSampler();
     syncTitleSamplerState();
   }
@@ -637,6 +641,7 @@
     try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
     const modal = document.getElementById('wardrobe-modal');
     if (modal && modal.open) modal.close();
+    wardrobeCharCount = -1;
     titleSamplerCharCount = -1;
     renderTitleSampler();
     syncTitleSamplerState();

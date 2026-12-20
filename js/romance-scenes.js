@@ -888,6 +888,7 @@
       return {
         label: fill(ch.label, vars),
         mood: kissRejected ? 'embarrassed' : (ch.mood || 'in_love'),
+        minRomance: ch.minRomance,
         love: gentleLove,
         boyLove: gentleBoyLove,
         isKiss: Boolean(ch.isKiss && !kissRejected),

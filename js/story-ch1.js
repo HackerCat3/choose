@@ -265,7 +265,7 @@ window.STORY_CH1 = {
     item: { img: 'assets/item_testing_ball.png', label: 'SEALED NAVY LIQUID BALL' },
     stage: [],
     speaker: 'dawen',
-    text: 'It’s a squishy navy ball full of sloshy liquid with a paper-thin seal. “Don’t break the seal,” Father warns, handing you a matching shimmery cloth bag. “You’ll need it.”',
+    text: 'It’s a squishy navy ball full of sloshy liquid with a paper-thin seal. “Don’t break the seal.” Father hands you a matching shimmery cloth bag. “You’ll need it.”',
     next: 'truth_reveal',
   },
 
@@ -323,7 +323,7 @@ window.STORY_CH1 = {
     mood: 'angry',
     stage: [{"id":"marza","x":22,"y":4,"scale":0.96,"pose":"stand","z":5},{"id":"lea","x":50,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"dawen","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'marza',
-    text: 'Dawen’s shoulders drop. “We’re so sorry,” he whispers. “So am I,” you say bitterly, tugging your dark-blue hair. Marza swallows hard: “Trust us, Colper and Lezel are very good friends of ours. You should start packing.”',
+    text: 'Dawen’s shoulders drop. “We’re so sorry.” “So am I.” You tug your dark-blue hair. Marza swallows hard. “Trust us, Colper and Lezel are very good friends of ours. You should start packing.”',
     next: 'pack_bag',
   },
   truth_react_furious: {
@@ -382,7 +382,7 @@ window.STORY_CH1 = {
     mood: 'angry',
     stage: [{"id":"marza","x":22,"y":4,"scale":0.96,"pose":"stand","z":5},{"id":"lea","x":50,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"dawen","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'marza',
-    text: '“All Naturals look this good. Even us,” Marza shrugs as she and Dawen scrape off their Normal Land face paste. You turn away—you need space. Lezel gently tells Marza, “She just needs time,” and Marza and Dawen leave.',
+    text: '“All Naturals look this good. Even us.” Marza shrugs as she and Dawen scrape off their Normal Land face paste. You turn away—you need space. “She just needs time.” Marza and Dawen quietly leave.',
     next: 'meet_parents',
   },
   meet_parents: {
@@ -407,7 +407,7 @@ window.STORY_CH1 = {
     mood: 'curious' === 'curious' ? 'surprised' : 'happy',
     stage: [{"id":"lezel","x":22,"y":4,"scale":0.96,"pose":"stand","z":5},{"id":"lea","x":50,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"colper","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'colper',
-    text: 'On the way into a swirling crystal building on Linders Lane, Lezel shows off the bright blue sheen on her nails. When you ask about the polish, Colper corrects a bit snootily: “It’s not polish. It’s pollen. Nothing in Nature is made out of chemicals.”',
+    text: 'On the way into a swirling crystal building on Linders Lane, Lezel shows off the bright blue sheen on her nails. Colper raises an eyebrow at your question about the polish. “It’s not polish. It’s pollen. Nothing in Nature is made out of chemicals.”',
     next: 'get_bird',
   },
   get_bird: {
@@ -457,6 +457,7 @@ window.STORY_CH1 = {
     stage: [{"id":"lea","x":22,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"lezel","x":50,"y":4,"scale":0.96,"pose":"stand","z":6},{"id":"colper","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'lezel',
     text: 'Your hair warms to happy yellow as you thank Inde. Outside, Lezel beams: “Niesea and Kserut hooted us and want you to come over!” Colper shakes his head: “Maybe tomorrow. We still have the Testing and a gown to buy.”',
+    timed: { seconds: 12, prompt: 'Inde is turning back inside — speak up now', defaultChoiceIdx: 0 },
     choices: [
       {
         label: '“Testing? And excuse me, a gown? How fancy are you guys?”',
@@ -510,7 +511,7 @@ window.STORY_CH1 = {
     mood: 'nervous',
     stage: [{"id":"lea","x":22,"y":4,"scale":0.96,"pose":"stand","z":8},{"id":"lezel","x":50,"y":4,"scale":0.96,"pose":"stand","z":6},{"id":"colper","x":78,"y":4,"scale":0.96,"pose":"stand","z":5}],
     speaker: 'colper',
-    text: 'Seeing your hair flicker neon yellow, Colper explains gently: “Hooting is calling on your Bird, and Niesea and Kserut are our best friends. As for The Testing… you’ll see. Grab my hand—let’s Mist there first.”',
+    text: 'Colper notices your hair flicker neon yellow and offers a gentle smile. “Hooting is calling on your Bird, and Niesea and Kserut are our best friends. As for The Testing… you’ll see. Grab my hand—let’s Mist there first.”',
     next: 'testing_enter',
   },
 
@@ -537,7 +538,7 @@ window.STORY_CH1 = {
     mood: 'embarrassed',
     stage: [],
     speaker: 'lotus_rokunze',
-    text: 'Depaitiea (magenta cloak and lips) and silvery Merabel greet you; scary black-cloaked Gienza surprises you with a gentle, protective voice. Then stern blue-gray-haired Rokunze snaps: “It is customary to bow, not just dip your head.” Your hair flashes orange with embarrassment as you scramble to bow!',
+    text: 'Depaitiea (magenta cloak and lips) and silvery Merabel greet you; black-cloaked Gienza surprises you with a gentle, protective manner. Stern blue-gray-haired Rokunze narrows his eyes. “It is customary to bow, not just dip your head.” Your hair flashes orange with embarrassment as you scramble to bow!',
     next: 'testing_rules',
   },
   testing_rules: {
@@ -562,7 +563,7 @@ window.STORY_CH1 = {
     mood: 'angry',
     stage: [{"id":"lotus_merabel","x":18,"y":38,"scale":0.54,"pose":"throne","z":2},{"id":"lotus_depaitiea","x":34,"y":38,"scale":0.54,"pose":"throne","z":2},{"id":"lotus_hamphley","x":50,"y":40,"scale":0.6,"pose":"throne","z":3},{"id":"lotus_gienza","x":82,"y":38,"scale":0.54,"pose":"throne","z":2},{"id":"lea","x":32,"y":2,"scale":0.9,"pose":"stand","z":10},{"id":"lotus_rokunze","x":70,"y":4,"scale":0.9,"pose":"stand","z":10}],
     speaker: 'lotus_rokunze',
-    timed: { seconds: 12, prompt: 'ROKUNZE’S PAIN ILLUSION — HOLD STEADY!', defaultChoiceIdx: 1 },
+    timed: { seconds: 12, prompt: 'Hold steady against Rokunze’s illusion', defaultChoiceIdx: 1 },
     text: '“I always scare new Naturals so they know not to mess with us,” Rokunze mutters—and suddenly a soft leaf lands on your arm, morphs sharp edges, sprouts needles that stab you, and wraps a stem so tight your bone feels ready to crack!',
     choices: [
       {
@@ -579,7 +580,7 @@ window.STORY_CH1 = {
         next: 'rokunze_react_calm',
       },
       {
-        label: 'Burst your raw Opal energy straight into the needle-leaf and SHATTER it!',
+        label: 'Push your Opal energy back against the needle-leaf',
         major: true,
         mood: 'angry',
         skillCheck: {
@@ -598,7 +599,7 @@ window.STORY_CH1 = {
         },
       },
       {
-        label: 'Empty your mind completely—dissolve Rokunze’s illusion with pure Zen calm!',
+        label: 'Clear your head and let the illusion fall apart',
         mood: 'relaxed',
         statReq: { stat: 'patience', min: 6 },
         health: 18,
@@ -649,7 +650,7 @@ window.STORY_CH1 = {
     mood: 'nervous',
     stage: [],
     speaker: 'lotus_hamphley',
-    text: '“Back to business,” Hamphley commands, gesturing to the squishy navy sphere in your palm. “Break the seal on your hand.”',
+    text: '“Back to business.” Hamphley gestures to the squishy navy sphere in your palm. “Break the seal on your hand.”',
     choices: [
       {
         label: 'Break the navy seal onto your palm!',
@@ -767,7 +768,7 @@ window.STORY_CH1 = {
     mood: 'embarrassed',
     stage: [{"id":"lea","x":26,"y":12,"scale":0.9,"pose":"sit","z":8},{"id":"lezel","x":70,"y":4,"scale":0.96,"pose":"stand","z":6}],
     speaker: null,
-    text: 'Your hair flares orange with embarrassment as you yank your fingers back—and when Lezel rolls the ball in her hand, it turns sad blue. Oh no! You quickly blurt out a question to break the silence...',
+    text: 'Your hair flares orange with embarrassment as you yank your fingers back—and when Lezel rolls the ball in her hand, it turns sad blue. An awkward silence settles over the room.',
     choices: [
       {
         label: '“How did you know I’d love blue-gray and dark blue? And what’s your power?”',
@@ -776,7 +777,7 @@ window.STORY_CH1 = {
         next: 'moodball_react_warm',
       },
       {
-        label: '“Where do you guys sleep?” (Wait—super off-topic!)',
+        label: '“Where do you guys sleep?”',
         mood: 'embarrassed',
         trait: 'playful',
         next: 'moodball_react_awkward',
@@ -876,7 +877,7 @@ window.STORY_CH1 = {
         next: 'ylera_react_bake',
       },
       {
-        label: 'Chomp a spicy dimpleberry muffin & gulp the welmelut smoothie—“Mmmmm!”',
+        label: 'Try a dimpleberry muffin and the welmelut smoothie',
         mood: 'surprised',
         trait: 'playful',
         love: { ylera: 5 },
@@ -923,7 +924,7 @@ window.STORY_CH1 = {
         next: 'ylera_react_grumble',
       },
       {
-        label: 'Giggle nervously—“Okay, mind-reading is wild. Tell me about achievements!”',
+        label: '“Mind-reading is a lot to take in. Tell me about achievements.”',
         mood: 'nervous',
         trait: 'curious',
         next: 'ylera_react_giggle',

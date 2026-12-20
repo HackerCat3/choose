@@ -400,13 +400,13 @@
       if (raw) {
         const p = JSON.parse(raw);
         return {
-          timedChoices: Boolean(p.timedChoices),
-          skillCheckMode: p.skillCheckMode === 'stat' ? 'stat' : 'dice',
+          timedChoices: p.timedChoices === false ? false : true,
+          skillCheckMode: p.skillCheckMode === 'dice' ? 'dice' : 'stat',
           ironman: Boolean(p.ironman),
         };
       }
     } catch (_) {}
-    return { timedChoices: false, skillCheckMode: 'dice', ironman: false };
+    return { timedChoices: true, skillCheckMode: 'stat', ironman: false };
   }
 
   let prefs = loadPrefs();
@@ -621,13 +621,16 @@
     if (preferredItemId && hasItem(preferredItemId) && ITEM_CATALOG[preferredItemId]) {
       return { bonus: 2, item: ITEM_CATALOG[preferredItemId] };
     }
+    let totalBonus = 0;
+    let firstItem = null;
     for (const entry of s.inventory) {
       const def = ITEM_CATALOG[entry.id];
       if (def && def.passiveStats && def.passiveStats[statId]) {
-        return { bonus: def.passiveStats[statId], item: def };
+        totalBonus += def.passiveStats[statId];
+        if (!firstItem) firstItem = def;
       }
     }
-    return { bonus: 0, item: null };
+    return { bonus: totalBonus, item: firstItem };
   }
 
   // ==========================================================================
@@ -708,7 +711,7 @@
     let successes = 0;
     for (let d1 = 1; d1 <= 6; d1++) {
       for (let d2 = 1; d2 <= 6; d2++) {
-        if ((d1 === 6 && d2 === 6) || (d1 + d2 + totalBonus >= dc)) {
+        if ((d1 === 6 && d2 === 6) || (!(d1 === 1 && d2 === 1) && d1 + d2 + totalBonus >= dc)) {
           successes += 1;
         }
       }
@@ -798,12 +801,12 @@
     if (window.ArcadeAudio) window.ArcadeAudio.dice();
 
     let settled = false;
-    let rollInterval = null;
+    cancelDiceRoll();
 
     const finalizeRoll = () => {
       if (settled) return;
       settled = true;
-      if (rollInterval) clearInterval(rollInterval);
+      if (activeRollInterval) { clearInterval(activeRollInterval); activeRollInterval = null; }
       if (die1El) { die1El.textContent = String(d1); die1El.classList.remove('tumbling'); }
       if (die2El) { die2El.textContent = String(d2); die2El.classList.remove('tumbling'); }
       if (mathEl) {
@@ -867,13 +870,24 @@
       if (die1El) die1El.classList.add('tumbling');
       if (die2El) die2El.classList.add('tumbling');
       let ticks = 0;
-      rollInterval = setInterval(() => {
+      activeRollInterval = setInterval(() => {
         ticks += 1;
         if (die1El) die1El.textContent = String((Math.floor(Math.random() * 6) + 1));
         if (die2El) die2El.textContent = String((Math.floor(Math.random() * 6) + 1));
         if (ticks >= 10) finalizeRoll();
       }, 60);
     }
+  }
+
+  let activeRollInterval = null;
+  function cancelDiceRoll() {
+    if (activeRollInterval) {
+      clearInterval(activeRollInterval);
+      activeRollInterval = null;
+    }
+    diceResolvePending = null;
+    const diceOv = document.getElementById('cyoa-dice-overlay');
+    if (diceOv) diceOv.classList.add('hidden');
   }
 
   // ==========================================================================
@@ -918,7 +932,7 @@
 
     bar.classList.remove('hidden', 'paused', 'urgent');
     fill.style.width = '100%';
-    label.textContent = `⏱ ${timedState.prompt} — ${timedState.lastWholeSec}s`;
+    label.textContent = `${timedState.prompt} — ${timedState.lastWholeSec}s`;
 
     const tick = (now) => {
       if (!timedState) return;
@@ -941,7 +955,7 @@
 
       if (wholeSec !== timedState.lastWholeSec) {
         timedState.lastWholeSec = wholeSec;
-        label.textContent = `⏱ ${timedState.prompt} — ${wholeSec}s`;
+        label.textContent = `${timedState.prompt} — ${wholeSec}s`;
         if (wholeSec <= 4 && wholeSec > 0) {
           bar.classList.add('urgent');
           if (window.ArcadeAudio) window.ArcadeAudio.tick();
@@ -951,7 +965,7 @@
       if (timedState.remainingMs <= 0) {
         const cb = timedState.onTimeout;
         cancelTimedChoice();
-        pushConsequence('⏱ Time ran out — you hesitated in the moment!', 'warning');
+        pushConsequence('Time ran out — you hesitated in the moment.', 'warning');
         if (typeof cb === 'function') cb();
         return;
       }
@@ -1014,10 +1028,14 @@
     }
     stopAutoAndSkip();
     cancelTimedChoice();
+    cancelDiceRoll();
     const prev = undoStack.pop();
     if (!prev || !prev.state || typeof boundSetState !== 'function') return false;
 
     const restored = cloneStateSafe(prev.state);
+    if (window.WardrobeSystem && window.WardrobeSystem.setSelectedChar) {
+      window.WardrobeSystem.setSelectedChar(restored.povId || 'lea');
+    }
     boundSetState(restored);
     discovery.stats.rewinds += 1;
     saveDiscovery();
@@ -1229,11 +1247,9 @@
     discovery.stats.choicesMade += 1;
     saveDiscovery();
 
-    // Telltale-style "Character will remember that" detection
+    // Quiet memory & consequence notes
     if (choice.rememberBy) {
-      pushConsequence(`👁️ ${choice.rememberBy} will remember that.`, 'memory', choice.rememberNote || '');
-    } else if (choice.major) {
-      pushConsequence('✦ Major Crossroads Locked In', 'major', choice.label.slice(0, 52));
+      pushConsequence(`${choice.rememberBy} will remember that.`, 'memory', choice.rememberNote || '');
     }
 
     // Check relationship shifts
@@ -1244,8 +1260,8 @@
         if (!choice.rememberBy) {
           pushConsequence(
             delta > 0
-              ? `👁️ ${shortN} will remember your warmth.`
-              : `👁️ ${shortN} won’t forget that coldness.`,
+              ? `${shortN} appreciated that.`
+              : `${shortN} noticed that.`,
             delta > 0 ? 'memory' : 'warning'
           );
         }
@@ -1256,17 +1272,18 @@
     // Show vitals change only when it's a big shift (6+ points) so minor choices stay calm
     if ((choice.health && Math.abs(choice.health) >= 6) || (choice.confidence && Math.abs(choice.confidence) >= 6)) {
       const parts = [];
-      if (choice.health) parts.push(`♥ Health ${choice.health > 0 ? '+' : ''}${choice.health}`);
-      if (choice.confidence) parts.push(`★ Confidence ${choice.confidence > 0 ? '+' : ''}${choice.confidence}`);
-      pushConsequence(parts.join(' • '), (choice.health < 0 || choice.confidence < 0) ? 'warning' : 'success');
+      if (choice.health) parts.push(`Health ${choice.health > 0 ? '+' : ''}${choice.health}`);
+      if (choice.confidence) parts.push(`Confidence ${choice.confidence > 0 ? '+' : ''}${choice.confidence}`);
+      pushConsequence(parts.join(' · '), (choice.health < 0 || choice.confidence < 0) ? 'warning' : 'success');
     }
 
     // Item grant / consumption attached to choice
     if (choice.grantItem) addItem(choice.grantItem, 1);
     if (choice.consumeItem) {
       const def = ITEM_CATALOG[choice.consumeItem];
-      consumeItem(choice.consumeItem, 1);
-      if (def) pushConsequence(`🎒 Used ${def.shortName}`, 'item');
+      if (consumeItem(choice.consumeItem, 1) && def) {
+        pushConsequence(`Used ${def.shortName}`, 'item');
+      }
     }
     if (choice.unlockEnding) unlockEnding(choice.unlockEnding);
   }
@@ -1342,7 +1359,7 @@
       if (recruitedIezen) unlockEnding('end_ch7_master_operation');
       else unlockEnding('end_ch7_lone_detective');
     }
-    if (node.pov && node.pov !== 'lea' && /finale|end/i.test(nodeId)) {
+    if (node.pov && node.pov !== 'lea' && /finale|end|climax|shadow_oath|_ch6_team/i.test(nodeId)) {
       unlockEnding('end_pov_another_eyes');
     }
 
@@ -1553,6 +1570,7 @@
     }
     stopAutoAndSkip();
     cancelTimedChoice();
+    cancelDiceRoll();
     if (window.ScriptLoader) {
       const tasks = [window.ScriptLoader.ensureForNode(entry.nodeId)];
       if (entry.povId && entry.povId !== 'lea') tasks.push(window.ScriptLoader.ensurePov(entry.povId));
@@ -1561,9 +1579,29 @@
     const restored = cloneStateSafe(entry.state);
     if (!restored) return false;
 
-    pushUndoSnapshot('Before loading bookmark');
-    if (window.WardrobeSystem && window.WardrobeSystem.setSelectedChar && entry.povId) {
-      window.WardrobeSystem.setSelectedChar(entry.povId);
+    // Validate restored node exists (e.g. bookmark saved on a temp scene or deleted custom char!)
+    const story = window.STORY_CH1 || {};
+    if (!restored.nodeId || !story[restored.nodeId]) {
+      const povStart = window.POV_START_NODES && window.POV_START_NODES[entry.povId || restored.povId];
+      const safeFallback =
+        (restored.dateReturnNodeId && story[restored.dateReturnNodeId] && restored.dateReturnNodeId) ||
+        (restored.lastStoryNodeId && story[restored.lastStoryNodeId] && restored.lastStoryNodeId) ||
+        (povStart && story[povStart] && povStart) ||
+        'start';
+      restored.nodeId = safeFallback;
+      restored.lineIdx = 0;
+    }
+
+    const titleOvCheck = document.getElementById('title-overlay');
+    if (!titleOvCheck || titleOvCheck.classList.contains('hidden')) {
+      pushUndoSnapshot('Before loading bookmark');
+    }
+    const targetPov = (story[restored.nodeId] && story[restored.nodeId].pov) || entry.povId || 'lea';
+    if (window.WardrobeSystem && window.WardrobeSystem.setSelectedChar) {
+      window.WardrobeSystem.setSelectedChar(targetPov);
+    }
+    if (entry.wardrobe && window.WardrobeSystem && window.WardrobeSystem.applyOutfitPreset) {
+      window.WardrobeSystem.applyOutfitPreset(entry.wardrobe);
     }
     boundSetState(restored);
     if (typeof boundSaveState === 'function') boundSaveState(true);
@@ -1606,7 +1644,7 @@
     if (!btn) return;
     const count = (bookmarks.quick ? 1 : 0) + bookmarks.slots.filter(Boolean).length;
     if (count > 0) {
-      btn.textContent = `🔖 BOOKMARKS (${count})`;
+      btn.textContent = `Bookmarks (${count})`;
       btn.classList.remove('hidden');
     } else {
       btn.classList.add('hidden');
@@ -1734,6 +1772,10 @@
           return;
         }
         pushUndoSnapshot('Before Flowchart jump');
+        const targetNode = window.STORY_CH1[targetId];
+        if (window.WardrobeSystem && window.WardrobeSystem.setSelectedChar && targetNode) {
+          window.WardrobeSystem.setSelectedChar(targetNode.pov || 'lea');
+        }
         const modal = document.getElementById('cyoa-journal-modal');
         if (modal && modal.open) modal.close();
         const titleOv = document.getElementById('title-overlay');
@@ -2320,6 +2362,7 @@
   function resetAllProgress() {
     stopAutoAndSkip();
     cancelTimedChoice();
+    cancelDiceRoll();
     clearUndoStack();
     bookmarks = { quick: null, slots: Array(BOOKMARK_SLOT_COUNT).fill(null) };
     discovery = defaultDiscovery();

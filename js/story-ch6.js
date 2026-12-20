@@ -113,7 +113,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'colper', x: 78, y: 2, scale: 0.94, pose: 'stand', z: 7 },
     ],
     speaker: 'lezel',
-    timed: { seconds: 10, prompt: 'LEZEL IS PANICKING — ANSWER QUICKLY!', defaultChoiceIdx: 1 },
+    timed: { seconds: 10, prompt: 'Lezel overheard — answer quickly', defaultChoiceIdx: 1 },
     lines: [
       {
         speaker: null,
@@ -352,7 +352,7 @@ Object.assign(window.STORY_CH1, {
       },
       {
         speaker: 'weliem',
-        text: '“Hey,” says Weliem, clearing his throat with a wry smirk, “Not to interrupt the Birkzea moment… we’ve got a mystery to crack.”',
+        text: '“Hey.” Weliem clears his throat with a wry smirk. “Not to interrupt the Birkzea moment… we’ve got a mystery to crack.”',
       },
     ],
     next: 'ch6_strategy_talk',
@@ -390,6 +390,7 @@ Object.assign(window.STORY_CH1, {
 
   ch6_strategy_talk: {
     chapter: 6,
+    timed: { seconds: 12, prompt: 'Decide who you can trust with Jezzy’s secret', defaultChoiceIdx: 1 },
     bg: 'assets/bg_purple_woods.png',
     locationLabel: 'QUIET WOODS CLEARING — THE PLAN',
     fx: 'sunlight',
@@ -529,7 +530,7 @@ Object.assign(window.STORY_CH1, {
       },
       {
         speaker: 'ylera',
-        text: '“We’ll ask our parents tonight,” says Ylera, tapping notes into her Crystal Bird so she won’t forget a single detail. Then she gasps: “Ooh—I’ll be late! I’m hanging out with Iezen.” She grins wickedly at Torrence.',
+        text: '“We’ll ask our parents tonight.” Ylera taps notes into her Crystal Bird so she won’t forget a single detail, then gasps. “Ooh—I’ll be late! I’m hanging out with Iezen.” She grins wickedly at Torrence.',
       },
       {
         speaker: 'lea',
@@ -587,7 +588,7 @@ Object.assign(window.STORY_CH1, {
       {
         speaker: 'torrence',
         showIf: { dating: 'torrence' },
-        text: '“I know we’re already dating, Lea,” he adds softly, taking a step closer, “I just want to be sure your heart’s still with me.”',
+        text: '“I know we’re already dating, Lea.” He takes a step closer. “I just want to be sure your heart’s still with me.”',
       },
       {
         speaker: 'torrence',
@@ -687,7 +688,7 @@ Object.assign(window.STORY_CH1, {
       {
         speaker: 'torrence',
         showIf: { notDating: 'birkz', char: 'torrence', boyRel: ['crush', 'big_crush'] },
-        text: '“Ouch… okay, that stings a little,” Torrence admits, forcing a brave grin. “But Birkz is a good guy. And I’m still on your team—for Jezzy, always.”',
+        text: '“Ouch… okay, that stings a little.” Torrence forces a brave grin. “But Birkz is a good guy. And I’m still on your team—for Jezzy, always.”',
       },
       {
         speaker: 'torrence',
@@ -754,7 +755,7 @@ Object.assign(window.STORY_CH1, {
       {
         speaker: 'torrence',
         showIf: { notDating: 'weliem', char: 'torrence', boyRel: ['crush', 'big_crush'] },
-        text: '“Weliem Hungha?!” Torrence sputters, half-jealous and half-amazed. “The guy who literally runs away from every girl at Linnet?! Okay, Lea… if anyone could thaw him out, it’s you.”',
+        text: '“Weliem Hungha?” Torrence stares, half jealous and half surprised. “The guy who avoids half the school? Alright, Lea—if anyone can get through to him, it’s probably you.”',
       },
       {
         speaker: 'torrence',
@@ -821,7 +822,7 @@ Object.assign(window.STORY_CH1, {
       {
         speaker: 'torrence',
         showIf: { char: 'torrence', boyRel: ['acquaintance', 'friend', 'close_friend'] },
-        text: '“Totally fair,” Torrence smiles. “You literally just found out you have powers, a 1000 score, and a missing brother—no rush!”',
+        text: '“Fair enough,” Torrence says with a smile. “You just found out you have powers, a 1000 score, and a missing brother. No rush.”',
       },
     ],
     next: 'ch6_finale',
@@ -883,7 +884,7 @@ Object.assign(window.STORY_CH1, {
       },
     ],
     choices: [
-      { label: '▶ Continue to Chapter 7: Tidal Secrets & New Crushes', major: true, next: 'ch7_start' },
+      { label: 'Continue to Chapter 7: Jezzy Comes Home', major: true, next: 'ch7_start' },
       { label: '♥ Open Relationships', action: 'open_love' },
       { label: '★ Open Crystal Bird', action: 'open_bird' },
       { label: '↻ Replay Chapter 6', action: 'start_ch6' },

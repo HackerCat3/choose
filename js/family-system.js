@@ -69,12 +69,16 @@
     if (datingId && window.CHARACTERS[datingId]) {
       return { id: datingId, name: window.CHARACTERS[datingId].name.split(' ')[0], isDating: true };
     }
-    const povChar = window.CHARACTERS && window.CHARACTERS[povId];
-    const isBoy = ['torrence', 'birkz', 'weliem', 'kaelen', 'dorian'].includes(povId) || (povChar && povChar.gender === 'boy');
-    const pool = (isBoy ? ['lea', 'ylera', 'iezen'] : ['torrence', 'birkz', 'weliem', 'kaelen', 'dorian'])
-      .filter((id) => id !== povId && !((povId === 'torrence' && id === 'ylera') || (povId === 'ylera' && id === 'torrence')) && window.CHARACTERS[id]);
-    const pick = pool[0] || (isBoy ? 'lea' : 'torrence');
-    return { id: pick, name: (window.CHARACTERS[pick] && window.CHARACTERS[pick].name.split(' ')[0]) || 'Torrence', isDating: false };
+    const eligible = (window.NatureGame && window.NatureGame.getEligibleCrushIds)
+      ? window.NatureGame.getEligibleCrushIds(povId)
+      : (() => {
+          const povChar = window.CHARACTERS && window.CHARACTERS[povId];
+          const isBoy = ['torrence', 'birkz', 'weliem', 'kaelen', 'dorian'].includes(povId) || (povChar && povChar.gender === 'boy');
+          return (isBoy ? ['lea', 'ylera', 'iezen'] : ['torrence', 'birkz', 'weliem', 'kaelen', 'dorian'])
+            .filter((id) => id !== povId && !((povId === 'torrence' && id === 'ylera') || (povId === 'ylera' && id === 'torrence')) && window.CHARACTERS[id]);
+        })();
+    const pick = eligible[0] || (povId === 'ylera' ? 'birkz' : (povId === 'torrence' ? 'lea' : 'birkz'));
+    return { id: pick, name: (window.CHARACTERS[pick] && window.CHARACTERS[pick].name.split(' ')[0]) || 'Birkz', isDating: false };
   }
 
   function getPartnerPronoun(partnerId) {

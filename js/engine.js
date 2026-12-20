@@ -11,43 +11,22 @@
     CUSTOM_CHARS_KEY,
     BIRD_CALLS_KEY,
     DANCE_THEME_KEY,
+    'nature_crush_pref',
   ];
   const CRT_KEY = 'nature_crt_v1';
   const SFX_KEY = 'nature_sfx_v1';
   const ROMANCE_LEVEL_KEY = 'nature_romance_level_v1';
   const ROMANCE_LEVEL_LABELS = {
-    0: '0/10 • Pure Friendship',
-    1: '1/10 • Tiny Sparks',
-    2: '2/10 • Soft Hints',
-    3: '3/10 • Sweet Crushes',
-    4: '4/10 • Gentle Dates',
-    5: '5/10 • Classic Romance',
-    6: '6/10 • Warm & Romantic',
-    7: '7/10 • Dramatic Sparks',
-    8: '8/10 • High Drama ♥',
-    9: '9/10 • Intense Romance',
-    10: '10/10 • Full Crush Chaos ♥',
+    0: 'Off · Friends Only',
+    2: 'On · Subtle Crushes',
   };
   const ROMANCE_LEVEL_DESCS = {
-    0: 'Friends only — zero crushes, dates, or kisses. 100% mystery, powers & adventure.',
-    1: 'Subtle blushing & shy glances only. No dates, no kisses, and no love drama.',
-    2: 'Light crushes & sweet moments only. No kissing, locker drama, or spontaneous ambushes.',
-    3: 'Sweet crushes, hand-holding & dance invites. Still no kissing or intense flirting.',
-    4: 'Sweet hangout dates unlock! Gentle crushes only — no kissing scenes or dark-locker drama.',
-    5: 'Official dating, sweet dates & earned gentle kisses. Keeps drama warm and grounded.',
-    6: 'Heartfelt confessions, dates & meaningful kisses unlock. No wild locker snogging.',
-    7: 'Dramatic crushes, rival sparks, hallway flirting & daring moments unlock.',
-    8: 'High drama! Bold kisses, jealous rivals, walk-in scenes & dramatic confessions.',
-    9: 'Intense romance! Secret locker/closet kisses, spontaneous scenes & love triangles.',
-    10: 'Max crush chaos ♥ Secret snogging, spontaneous kisses & full crush story beats!',
+    0: 'Friends only — no crushes or romantic hints.',
+    2: 'Subtle hints and light crushes only. No kissing or asking-out drama.',
   };
 
   function getRomanceTierName(lvl) {
-    if (lvl <= 0) return 'friends';
-    if (lvl <= 3) return 'sweet';
-    if (lvl <= 6) return 'classic';
-    if (lvl <= 8) return 'dramatic';
-    return 'max';
+    return lvl > 0 ? 'sweet' : 'friends';
   }
 
   function loadSavedRomanceLevel() {
@@ -55,30 +34,23 @@
       const raw = localStorage.getItem(ROMANCE_LEVEL_KEY);
       if (raw !== null && raw !== '') {
         const v = Number(raw);
-        if (!Number.isNaN(v) && v >= 0 && v <= 10) return Math.round(v);
+        if (!Number.isNaN(v)) return v <= 0 ? 0 : 2;
       }
     } catch (_) {}
-    return 6;
+    return 2;
   }
 
   let selectedRomanceLevel = loadSavedRomanceLevel();
 
   function getRomanceLevel() {
     if (typeof state !== 'undefined' && state && typeof state.romanceLevel === 'number') {
-      return Math.max(0, Math.min(10, Math.round(state.romanceLevel)));
+      return state.romanceLevel <= 0 ? 0 : 2;
     }
-    return selectedRomanceLevel;
+    return selectedRomanceLevel <= 0 ? 0 : 2;
   }
 
   function getRomanceGainMultiplier() {
-    const lvl = getRomanceLevel();
-    if (lvl === 0) return 0;
-    if (lvl <= 2) return 0.5;
-    if (lvl <= 4) return 0.75;
-    if (lvl <= 6) return 1.0;
-    if (lvl <= 8) return 1.3;
-    if (lvl === 9) return 1.55;
-    return 1.85;
+    return getRomanceLevel() > 0 ? 0.75 : 0;
   }
 
   const els = {
@@ -360,16 +332,57 @@
   function resolveStageVisualsForRomance(node) {
     if (!node) return { bg: null, stage: [], wasSwapped: false };
     const gate = node.bg ? ROMANTIC_BG_GATES[node.bg] : null;
+    let effectiveBg = node.bg;
+    let effectiveStage = node.stage;
+    let wasSwapped = false;
+
     if (gate && getRomanceLevel() < gate.minRomance) {
-      const stage = (!node.stage || (Array.isArray(node.stage) && node.stage.length === 0))
-        ? [
+      effectiveBg = gate.bg;
+      wasSwapped = true;
+      if (!effectiveStage || (Array.isArray(effectiveStage) && effectiveStage.length === 0)) {
+        effectiveStage = [
           { id: gate.actors[0], x: 34, y: 2, scale: 0.94, pose: 'stand', z: 8 },
           { id: gate.actors[1], x: 68, y: 2, scale: 0.94, pose: 'stand', z: 7 },
-        ]
-        : node.stage;
-      return { bg: gate.bg, stage, wasSwapped: true };
+        ];
+      }
     }
-    return { bg: node.bg, stage: node.stage, wasSwapped: false };
+
+    // Never leave a plain bg_*.png background completely empty with zero characters
+    const isEmptyStage = !effectiveStage || (Array.isArray(effectiveStage) && effectiveStage.length === 0);
+    const isPlainBg = Boolean(effectiveBg && !/scene_/i.test(effectiveBg));
+    if (isEmptyStage && isPlainBg) {
+      const povId = (node && node.pov) || getActivePovId() || 'lea';
+      const ids = [];
+      if (window.CHARACTERS && window.CHARACTERS[povId]) ids.push(povId);
+      const addIfChar = (cid) => {
+        if (cid && cid !== povId && !ids.includes(cid) && window.CHARACTERS && window.CHARACTERS[cid]) {
+          ids.push(cid);
+        }
+      };
+      addIfChar(node.speaker);
+      if (Array.isArray(node.lines)) {
+        for (const ln of node.lines) {
+          if (ln && ln.speaker) addIfChar(ln.speaker);
+          if (ids.length >= 3) break;
+        }
+      }
+      if (ids.length === 1) {
+        effectiveStage = [{ id: ids[0], x: 50, y: 4, scale: 0.96, pose: 'stand', z: 8 }];
+      } else if (ids.length === 2) {
+        effectiveStage = [
+          { id: ids[0], x: 34, y: 4, scale: 0.95, pose: 'stand', z: 8 },
+          { id: ids[1], x: 68, y: 4, scale: 0.95, pose: 'stand', z: 7 },
+        ];
+      } else if (ids.length >= 3) {
+        effectiveStage = [
+          { id: ids[0], x: 24, y: 4, scale: 0.94, pose: 'stand', z: 8 },
+          { id: ids[1], x: 52, y: 4, scale: 0.94, pose: 'stand', z: 7 },
+          { id: ids[2], x: 78, y: 4, scale: 0.94, pose: 'stand', z: 6 },
+        ];
+      }
+    }
+
+    return { bg: effectiveBg, stage: effectiveStage, wasSwapped };
   }
 
   function loadSavedState() {
@@ -456,25 +469,25 @@
     const summary = getSavedProgressSummary();
     if (els.btnContinue) {
       if (summary) {
-        const achText = summary.achCount > 0 ? ` • ★${summary.achCount}` : '';
-        els.btnContinue.textContent = `↻ CONTINUE SAVED GAME (${summary.charName} • Ch ${summary.chapter}${achText})`;
+        const achText = summary.achCount > 0 ? ` · ${summary.achCount} ★` : '';
+        els.btnContinue.textContent = `Continue — ${summary.charName}, Ch. ${summary.chapter}${achText}`;
         els.btnContinue.classList.remove('hidden');
       } else {
-        els.btnContinue.textContent = '↻ CONTINUE SAVED GAME';
+        els.btnContinue.textContent = 'Continue Saved Game';
         els.btnContinue.classList.add('hidden');
       }
     }
     if (els.startSaveStatus) {
       els.startSaveStatus.classList.toggle('is-reset-done', Boolean(resetJustHappened));
       if (resetJustHappened) {
-        els.startSaveStatus.textContent = '✓ All progress has been reset and cleared from local storage.';
+        els.startSaveStatus.textContent = 'Save cleared — ready for a fresh start.';
       } else if (summary) {
-        const achText = summary.achCount > 0 ? ` • ${summary.achCount} achievements` : '';
-        els.startSaveStatus.textContent = `💾 Saved locally: ${summary.charName} • Ch ${summary.chapter}${achText}`;
+        const achText = summary.achCount > 0 ? ` · ${summary.achCount} achievements` : '';
+        els.startSaveStatus.textContent = `Saved: ${summary.charName}, Ch. ${summary.chapter}${achText}`;
       } else if (hasAnyStoredProgress()) {
-        els.startSaveStatus.textContent = '💾 Customizations saved in local storage';
+        els.startSaveStatus.textContent = 'Customizations saved locally';
       } else {
-        els.startSaveStatus.textContent = '💾 Progress auto-saves to local storage';
+        els.startSaveStatus.textContent = 'Auto-saves locally';
       }
     }
   }
@@ -723,6 +736,10 @@
       }
     }
 
+    if (window.StoryAdaptivity && window.StoryAdaptivity.adaptStageActors) {
+      actors = window.StoryAdaptivity.adaptStageActors(actors, state);
+    }
+
     const selectedPlayable = window.WardrobeSystem ? window.WardrobeSystem.getSelectedChar() : 'lea';
     const activeOutfit = window.WardrobeSystem ? window.WardrobeSystem.getOutfit() : null;
     const outfitSig = activeOutfit
@@ -920,7 +937,8 @@
       els.dialogueMoodPill.style.borderColor = moodInfo.hex;
       els.dialogueMoodPill.classList.remove('hidden');
     }
-    renderStageCharacters(node.stage, speakerId);
+    const resolvedVis = resolveStageVisualsForRomance(node);
+    renderStageCharacters(resolvedVis.stage, speakerId);
     updateRomanceCueBanner(node, speakerId);
     renderRomanceQuickBar(node);
   }
@@ -1201,10 +1219,35 @@
     const romLvl = getRomanceLevel();
     if (typeof cond.minRomance === 'number' && romLvl < cond.minRomance) return false;
     if (typeof cond.maxRomance === 'number' && romLvl > cond.maxRomance) return false;
-    if (!cond.flag) return true;
-    const val = state.flags ? state.flags[cond.flag] : undefined;
-    if ('not' in cond) return val !== cond.not;
-    return val === cond.value;
+    const flags = state.flags || {};
+    if (cond.flag) {
+      const val = flags[cond.flag];
+      if ('not' in cond) {
+        if (val === cond.not) return false;
+      } else if ('value' in cond) {
+        if (val !== cond.value) return false;
+      } else if (!val) {
+        return false;
+      }
+    }
+    if (cond.notFlag && flags[cond.notFlag]) return false;
+    if (Array.isArray(cond.allFlags) && !cond.allFlags.every((k) => Boolean(flags[k]))) return false;
+    if (Array.isArray(cond.anyFlag) && !cond.anyFlag.some((k) => Boolean(flags[k]))) return false;
+    if (cond.hasItem && (!window.CYOAMechanics || !window.CYOAMechanics.hasItem(cond.hasItem))) return false;
+    if (cond.missingItem && window.CYOAMechanics && window.CYOAMechanics.hasItem(cond.missingItem)) return false;
+    if (cond.minTrait && typeof cond.minTrait === 'object' && window.PersonalitySystem && window.PersonalitySystem.getPoints) {
+      const pts = window.PersonalitySystem.getPoints(getActivePovId()) || {};
+      for (const [k, minVal] of Object.entries(cond.minTrait)) {
+        if ((Number(pts[k]) || 0) < Number(minVal)) return false;
+      }
+    }
+    if (cond.dating && state.dating !== cond.dating) return false;
+    if (cond.char) {
+      const lScore = getLeaLovePoints(cond.char);
+      if (typeof cond.minLove === 'number' && lScore < cond.minLove) return false;
+      if (typeof cond.maxLove === 'number' && lScore > cond.maxLove) return false;
+    }
+    return true;
   }
 
   function matchesRelHint(hint) {
@@ -1392,18 +1435,18 @@
       btn.className = classes;
       if (isLocked) btn.setAttribute('aria-disabled', 'true');
 
-      // Build at most ONE clean, plain-English CYOA tag per choice so buttons never feel cluttered!
+      // Show at most one quiet, plain-text tag when a choice uses an item, requires a trait, or is locked.
       let tagHtml = '';
       if (choice.statReq && statEval.meta) {
         if (statEval.met) {
-          tagHtml = `<span class="cyoa-choice-tag stat-pass">${statEval.meta.icon} ${statEval.meta.label} Choice</span>`;
+          tagHtml = `<span class="cyoa-choice-tag stat-pass">${statEval.meta.label}</span>`;
         } else {
-          tagHtml = `<span class="cyoa-choice-tag stat-locked">Needs ${statEval.meta.label} ${statEval.required} (you have ${statEval.current})</span>`;
+          tagHtml = `<span class="cyoa-choice-tag stat-locked">Needs ${statEval.meta.label} ${statEval.required} (${statEval.current})</span>`;
         }
       } else if (itemNeeded && cyoa && cyoa.ITEM_CATALOG[itemNeeded]) {
         const itDef = cyoa.ITEM_CATALOG[itemNeeded];
         if (hasRequiredItem) {
-          tagHtml = `<span class="cyoa-choice-tag item-ready">🎒 Use ${itDef.shortName}</span>`;
+          tagHtml = `<span class="cyoa-choice-tag item-ready">Use ${itDef.shortName}</span>`;
         } else {
           tagHtml = `<span class="cyoa-choice-tag stat-locked">Needs ${itDef.shortName}</span>`;
         }
@@ -1411,26 +1454,22 @@
         const odds = cyoa.computeSkillCheckOdds(choice.skillCheck);
         if (odds.mode === 'stat') {
           const okCls = odds.passesDeterministic ? 'roll-high' : 'roll-low';
-          tagHtml = `<span class="cyoa-choice-tag ${okCls}">${odds.meta.icon} ${odds.passesDeterministic ? `${odds.meta.label} Ready` : `Low ${odds.meta.label}`}</span>`;
+          tagHtml = `<span class="cyoa-choice-tag ${okCls}">${odds.meta.label}</span>`;
         } else {
-          const riskLabel = odds.tier === 'high' ? 'Likely' : odds.tier === 'mid' ? 'Risky' : 'Bold Gamble';
-          const boostNote = odds.relicItem ? ` • Boosted by ${odds.relicItem.shortName}` : '';
+          const riskLabel = odds.tier === 'high' ? 'Likely' : odds.tier === 'mid' ? 'Risky' : 'Long shot';
+          const boostNote = odds.relicItem ? ` · Boosted by ${odds.relicItem.shortName}` : '';
           btn.title = `Uses ${odds.meta.label} (${odds.statVal}/10)${boostNote}`;
-          tagHtml = `<span class="cyoa-choice-tag roll-${odds.tier}">🍀 ${riskLabel} (${odds.pct}%)</span>`;
+          tagHtml = `<span class="cyoa-choice-tag roll-${odds.tier}">${riskLabel} (${odds.pct}%)</span>`;
         }
-      } else if (choice.major) {
-        tagHtml = '<span class="major-tag">★ BIG CHOICE</span>';
-      } else if (typeof choice.minRomance === 'number' && choice.minRomance >= 7) {
-        tagHtml = '<span class="major-tag">♥ ROMANCE</span>';
       }
 
       // Subtle replay hint if the player already picked this choice in a past run
       const seenHtml = (cyoa && !isLocked && cyoa.isChoicePreviouslySeen(state.nodeId, choice.label))
-        ? ' <span class="choice-seen-tag" title="You already tried this choice before">✓ tried</span>'
+        ? ' <span class="choice-seen-tag" title="You already tried this choice">seen</span>'
         : '';
 
       const tagPrefix = tagHtml ? `${tagHtml} ` : '';
-      btn.innerHTML = `<span class="choice-key">${isLocked ? '🔒' : (idx + 1)}</span>${tagPrefix}${choice.label}${seenHtml}`;
+      btn.innerHTML = `<span class="choice-key">${isLocked ? '×' : (idx + 1)}</span>${tagPrefix}${choice.label}${seenHtml}`;
       btn.addEventListener('click', () => {
         if (isLocked) {
           window.ArcadeAudio.click();
@@ -1438,9 +1477,9 @@
           requestAnimationFrame(() => btn.classList.add('choice-lock-shake'));
           if (cyoa) {
             const msg = !statEval.met
-              ? `Needs ${statEval.meta.label} ${statEval.required} to unlock (you currently have ${statEval.current})`
-              : `Find ${cyoa.ITEM_CATALOG[itemNeeded] ? cyoa.ITEM_CATALOG[itemNeeded].shortName : 'this item'} first to unlock`;
-            cyoa.pushConsequence(`🔒 ${msg}`, 'warning');
+              ? `Needs ${statEval.meta.label} ${statEval.required} (you have ${statEval.current})`
+              : `Requires ${cyoa.ITEM_CATALOG[itemNeeded] ? cyoa.ITEM_CATALOG[itemNeeded].shortName : 'this item'}`;
+            cyoa.pushConsequence(msg, 'warning');
           }
           return;
         }
@@ -1449,16 +1488,58 @@
       els.choicesList.appendChild(btn);
     });
 
+    // Earned adaptive insight / ally choice (unlocked by earlier choices, items, traits, or relationships)
+    if (curNode && window.StoryAdaptivity && window.StoryAdaptivity.getAdaptiveChoices) {
+      const adaptiveOpts = window.StoryAdaptivity.getAdaptiveChoices(state.nodeId, curNode, state);
+      adaptiveOpts.forEach((opt) => {
+        const aBtn = document.createElement('button');
+        aBtn.type = 'button';
+        aBtn.className = 'choice-btn choice-adaptive';
+        const tagSpan = opt.tag ? `<span class="cyoa-choice-tag">${opt.tag}</span> ` : '';
+        aBtn.innerHTML = `<span class="choice-key">·</span>${tagSpan}${opt.label}`;
+        aBtn.addEventListener('click', () => {
+          window.ArcadeAudio.chime();
+          state.flags = state.flags || {};
+          if (opt.flag) state.flags[opt.flag] = true;
+          if (opt.mood) state.mood = sanitizeMoodForRomance(opt.mood);
+          if (opt.confidence) applyVitalsDelta(0, opt.confidence);
+          if (opt.love || opt.boyLove) {
+            applyRelationshipUpdate({ love: opt.love, boyLove: opt.boyLove });
+          }
+          if (opt.traitDelta && window.PersonalitySystem) {
+            window.PersonalitySystem.adjustPoints(getActivePovId(), opt.traitDelta, opt.label, { dedupKey: `adapt_${opt.id}` });
+          }
+          const cueEl = document.getElementById('story-memory-cue');
+          if (cueEl && opt.note) {
+            cueEl.textContent = opt.note;
+            cueEl.classList.remove('hidden');
+            cueEl.classList.add('insight-active');
+          }
+          updateHud();
+          saveState();
+          aBtn.remove();
+        });
+        els.choicesList.appendChild(aBtn);
+      });
+    }
+
     // Timed Crisis Decision bar when node defines `timed: { seconds, prompt, defaultChoiceIdx }`
     if (cyoa && curNode && curNode.timed && visibleChoices.length > 0) {
       cyoa.startTimedChoice(curNode.timed, () => {
-        // Pick the designated hesitation/fallback choice (must be unlocked and non-roll if possible)
+        // Pick the designated hesitation/fallback choice (must be unlocked, non-roll, and not item-locked)
+        const isChoiceUnlocked = (c) => {
+          if (!c || c.skillCheck) return false;
+          if (c.statReq && !cyoa.evaluateStatReq(c.statReq).met) return false;
+          if (c.requireItem && !cyoa.hasItem(c.requireItem)) return false;
+          if (c.consumeItem && !cyoa.hasItem(c.consumeItem)) return false;
+          return true;
+        };
         const defIdx = typeof curNode.timed.defaultChoiceIdx === 'number'
           ? curNode.timed.defaultChoiceIdx
           : (visibleChoices.length - 1);
         let fallbackChoice = visibleChoices[defIdx];
-        if (!fallbackChoice || fallbackChoice.skillCheck || (fallbackChoice.statReq && !cyoa.evaluateStatReq(fallbackChoice.statReq).met)) {
-          fallbackChoice = visibleChoices.find((c) => !c.skillCheck && (!c.statReq || cyoa.evaluateStatReq(c.statReq).met)) || visibleChoices[0];
+        if (!isChoiceUnlocked(fallbackChoice)) {
+          fallbackChoice = visibleChoices.find(isChoiceUnlocked) || visibleChoices[0];
         }
         if (fallbackChoice) {
           handleChoice({
@@ -1508,7 +1589,7 @@
       drawer.className = 'more-actions-drawer';
       const summary = document.createElement('summary');
       summary.className = 'more-actions-summary';
-      summary.innerHTML = `<span class="more-actions-icon">✦</span> ${labelText} <span class="more-actions-count">(${extraBtns.length})</span>`;
+      summary.textContent = `${labelText} (${extraBtns.length})`;
       const body = document.createElement('div');
       body.className = 'more-actions-body';
       extraBtns.forEach((b) => body.appendChild(b));
@@ -1517,7 +1598,36 @@
       els.choicesList.appendChild(drawer);
     };
 
-    if (curNode && !isMenuOrFinaleNode && romLvl >= 4 && !curNode.noKissChoice) {
+    const checkTargetAcceptsKiss = (pId, tId) => {
+      if (!isCrushTargetAllowed(pId, tId)) return { ok: false, reason: 'not_allowed', otherRel: 'friend', otherPts: 0 };
+      if (getPovDatingTargetId(pId) === tId) return { ok: true, isDating: true, otherPts: 80 };
+      let otherRel = 'acquaintance';
+      let otherPts = 0;
+      if (pId === 'lea') {
+        otherRel = getBoyRelType(tId);
+        otherPts = getBoyLovePoints(tId);
+      } else {
+        const pC = window.CHARACTERS[pId];
+        const tC = window.CHARACTERS[tId];
+        if (pC && tC) {
+          const pair = getPairRelationship(
+            { id: pId, name: pC.name, shortName: pC.name.split(' ')[0] },
+            { id: tId, name: tC.name, shortName: tC.name.split(' ')[0] }
+          );
+          otherRel = pair.bToA.rel;
+          otherPts = pair.bToA.score;
+        }
+      }
+      if (otherRel === 'enemy' || otherRel === 'wary' || otherPts < 15) {
+        return { ok: false, reason: 'hostile', otherRel, otherPts };
+      }
+      if (otherRel === 'crush' || otherRel === 'big_crush' || otherRel === 'dating' || otherPts >= 32) {
+        return { ok: true, isDating: otherRel === 'dating', otherRel, otherPts };
+      }
+      return { ok: false, reason: 'not_interested', otherRel, otherPts };
+    };
+
+    if (curNode && !isMenuOrFinaleNode && romLvl > 0 && !curNode.noKissChoice) {
       const targets = getStageRomanticTargets(curNode);
       const canShowFeaturedBonus = visibleChoices.length <= 3;
       if (targets.length === 1) {
@@ -1535,33 +1645,6 @@
             .map((s) => s && s.id)
             .filter((id) => id && id !== povId && id !== targetId && window.CHARACTERS[id])
             .map((id) => ({ id, name: window.CHARACTERS[id].name.split(' ')[0] }));
-          const checkTargetAcceptsKiss = (pId, tId) => {
-            if (getPovDatingTargetId(pId) === tId) return { ok: true, isDating: true, otherPts: 80 };
-            let otherRel = 'acquaintance';
-            let otherPts = 0;
-            if (pId === 'lea') {
-              otherRel = getBoyRelType(tId);
-              otherPts = getBoyLovePoints(tId);
-            } else {
-              const pC = window.CHARACTERS[pId];
-              const tC = window.CHARACTERS[tId];
-              if (pC && tC) {
-                const pair = getPairRelationship(
-                  { id: pId, name: pC.name, shortName: pC.name.split(' ')[0] },
-                  { id: tId, name: tC.name, shortName: tC.name.split(' ')[0] }
-                );
-                otherRel = pair.bToA.rel;
-                otherPts = pair.bToA.score;
-              }
-            }
-            if (otherRel === 'enemy' || otherRel === 'wary' || otherPts < 15) {
-              return { ok: false, reason: 'hostile', otherRel, otherPts };
-            }
-            if (otherRel === 'crush' || otherRel === 'big_crush' || otherRel === 'dating' || otherPts >= 32) {
-              return { ok: true, isDating: otherRel === 'dating', otherRel, otherPts };
-            }
-            return { ok: false, reason: 'not_interested', otherRel, otherPts };
-          };
           const executeDaringKiss = (opt, btnEl) => {
             const povCharNow = window.CHARACTERS[povId];
             const callerName = povCharNow ? povCharNow.name.split(' ')[0] : 'Lea';
@@ -1581,11 +1664,11 @@
               updateHud();
               saveState();
               const witnessComment = (opt.witnesses && opt.witnesses[0])
-                ? ` — ${opt.witnesses[0].name} winces awkwardly: Oof… that was rough.`
+                ? ` ${opt.witnesses[0].name} looks away awkwardly.`
                 : '';
               els.dialogueText.textContent = check.reason === 'hostile'
-                ? `${opt.targetName} pulls back immediately, eyes wide with shock: Whoa—STOP!! What are you doing, ${callerName}?! Don’t just kiss me out of nowhere! (${pen} feelings)${witnessComment}`
-                : `${opt.targetName} freezes and gently steps back, totally caught off guard: Uh… ${callerName}, wait! I don’t feel that way about you yet—we’re just friends right now! (${pen} feelings)${witnessComment}`;
+                ? `${opt.targetName} pulls back immediately. “Wait—stop, ${callerName}. What are you doing?”${witnessComment}`
+                : `${opt.targetName} steps back, caught off guard. “Wait, ${callerName}—I don't feel that way right now. We're just friends.”${witnessComment}`;
               updateRomanceCueBanner(curNode, opt.targetId);
               if (btnEl) btnEl.remove();
               return;
@@ -1695,29 +1778,29 @@
             kissBtn = document.createElement('button');
             kissBtn.type = 'button';
             kissBtn.className = 'choice-btn';
-            kissBtn.innerHTML = `<span class="choice-key">♥</span><span class="major-tag">♥ MOMENT</span> ${kissLabel}`;
+            kissBtn.innerHTML = `<span class="choice-key">·</span>${kissLabel}`;
             kissBtn.addEventListener('click', () => {
               handleContextualKiss(curNode, targetId, kissKind);
               kissBtn.remove();
             });
           }
 
-          // 3) Single character-specific romantic choice (never 2!)
-          if (romLvl >= 4 && rc) {
+          // 3) Single subtle, character-specific moment (no kissing or heavy asking out)
+          if (romLvl > 0 && rc) {
             const pickedChoices = rc.getSceneRomanticChoices({
               node: curNode,
               targetId,
               tName,
-              isDatingNow,
-              romLvl: Math.min(romLvl, 8),
+              isDatingNow: false,
+              romLvl,
               seenMap: state.seenChoiceKeys,
-            }).filter((opt) => romLvl >= 8 || (!isDarkOrSnogChoice(opt) && (romLvl >= 5 || !isKissLevelChoice(opt))));
+            }).filter((opt) => !isDarkOrSnogChoice(opt) && !isKissLevelChoice(opt) && !isDatingOrConfessChoice(opt));
             if (pickedChoices.length > 0) {
               const opt = pickedChoices[0];
               romChoiceBtn = document.createElement('button');
               romChoiceBtn.type = 'button';
               romChoiceBtn.className = 'choice-btn';
-              romChoiceBtn.innerHTML = `<span class="choice-key">♥</span><span class="major-tag">${opt.tag}</span> ${opt.label}`;
+              romChoiceBtn.innerHTML = `<span class="choice-key">·</span>${opt.label}`;
               romChoiceBtn.addEventListener('click', () => {
                 window.ArcadeAudio.chime();
                 state.mood = 'in_love';
@@ -1760,8 +1843,8 @@
               const insOpt = rc.getInsanelyRomanticChoice(targetId, tName, state.seenChoiceKeys);
               const insBtn = document.createElement('button');
               insBtn.type = 'button';
-              insBtn.className = 'choice-btn choice-major';
-              insBtn.innerHTML = `<span class="choice-key">🔥</span><span class="major-tag">${insOpt.tag}</span> ${insOpt.label}`;
+              insBtn.className = 'choice-btn';
+              insBtn.innerHTML = `<span class="choice-key">·</span>${insOpt.label}`;
               insBtn.addEventListener('click', () => {
                 if (insOpt.isKiss) {
                   const chk = checkTargetAcceptsKiss(povId, targetId);
@@ -1876,7 +1959,7 @@
               const meanBtn = document.createElement('button');
               meanBtn.type = 'button';
               meanBtn.className = 'choice-btn';
-              meanBtn.innerHTML = `<span class="choice-key">💢</span><span class="major-tag">💢 MEAN</span> ${meanOpt.label}`;
+              meanBtn.innerHTML = `<span class="choice-key">·</span>${meanOpt.label}`;
               meanBtn.addEventListener('click', () => {
                 window.ArcadeAudio.click();
                 state.mood = 'angry';
@@ -1900,21 +1983,13 @@
             }
           }
 
-          // Feature AT MOST 1 bonus button directly in the main choice list; put the rest in the collapsed drawer!
-          let featuredBtn = null;
-          if (canShowFeaturedBonus) {
-            if (storySceneBtn && nodeHash % 2 === 0) featuredBtn = storySceneBtn;
-            else if (kissBtn && nodeHash % 2 === 1) featuredBtn = kissBtn;
-            else featuredBtn = romChoiceBtn || storySceneBtn || kissBtn;
-          }
-          if (featuredBtn) els.choicesList.appendChild(featuredBtn);
-
+          // Keep the main story choices uncluttered — tuck all optional side moments into the collapsed drawer.
           const drawerBtns = [];
-          if (storySceneBtn && storySceneBtn !== featuredBtn) drawerBtns.push(storySceneBtn);
-          if (kissBtn && kissBtn !== featuredBtn) drawerBtns.push(kissBtn);
-          if (romChoiceBtn && romChoiceBtn !== featuredBtn) drawerBtns.push(romChoiceBtn);
+          if (storySceneBtn) drawerBtns.push(storySceneBtn);
+          if (romChoiceBtn) drawerBtns.push(romChoiceBtn);
+          if (kissBtn) drawerBtns.push(kissBtn);
           drawerBtns.push(...secondaryBtns);
-          appendMoreActionsDrawer(`More actions with ${tName}`, drawerBtns);
+          appendMoreActionsDrawer(`Talk to ${tName}`, drawerBtns);
         }
       } else if (targets.length >= 2 && romLvl >= 7) {
         // Love-triangle & bold kiss options placed neatly inside the collapsed drawer so scenes stay crisp!
@@ -2394,15 +2469,25 @@
           }
 
           // 0.5) Dark Cramped Locker snogging via custom text!
-          if (getRomanceLevel() >= 8 && /\blocker\b/i.test(low) && /\b(kiss|snog|snogging|make out|dark|inside|pull)\b/i.test(low) && window.ExtraMoments && window.ExtraMoments.launchDarkLockerSnogScene) {
+          if (getRomanceLevel() >= 8 && isCrushTargetAllowed(povIdTxt, targetId) && /\blocker\b/i.test(low) && /\b(kiss|snog|snogging|make out|dark|inside|pull)\b/i.test(low) && window.ExtraMoments && window.ExtraMoments.launchDarkLockerSnogScene) {
             const chkL = checkTargetAcceptsKiss(povIdTxt, targetId);
             if (chkL.ok) {
               window.ExtraMoments.launchDarkLockerSnogScene(targetId);
               return;
             }
           }
-          // 1) Kissing / Snogging via custom text!
+          // 1) Kissing / Snogging via custom text! (Gated on Romance Level >= 5 AND eligible crush target!)
           if (/\b(kiss|snog|snogging|make out|smooch|peck|dip)\b/i.test(low)) {
+            if (getRomanceLevel() < 5 || !isCrushTargetAllowed(povIdTxt, targetId)) {
+              window.ArcadeAudio.click();
+              showTextReply(
+                !isCrushTargetAllowed(povIdTxt, targetId)
+                  ? `${tName} blinks in surprise and laughs it off—keeping things strictly warm and friendly between you two.`
+                  : `${tName} smiles shyly—at Romance Level ${getRomanceLevel()}/10, you two keep things sweet and friendly.`
+              );
+              ensureTextAdvanceBtn();
+              return;
+            }
             let otherRel = 'acquaintance';
             let otherPts = 0;
             const isDatingNow = getPovDatingTargetId(povIdTxt) === targetId;
@@ -2456,6 +2541,9 @@
           // 2) Breakup / Mean / Rude / Snappy custom text!
           if (/\b(break up|we're over|we are over|dump you)\b/i.test(low) && !/\b(worried|afraid|scared|think|hope|if|will)\b/i.test(low) && getPovDatingTargetId(povIdTxt) === targetId) {
             handlePovBreakUp(povIdTxt, targetId, true);
+            saveState();
+            updateHud();
+            renderLoveChart();
             showTextReply(`“${typed}” — ${tName} goes completely pale, stepping back with heartbreak in their eyes. You two just broke up.`);
             ensureTextAdvanceBtn();
             return;
@@ -3091,9 +3179,17 @@
       }
       return;
     }
+    const getSafeReturnNode = () => {
+      const savedBack = state.dateReturnNodeId;
+      if (!isTempStoryNode(savedBack) && window.STORY_CH1[savedBack]) return savedBack;
+      if (!isTempStoryNode(state.lastStoryNodeId) && window.STORY_CH1[state.lastStoryNodeId]) return state.lastStoryNodeId;
+      const fallbackBack = (window.CrushDateSystem && window.CrushDateSystem.getReturnNodeId()) || 'start';
+      if (!isTempStoryNode(fallbackBack) && window.STORY_CH1[fallbackBack]) return fallbackBack;
+      return 'start';
+    };
     if (choice.action === 'dance_ask_target' && choice.targetId) {
       handleAskToDance(getActivePovId(), choice.targetId, false);
-      const savedBack = state.dateReturnNodeId || 'start';
+      const savedBack = getSafeReturnNode();
       state.dateReturnNodeId = null;
       saveState();
       goToNode(savedBack);
@@ -3103,7 +3199,7 @@
       state.danceDate = choice.targetId;
       const tName = (window.CHARACTERS[choice.targetId] && window.CHARACTERS[choice.targetId].name) || choice.targetId;
       showGossipToast('✨ DANCE DATE CONFIRMED!', `You’re going to the Opal Moon Dance with ${tName}!`);
-      const savedBack = state.dateReturnNodeId || 'start';
+      const savedBack = getSafeReturnNode();
       state.dateReturnNodeId = null;
       saveState();
       goToNode(savedBack);
@@ -3113,14 +3209,6 @@
       if (window.SchoolDance) window.SchoolDance.launchSchoolDance(state.danceDate);
       return;
     }
-    const getSafeReturnNode = () => {
-      const savedBack = state.dateReturnNodeId;
-      if (!isTempStoryNode(savedBack) && window.STORY_CH1[savedBack]) return savedBack;
-      if (!isTempStoryNode(state.lastStoryNodeId) && window.STORY_CH1[state.lastStoryNodeId]) return state.lastStoryNodeId;
-      const fallbackBack = (window.CrushDateSystem && window.CrushDateSystem.getReturnNodeId()) || 'start';
-      if (!isTempStoryNode(fallbackBack) && window.STORY_CH1[fallbackBack]) return fallbackBack;
-      return 'start';
-    };
 
     if (choice.action === 'pers_launch_slipup' && choice.targetId) {
       if (window.PersonalitySystem && window.PersonalitySystem.launchPartnerSlipUpScene) {
@@ -3157,6 +3245,11 @@
           state.leaRel = { ...(state.leaRel || {}), [pId]: 'enemy', ...(sId && window.CHARACTERS[sId] ? { [sId]: 'enemy' } : {}) };
           state.boyRel = { ...(state.boyRel || {}), [pId]: 'wary', ...(sId && window.CHARACTERS[sId] ? { [sId]: 'enemy' } : {}) };
           state.love = { ...(state.love || {}), [pId]: 2, ...(sId && window.CHARACTERS[sId] ? { [sId]: 2 } : {}) };
+        } else if (pId === 'lea') {
+          state.boyRel = { ...(state.boyRel || {}), [povId]: 'enemy' };
+          state.leaRel = { ...(state.leaRel || {}), [povId]: 'wary' };
+          state.boyLove = { ...(state.boyLove || {}), [povId]: 2 };
+          state.love = { ...(state.love || {}), [povId]: 10 };
         } else {
           state.pairOverrides = { ...(state.pairOverrides || {}) };
           delete state.pairOverrides[`${pId}|${povId}`];
@@ -3249,8 +3342,12 @@
       return;
     }
     if (choice.action === 'accept_boy_date_invite' && choice.targetId) {
+      if (window.CrushDateSystem && window.CrushDateSystem.launchDate) {
+        window.CrushDateSystem.launchDate(choice.targetId, choice.spotId || null);
+        return;
+      }
       if (window.CrushDateSystem && window.CrushDateSystem.requestDate) {
-        window.CrushDateSystem.requestDate(choice.targetId, false);
+        window.CrushDateSystem.requestDate(choice.targetId, false, choice.spotId || null);
         return;
       }
       const targetBack = getSafeReturnNode();
@@ -3337,6 +3434,11 @@
           state.boyRel = { ...(state.boyRel || {}), [tId]: nextRel };
           state.love = { ...(state.love || {}), [tId]: Math.max(getLeaLovePoints(tId) + 20, boost) };
           state.boyLove = { ...(state.boyLove || {}), [tId]: Math.max(getBoyLovePoints(tId) + 20, boost) };
+        } else if (tId === 'lea') {
+          state.leaRel = { ...(state.leaRel || {}), [povId]: nextRel };
+          state.boyRel = { ...(state.boyRel || {}), [povId]: nextRel };
+          state.love = { ...(state.love || {}), [povId]: Math.max(getLeaLovePoints(povId) + 20, boost) };
+          state.boyLove = { ...(state.boyLove || {}), [povId]: Math.max(getBoyLovePoints(povId) + 20, boost) };
         } else {
           state.pairOverrides = { ...(state.pairOverrides || {}) };
           delete state.pairOverrides[`${tId}|${povId}`];
@@ -3382,7 +3484,7 @@
       }
       const targetBack = getSafeReturnNode();
       state.dateReturnNodeId = null;
-      state.sideSceneGraceTurns = 2;
+      state.sideSceneGraceTurns = 6;
       saveState();
       updateHud();
       goToNode(targetBack);
@@ -3419,6 +3521,13 @@
         state.boyRel = { ...(state.boyRel || {}), [tId]: newRelB };
         state.love = { ...(state.love || {}), [tId]: nextL };
         state.boyLove = { ...(state.boyLove || {}), [tId]: nextB };
+      } else if (tId === 'lea') {
+        const nextA = computeMendedScore(getBoyLovePoints(povId), peak.maxScoreA);
+        const nextB = computeMendedScore(getLeaLovePoints(povId), peak.maxScoreB);
+        state.boyRel = { ...(state.boyRel || {}), [povId]: newRelA };
+        state.leaRel = { ...(state.leaRel || {}), [povId]: newRelB };
+        state.boyLove = { ...(state.boyLove || {}), [povId]: nextA };
+        state.love = { ...(state.love || {}), [povId]: nextB };
       } else {
         const pChar = window.CHARACTERS[povId] || window.CHARACTERS.lea;
         const tChar = window.CHARACTERS[tId];
@@ -3439,7 +3548,7 @@
         delete state.cheatingEnemies[`${povId}|${tId}`];
         delete state.cheatingEnemies[`${tId}|${povId}`];
       }
-      showGossipToast('🤝 RELATIONSHIP MENDED!', `You and ${tShort} made up and are ${newRel === 'close_friend' ? 'Close Friends' : 'Friends'} again!`);
+      showGossipToast('🤝 RELATIONSHIP MENDED!', `You and ${tShort} made up and are ${newRelB === 'close_friend' ? 'Close Friends' : 'Friends'} again!`);
       const targetBack = getSafeReturnNode();
       state.dateReturnNodeId = null;
       saveState();
@@ -3517,10 +3626,10 @@
       const pId = choice.targetId;
       const povIdNow = getActivePovId();
       if (povIdNow === 'lea') {
-        if (state.dating === pId) state.dating = null;
+        if (state.dating === pId) { state.dating = null; state.datingTension = 0; }
         if (state.secretDating === pId) state.secretDating = null;
-      } else if (state.povDating && state.povDating[povIdNow] === pId) {
-        state.povDating = { ...state.povDating, [povIdNow]: null };
+      } else {
+        handlePovBreakUp(povIdNow, pId, true);
       }
       if (choice.understood) {
         applyRelationshipUpdate({
@@ -3606,18 +3715,33 @@
         state.love = { ...(state.love || {}), [pId]: 2, ...(oId ? { [oId]: 2 } : {}) };
         if (oId) state.boyLove = { ...(state.boyLove || {}), [oId]: 3 };
       } else {
-        state.pairOverrides = { ...(state.pairOverrides || {}) };
-        delete state.pairOverrides[`${pId}|${povId}`];
-        state.pairOverrides[`${povId}|${pId}`] = {
-          aToB: { rel: 'enemy', score: 2, thought: '“I walked in on them cheating and walked out—I HATE them!”' },
-          bToA: { rel: 'wary', score: 10, thought: '“I messed up so badly and lost them forever…”' },
-        };
-        if (oId) {
-          delete state.pairOverrides[`${oId}|${povId}`];
-          state.pairOverrides[`${povId}|${oId}`] = {
-            aToB: { rel: 'enemy', score: 2, thought: '“They went after my partner behind my back—total enemy!”' },
-            bToA: { rel: 'enemy', score: 4, thought: '“They caught us together and hate me now.”' },
+        if (pId === 'lea') {
+          state.boyRel = { ...(state.boyRel || {}), [povId]: 'enemy' };
+          state.leaRel = { ...(state.leaRel || {}), [povId]: 'wary' };
+          state.boyLove = { ...(state.boyLove || {}), [povId]: 2 };
+          state.love = { ...(state.love || {}), [povId]: 10 };
+        } else {
+          state.pairOverrides = { ...(state.pairOverrides || {}) };
+          delete state.pairOverrides[`${pId}|${povId}`];
+          state.pairOverrides[`${povId}|${pId}`] = {
+            aToB: { rel: 'enemy', score: 2, thought: '“I walked in on them cheating and walked out—I HATE them!”' },
+            bToA: { rel: 'wary', score: 10, thought: '“I messed up so badly and lost them forever…”' },
           };
+        }
+        if (oId) {
+          if (oId === 'lea') {
+            state.boyRel = { ...(state.boyRel || {}), [povId]: 'enemy' };
+            state.leaRel = { ...(state.leaRel || {}), [povId]: 'enemy' };
+            state.boyLove = { ...(state.boyLove || {}), [povId]: 2 };
+            state.love = { ...(state.love || {}), [povId]: 4 };
+          } else {
+            state.pairOverrides = { ...(state.pairOverrides || {}) };
+            delete state.pairOverrides[`${oId}|${povId}`];
+            state.pairOverrides[`${povId}|${oId}`] = {
+              aToB: { rel: 'enemy', score: 2, thought: '“They went after my partner behind my back—total enemy!”' },
+              bToA: { rel: 'enemy', score: 4, thought: '“They caught us together and hate me now.”' },
+            };
+          }
         }
       }
       saveState();
@@ -3640,7 +3764,7 @@
     if (choice.action === 'return_from_date') {
       const targetBack = getSafeReturnNode();
       state.dateReturnNodeId = null;
-      state.sideSceneGraceTurns = 2;
+      state.sideSceneGraceTurns = 6;
       saveState();
       goToNode(targetBack);
       return;
@@ -3660,16 +3784,26 @@
     const targetNext = resolveNextNode(choice);
     if (targetNext) {
       const isSpecialId = (id) => isTempStoryNode(id);
+      const curNodeObj = window.STORY_CH1[state.nodeId];
       const nextNodeObj = window.STORY_CH1[targetNext];
       const nextCh = (nextNodeObj && nextNodeObj.chapter) || getCurrentChapterNum();
       const locHay = `${(nextNodeObj && nextNodeObj.bg) || ''} ${(nextNodeObj && nextNodeObj.locationLabel) || ''}`.toLowerCase();
       const isInWoods = /wood|forest|spider|clearing/.test(locHay);
       const isAtHome = /bedroom|normal_home|mansion_hall|mist_snow_house/.test(locHay);
       const isAtSchoolOrPlaza = !isInWoods && !isAtHome && /linnet|hallway|lunchroom|synergy|elemental|energincia|plaza|tea|infirmary/.test(locHay);
+      // Only allow random side scenes at natural scene transitions (never abruptly mid-conversation, never in Chapter 1, never on timed nodes)
+      const isSceneTransition = Boolean(
+        curNodeObj && nextNodeObj && (
+          curNodeObj.bg !== nextNodeObj.bg ||
+          curNodeObj.locationLabel !== nextNodeObj.locationLabel
+        )
+      );
+      const isTimedMoment = Boolean((curNodeObj && curNodeObj.timed) || (nextNodeObj && nextNodeObj.timed));
+      const canTriggerSideScene = nextCh >= 2 && isSceneTransition && !isTimedMoment;
 
-      // Anti-loop grace window: after returning from any side scene, advance cleanly through 2 normal story nodes first!
-      if (!isSpecialId(state.nodeId) && !isSpecialId(targetNext) && (state.sideSceneGraceTurns || 0) > 0) {
-        state.sideSceneGraceTurns -= 1;
+      // Anti-loop grace window: after returning from any side scene, advance cleanly through normal story nodes first
+      if (!isSpecialId(state.nodeId) && !isSpecialId(targetNext) && ((state.sideSceneGraceTurns || 0) > 0 || !canTriggerSideScene)) {
+        if ((state.sideSceneGraceTurns || 0) > 0) state.sideSceneGraceTurns -= 1;
         saveState();
         goToNode(targetNext);
         return;
@@ -3939,17 +4073,7 @@
         if (window.ExtraMoments.launchDressShoppingScene(closestGirl, crushBoy)) return;
       }
 
-      // Chapter-by-chapter Opal Moon Dance Build-Up (ONLY at school/plaza — never in the woods!)
-      if (isAtSchoolOrPlaza && getRomanceLevel() > 0 && window.SchoolDance && !isSpecialId(state.nodeId) && !isSpecialId(targetNext) && nextCh >= 2 && nextCh <= 6) {
-        state.chapterNodeCounts = { ...(state.chapterNodeCounts || {}) };
-        state.chapterNodeCounts[nextCh] = (state.chapterNodeCounts[nextCh] || 0) + 1;
-        state.danceBuildupSeen = { ...(state.danceBuildupSeen || {}) };
-        if (state.chapterNodeCounts[nextCh] >= 2 && !state.danceBuildupSeen[nextCh]) {
-          state.danceBuildupSeen[nextCh] = true;
-          saveState();
-          if (window.SchoolDance.launchDanceBuildup(nextCh, targetNext)) return;
-        }
-      }
+      // Opal Moon Dance build-up disabled to keep romance subtle and grounded.
 
       // Walk-in scenes only at Romance 7+ so low/classic romance stays clean!
       const romLvlW = getRomanceLevel();
@@ -3987,13 +4111,13 @@
   }
 
   const CHAPTER_MARQUEES = {
-    1: "NATURE • CHAPTER 1: THE OPAL'S AWAKENING",
-    2: 'NATURE • CHAPTER 2: FIRST DAY AT LINNET',
-    3: 'NATURE • CHAPTER 3: LUNCH, POWER STUDIES & PURPLE PETALS',
-    4: 'NATURE • CHAPTER 4: FIVE BOTTLES & HEART-TO-HEART',
-    5: 'NATURE • CHAPTER 5: SPIDERS, DARKNESS & BLOOM TEA',
-    6: 'NATURE • CHAPTER 6: SECRETS OF THE TECHIES',
-    7: 'NATURE • CHAPTER 7: TIDAL SECRETS & NEW CRUSHES',
+    1: "Chapter 1 — The Opal's Awakening",
+    2: 'Chapter 2 — First Day at Linnet',
+    3: 'Chapter 3 — Lunch, Power Studies & Purple Petals',
+    4: 'Chapter 4 — Five Bottles & Heart-to-Heart',
+    5: 'Chapter 5 — Spiders, Darkness & Bloom Tea',
+    6: 'Chapter 6 — Secrets of the Techies',
+    7: 'Chapter 7 — Jezzy Comes Home',
   };
 
   let _charRegexCache = null;
@@ -4025,7 +4149,7 @@
     const beforeSlice = beforeText.slice(-55);
     const context = `${afterSlice} ${beforeSlice}`.toLowerCase();
     // Check explicit "you / I" attribution first
-    if (/\b(you|i)\s+(say|ask|blurt|whisper|shout|yell|laugh|giggle|sigh|gasp|reply|beg|nod|grin|exclaim|murmur|breathe|stammer|snap|call|tell|start|add|explain)\b/.test(context)) {
+    if (/\b(you|i)\s+(say|ask|blurt|whisper|shout|yell|laugh|giggle|sigh|gasp|reply|beg|nod|grin|exclaim|murmur|breathe|stammer|snap|call|tell|start|add|explain|squeak|groan|admit|confess|promise|drool|wave)\b/.test(context)) {
       return povId;
     }
     // Check every known character name using pre-compiled cached regexes
@@ -4048,11 +4172,100 @@
     return fallbackSpeaker || povId;
   }
 
+  const _SPEECH_VERB_RE_PART = '(?:say|says|said|ask|asks|asked|blurt|blurts|blurted|reply|replies|replied|answer|answers|answered|explain|explains|explained|add|adds|added|whisper|whispers|whispered|mutter|mutters|muttered|murmur|murmurs|murmured|shout|shouts|shouted|yell|yells|yelled|call|calls|called|snap|snaps|snapped|squeak|squeaks|squeaked|stammer|stammers|stammered|exclaim|exclaims|exclaimed|protest|protests|protested|correct|corrects|corrected|warn|warns|warned|command|commands|commanded|encourage|encourages|encouraged|admit|admits|admitted|confess|confesses|confessed|promise|promises|promised|note|notes|noted|decide|decides|decided|breathe|breathes|breathed|drool|drools|drooled|groan|groans|groaned|gush|gushes|gushed|tease|teases|teased|joke|jokes|joked|beg|begs|begged|plead|pleads|pleaded|insist|insists|insisted|continue|continues|continued|start|starts|started)(?:\\s+(?:out(?:\\s+loud)?|back|up|in|on|again|aloud|quietly|softly|gently|warmly|calmly|sharply|sternly|firmly|quickly|eagerly|nervously|shyly|bitterly|dreamily|casually|playfully|suspiciously|defensively|worriedly|cheerfully|brightly|loudly|grimly|snootily|proudly|mischievously|breathlessly|urgently|fiercely|coldly|sweetly|flatly|dryly|weakly|hoarsely))?';
+  const _SUBJECT_RE_PART = '(?:you|i|he|she|they|we|mum|mom|father|dad|(?:professor|coach|doctor|lotus)\\s+[a-zA-Z’\']+|[A-Z][a-zA-Z’\']+(?:\\s+[A-Z][a-zA-Z’\']+)?)';
+  const _PURE_SPEECH_TAG_RE = new RegExp(
+    `^(?:${_SUBJECT_RE_PART}\\s+${_SPEECH_VERB_RE_PART}|${_SPEECH_VERB_RE_PART}\\s+${_SUBJECT_RE_PART})(?:\\s+(?:to|at|after|toward|towards|with|in|from|through|under|over)\\s+[^.!?]{1,35})?(?:,\\s*(?:thrilled|blinking|smiling|grinning|nodding|laughing|chuckling|sighing|frowning|winking|blushing|beaming|shrugging|excited|nervous(?:\\s+and\\s+excited)?|his\\s+voice\\s+cracking|studying\\s+[^.!?]{1,30}|thinking\\s+[^.!?]{1,25}))?[.,!:;—–…!?]*$`,
+    'i'
+  );
+  const _LEADING_SPEECH_SENTENCE_RE = new RegExp(
+    `^(?:${_SUBJECT_RE_PART}\\s+${_SPEECH_VERB_RE_PART}|${_SPEECH_VERB_RE_PART}\\s+${_SUBJECT_RE_PART})(?:\\s+(?:to|at|after|toward|towards|with|in)\\s+[^.!?]{1,30})?(?:,\\s*(?:thrilled|blinking|smiling|grinning|nodding|shrugging|nervous(?:\\s+and\\s+excited)?))?[.!?]+\\s+`,
+    'i'
+  );
+  const _LEADING_SPEECH_CONJ_RE = new RegExp(
+    `^(${_SUBJECT_RE_PART})\\s+${_SPEECH_VERB_RE_PART}(?:\\s+(?:to|at|after|with|in|under)\\s+[^—–,.;:!?]{1,35})?\\s*(?:[—–-]+\\s*(?:and|then)|,\\s*(?:and|then))\\s+`,
+    'i'
+  );
+  const _LEADING_INV_SPEECH_CONJ_RE = new RegExp(
+    `^${_SPEECH_VERB_RE_PART}\\s+(${_SUBJECT_RE_PART})(?:\\s+(?:to|at|after|with|in|under)\\s+[^—–,.;:!?]{1,35})?\\s*(?:[—–-]+\\s*(?:and|then)|,\\s*(?:and|then))\\s+`,
+    'i'
+  );
+  const _LEADING_SPEECH_SUBORD_RE = new RegExp(
+    `^(?:${_SUBJECT_RE_PART}\\s+${_SPEECH_VERB_RE_PART}|${_SPEECH_VERB_RE_PART}\\s+${_SUBJECT_RE_PART})\\s+(?:while|as)\\s+`,
+    'i'
+  );
+
+  function isSpokenDialogueQuote(fullText, matchStart, matchEnd) {
+    if (fullText.includes('✦')) return false;
+    const beforeTrim = fullText.slice(0, matchStart).trimEnd();
+    const afterTrim = fullText.slice(matchEnd).trimStart();
+    if (beforeTrim.endsWith('(') || afterTrim.startsWith(')')) return false;
+    if (beforeTrim.length > 0) {
+      const lastCh = beforeTrim.slice(-1);
+      if (/[a-zA-Z0-9’']/.test(lastCh)) return false;
+      if (lastCh === ':' && /\b(?:note|letter|poster|posters|sign|placard|message|preview|voice|announcer)\b[^.!?]{0,50}:$/i.test(beforeTrim)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function cleanNarratorSegment(rawSeg, isAfterQuote, isBeforeQuote) {
+    let s = String(rawSeg || '').trim();
+    if (!s) return '';
+
+    // Unwrap or drop markdown stage directions like *(Whispering)*
+    if (/^\*\(\s*(?:whispering|muttering|murmuring|sighing|laughing)[^)]*\)\*$/i.test(s)) {
+      return '';
+    }
+    s = s.replace(/^\*\(([^)]+)\)\*$/, '$1.');
+    s = s.replace(/^[,.;:—–-]+\s*/, '').trim();
+    if (!s || s.length <= 2) return '';
+
+    if (isAfterQuote) {
+      if (_PURE_SPEECH_TAG_RE.test(s)) return '';
+      if (/^your voice comes out in a [^.!]+[.!]*$/i.test(s)) return '';
+      if (/^(?:shrugs|nods|smiles|laughs|sighs)\s+[A-Z][a-zA-Z’']+[.,!]*$/.test(s)) {
+        const m = s.match(/^(shrugs|nods|smiles|laughs|sighs)\s+([A-Z][a-zA-Z’']+)/);
+        if (m) s = `${m[2]} ${m[1].toLowerCase()}.`;
+      }
+      if (_LEADING_SPEECH_SENTENCE_RE.test(s)) {
+        s = s.replace(_LEADING_SPEECH_SENTENCE_RE, '').trim();
+      }
+      const conjMatch = s.match(_LEADING_SPEECH_CONJ_RE) || s.match(_LEADING_INV_SPEECH_CONJ_RE);
+      if (conjMatch) {
+        const subj = conjMatch[1];
+        const rest = s.slice(conjMatch[0].length).trim();
+        const hasOwnSubject = /^(?:you|your|yours|i|my|he|his|she|her|they|their|we|our|it|its|the|a|an|this|that|those|these|there|here|suddenly|instantly|immediately|out|in|on|at|before|after|when|while|as|[A-Z][a-zA-Z’']+)\b/.test(rest);
+        s = hasOwnSubject ? rest : `${subj} ${rest}`;
+      }
+      if (_LEADING_SPEECH_SUBORD_RE.test(s)) {
+        s = s.replace(_LEADING_SPEECH_SUBORD_RE, '').trim();
+      }
+      if (_PURE_SPEECH_TAG_RE.test(s)) return '';
+    }
+
+    if (isBeforeQuote) {
+      if (_PURE_SPEECH_TAG_RE.test(s)) return '';
+      s = s.replace(/(?:,\s*and|\s*[—–-]+\s*and)\s+(?:your\s+[a-z]+\s+)?(?:whispers?|blurts?(?:\s+out(?:\s+loud)?)?|says?|asks?|calls?|mutters?|murmurs?|shouts?|snaps?|adds?)\s*[:,—–-]*$/i, '.');
+      s = s.replace(/([.!?])\s+(?:[A-Z][a-zA-Z’']+|you|he|she|they)\s+(?:gently\s+|softly\s+|quietly\s+|quickly\s+|warmly\s+)?(?:tells?|says?(?:\s+to)?|asks?|whispers?(?:\s+to)?|calls?(?:\s+to)?)\s+[A-Z][a-zA-Z’']+\s*[,:]$/i, '$1');
+      if (/^(?:you|he|she|they|[A-Z][a-zA-Z’']+(?:\s+[A-Z][a-zA-Z’']+)?)\s+(?:sigh|sighs|answer|answers|reply|replies|say|says|ask|asks|whisper|whispers|mutter|mutters|call|calls|shout|shouts|exclaim|exclaims|add|adds|continue|continues)\s*[:,]$/i.test(s)) {
+        return '';
+      }
+      s = s.replace(/\s*[:,;—–-]+$/, '.');
+    }
+
+    s = s.replace(/\s*[:,;—–-]+$/, '.');
+    s = s.replace(/^([a-z])/, (_, c) => c.toUpperCase()).trim();
+    if (!s || s.length <= 2 || /^[,.:;—–-]+$/.test(s)) return '';
+    return s;
+  }
+
   function splitTextIntoDialogueBoxes(rawText, defaultSpeaker, povId, lineMood) {
     const text = String(rawText || '').trim();
     if (!text) return [];
     const quoteRegex = /[“"]([^”"]+)[”"]/g;
-    const matches = [...text.matchAll(quoteRegex)];
+    const matches = [...text.matchAll(quoteRegex)].filter((m) => isSpokenDialogueQuote(text, m.index, m.index + m[0].length));
     if (matches.length === 0) {
       return [{ speaker: defaultSpeaker || null, mood: lineMood || null, text }];
     }
@@ -4065,12 +4278,13 @@
       const start = m.index;
       const end = start + m[0].length;
       const before = text.slice(cursor, start).trim();
-      const spoken = m[1].trim();
+      const spoken = m[1].trim().replace(/,+$/, '.');
       const nextStart = i + 1 < matches.length ? matches[i + 1].index : text.length;
       const after = text.slice(end, nextStart).trim();
 
-      if (before && before.length > 2 && !/^[,.:;—-]+$/.test(before)) {
-        boxes.push({ speaker: null, mood: null, text: before });
+      const cleanedBefore = cleanNarratorSegment(before, i > 0, true);
+      if (cleanedBefore) {
+        boxes.push({ speaker: null, mood: null, text: cleanedBefore });
       }
       const sp = inferSpeakerFromContext(before, after, defaultSpeaker, povId, lastSpeaker);
       lastSpeaker = sp;
@@ -4080,10 +4294,9 @@
       cursor = end;
     }
     const tail = text.slice(cursor).trim();
-    // Skip tiny bare speech tags like "says Birkz." if the speaker box already named them, keep rich narration!
-    const isJustSpeechTag = /^[a-zA-Z’']+(\s+[a-zA-Z’']+){0,3}\s+(says|said|asks|asked|replies|replied|whispers|whispered|laughs|laughed|grins|grinned|sighs|sighed|calls|called|adds|added)[.,!]?$/i.test(tail);
-    if (tail && tail.length > 3 && !isJustSpeechTag) {
-      boxes.push({ speaker: null, mood: null, text: tail });
+    const cleanedTail = cleanNarratorSegment(tail, true, false);
+    if (cleanedTail) {
+      boxes.push({ speaker: null, mood: null, text: cleanedTail });
     }
     return boxes.length ? boxes : [{ speaker: defaultSpeaker || null, mood: lineMood || null, text: text.replace(/[“”"]/g, '') }];
   }
@@ -4424,6 +4637,24 @@
     if (node.mood) state.mood = sanitizeMoodForRomance(node.mood);
     if (node.setFlags) {
       state.flags = { ...(state.flags || {}), ...node.setFlags };
+    }
+    if (window.StoryAdaptivity) {
+      window.StoryAdaptivity.recordNodeVisit(nodeId, state);
+      const cueEl = document.getElementById('story-memory-cue');
+      if (cueEl) {
+        const isSideNode = isTempStoryNode(nodeId);
+        const cue = isSideNode
+          ? 'Side Moment — Between scenes. You will return right where you left off.'
+          : window.StoryAdaptivity.getMemoryCue(nodeId, state);
+        cueEl.classList.remove('insight-active');
+        if (cue) {
+          cueEl.textContent = cue;
+          cueEl.classList.remove('hidden');
+        } else {
+          cueEl.textContent = '';
+          cueEl.classList.add('hidden');
+        }
+      }
     }
     if (node.locationKey && !state.visitedLocations.includes(node.locationKey)) {
       state.visitedLocations.push(node.locationKey);
@@ -5192,7 +5423,7 @@
       }
       return;
     }
-    const leaPts = (state.love && state.love[boyId]) || 0;
+    const leaPts = getLeaLovePoints(boyId);
     const boyPts = getBoyLovePoints(boyId);
     const leaRel = getLeaRelType(boyId);
     const boyRel = getBoyRelType(boyId);
@@ -5202,7 +5433,7 @@
     const previousPartner = state.dating && state.dating !== boyId ? state.dating : null;
 
     const introLine = lines.leaAsksIntro ? `${lines.leaAsksIntro}<br><br>` : '';
-    const thinkWindow = boyPts >= 30 ? 18 : 8;
+    const thinkWindow = chance > 0 ? (boyPts >= 30 ? 18 : 8) : 0;
     if (roll < chance) {
       window.ArcadeAudio.fanfare();
       let breakupNote = '';
@@ -5216,6 +5447,7 @@
         breakupNote = `<em>(You broke up with ${exName} first—he looks heartbroken!)</em><br>`;
       }
       state.dating = boyId;
+      if (state.secretDating === boyId) state.secretDating = null;
       state.datingTension = 0;
       state.scenesDating = 0;
       if (state.otherDating && state.otherDating[boyId]) delete state.otherDating[boyId];
@@ -5474,7 +5706,8 @@
   }
 
   function maybeTriggerOtherBoyDating(node) {
-    const curCh = (node && node.chapter) || 1;
+    if (getRomanceLevel() === 0) return false;
+    const curCh = (node && node.chapter) || state.chapter || 1;
     if (!node || curCh < 2) return false;
     state.scenesSinceNpcDate = (state.scenesSinceNpcDate || 0) + 1;
     // Keep NPC dating & breakups occasional: at least 10 scenes apart and at most 1 automatic event per chapter
@@ -5568,9 +5801,17 @@
         const accepted = Math.random() * 100 < chance;
         if (accepted) {
           window.ArcadeAudio.fanfare();
+          const prevPartner = state.dating && state.dating !== boyId ? state.dating : null;
+          if (prevPartner && window.CHARACTERS[prevPartner]) {
+            state.exes = { ...(state.exes || {}), [prevPartner]: { byBoy: false, chapter: curCh } };
+            state.leaRel = { ...(state.leaRel || {}), [prevPartner]: 'acquaintance' };
+            state.boyRel = { ...(state.boyRel || {}), [prevPartner]: 'wary' };
+          }
           state.dating = boyId;
-        state.datingTension = 0;
-        state.scenesDating = 0;
+          if (state.secretDating === boyId) state.secretDating = null;
+          if (state.otherDating && state.otherDating[boyId]) delete state.otherDating[boyId];
+          state.datingTension = 0;
+          state.scenesDating = 0;
           state.leaRel = { ...(state.leaRel || {}), [boyId]: 'dating' };
           state.boyRel = { ...(state.boyRel || {}), [boyId]: 'dating' };
           state.mood = 'in_love';
@@ -5619,6 +5860,8 @@
   }
 
   function maybeTriggerBoyAsksLeaOut(node) {
+    // Heavy asking-out popups are disabled; Romance On keeps things to subtle hints and crushes.
+    return;
     const activePov = (node && node.pov) || getActivePovId();
     if (activePov !== 'lea') return;
     if (getRomanceLevel() <= 3) return;
@@ -5761,19 +6004,25 @@
     // 2) Check if they are LIVE-dating each other right now in state.otherDating!
     const aDatingB = state.otherDating && state.otherDating[personA.id] && state.otherDating[personA.id].partnerId === personB.id;
     const bDatingA = state.otherDating && state.otherDating[personB.id] && state.otherDating[personB.id].partnerId === personA.id;
+    const overrides = state.pairOverrides || {};
+    const ovFwd = `${personA.id}|${personB.id}`;
+    const ovRev = `${personB.id}|${personA.id}`;
     if (aDatingB || bDatingA) {
       const boy = aDatingB ? personA : personB;
       const girl = aDatingB ? personB : personA;
       const spec = getCoupleSpec(boy.id, girl.id);
+      const ovPair = overrides[ovFwd] || overrides[ovRev];
+      const ovBoy = ovPair ? (overrides[ovFwd] ? (aDatingB ? ovPair.aToB : ovPair.bToA) : (aDatingB ? ovPair.bToA : ovPair.aToB)) : null;
+      const ovGirl = ovPair ? (overrides[ovFwd] ? (aDatingB ? ovPair.bToA : ovPair.aToB) : (aDatingB ? ovPair.aToB : ovPair.bToA)) : null;
       const boySide = {
         rel: 'dating',
-        score: 84,
-        thought: (spec && spec.boyThought) || `“Really glad ${girl.shortName} and I started dating!”`,
+        score: (ovBoy && typeof ovBoy.score === 'number') ? ovBoy.score : 84,
+        thought: (ovBoy && ovBoy.thought) || (spec && spec.boyThought) || `“Really glad ${girl.shortName} and I started dating!”`,
       };
       const girlSide = {
         rel: 'dating',
-        score: 86,
-        thought: (spec && spec.girlThought) || `“Dating ${boy.shortName} has been the best part of the semester at Linnet!”`,
+        score: (ovGirl && typeof ovGirl.score === 'number') ? ovGirl.score : 86,
+        thought: (ovGirl && ovGirl.thought) || (spec && spec.girlThought) || `“Dating ${boy.shortName} has been the best part of the semester at Linnet!”`,
       };
       return aDatingB
         ? { aToB: boySide, bToA: girlSide, isDatingEachOther: true }
@@ -5781,9 +6030,6 @@
     }
 
     // 2.5) Check live pair overrides earned during POV storylines
-    const overrides = state.pairOverrides || {};
-    const ovFwd = `${personA.id}|${personB.id}`;
-    const ovRev = `${personB.id}|${personA.id}`;
     if (overrides[ovFwd]) {
       return { ...overrides[ovFwd], isDatingEachOther: overrides[ovFwd].aToB.rel === 'dating' };
     }
@@ -5900,8 +6146,13 @@
   }
 
   function getActivePovId() {
-    const curNode = window.STORY_CH1[state.nodeId];
-    if (curNode && curNode.pov) return curNode.pov;
+    const titleOv = document.getElementById('title-overlay');
+    const onTitle = Boolean(titleOv && !titleOv.classList.contains('hidden'));
+    if (!onTitle) {
+      const curNode = window.STORY_CH1 && window.STORY_CH1[state.nodeId];
+      if (curNode) return curNode.pov || 'lea';
+      if (state.povId) return state.povId;
+    }
     if (window.WardrobeSystem) return window.WardrobeSystem.getSelectedChar() || 'lea';
     return 'lea';
   }
@@ -5933,6 +6184,16 @@
     const val = (pref === 'boys' || pref === 'girls' || pref === 'both' || pref === 'auto') ? pref : 'auto';
     try { localStorage.setItem(CRUSH_PREF_KEY, val); } catch (_) { /* ignore */ }
     syncCrushPrefButtons(val);
+    // Rebuild custom POV storylines so crush targets immediately reflect the new preference!
+    if (window.CustomPovStory && window.CustomPovStory.buildCustomStoryline && !String(state.nodeId || '').startsWith('cpov_')) {
+      try {
+        const raw = localStorage.getItem(CUSTOM_CHARS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(list)) {
+          list.forEach((cc) => { if (cc && cc.id) window.CustomPovStory.buildCustomStoryline(cc); });
+        }
+      } catch (_) {}
+    }
     if (els.birdModal && els.birdModal.open && activeBirdTab === 'love') {
       renderLoveChart(true);
     }
@@ -5994,7 +6255,7 @@
 
   function getCurrentChapterNum() {
     const curNode = window.STORY_CH1[state.nodeId];
-    return (curNode && curNode.chapter) || 1;
+    return (curNode && curNode.chapter) || state.chapter || 1;
   }
 
   function isAskOutOnCooldown(povId, targetId) {
@@ -6080,14 +6341,19 @@
         const boyId = isBoyPov ? povId : targetId;
         const girlId = isBoyPov ? targetId : povId;
         const girlChar = window.CHARACTERS[girlId];
-        state.otherDating = {
-          ...(state.otherDating || {}),
-          [boyId]: {
-            partnerId: girlId,
-            partnerName: girlChar ? girlChar.name : girlId,
-            shortName: girlChar ? girlChar.name.split(' ')[0] : girlId,
-          },
+        const nextOther = { ...(state.otherDating || {}) };
+        // Remove any prior partner entries involving povId or targetId so nobody double-dates by accident!
+        for (const [k, v] of Object.entries(nextOther)) {
+          if (k === povId || k === targetId || (v && (v.partnerId === povId || v.partnerId === targetId))) {
+            delete nextOther[k];
+          }
+        }
+        nextOther[boyId] = {
+          partnerId: girlId,
+          partnerName: girlChar ? girlChar.name : girlId,
+          shortName: girlChar ? girlChar.name.split(' ')[0] : girlId,
         };
+        state.otherDating = nextOther;
         state.pairOverrides = { ...(state.pairOverrides || {}) };
         delete state.pairOverrides[`${targetId}|${povId}`];
         state.pairOverrides[`${povId}|${targetId}`] = {
@@ -6198,11 +6464,13 @@
       state.leaRel = { ...(state.leaRel || {}), [povId]: 'wary' };
       state.boyRel = { ...(state.boyRel || {}), [povId]: 'wary' };
     } else {
-      const isBoyPov = isBoyCharacter(povId);
-      const boyId = isBoyPov ? povId : targetId;
-      if (state.otherDating && state.otherDating[boyId]) {
+      if (state.otherDating) {
         const nextOther = { ...state.otherDating };
-        delete nextOther[boyId];
+        for (const [k, v] of Object.entries(nextOther)) {
+          if ((k === povId && v && v.partnerId === targetId) || (k === targetId && v && v.partnerId === povId)) {
+            delete nextOther[k];
+          }
+        }
         state.otherDating = nextOther;
       }
       if (state.pairOverrides) {
@@ -6212,12 +6480,12 @@
         state.pairOverrides = nextOv;
       }
     }
+    saveState();
     if (!silent) {
       window.ArcadeAudio.click();
       if (window.PersonalitySystem) {
         window.PersonalitySystem.adjustPoints(povId, { loyalty: -1, compassion: -1 }, `Broke up with ${targetShort}`);
       }
-      saveState();
       renderLoveChart();
       if (els.askoutBanner) {
         els.askoutBanner.textContent = `💔 You and ${targetShort} broke up. Things feel a little quiet between you two right now.`;
@@ -6345,46 +6613,10 @@
       }
     }
 
-    // Show active couples around Linnet (including Lea's relationship when playing another POV!)
+    // Keep Opal Moon Dance / Couples Around Linnet box hidden so Relationships stays clean and subtle
     if (els.linnetCouplesBox) {
-      const couplesList = [];
-      if (!isLeaPov && state.dating && window.CHARACTERS[state.dating]) {
-        couplesList.push({ a: window.CHARACTERS[state.dating].name, b: 'Lea Tersen' });
-      }
-      for (const [bId, c] of Object.entries(state.otherDating || {})) {
-        if (!c) continue;
-        const bName = (window.CHARACTERS[bId] && window.CHARACTERS[bId].name) || bId;
-        couplesList.push({ a: bName, b: c.partnerName });
-      }
-      if (state.flags && state.flags.iezenDatingRochin) {
-        couplesList.push({ a: 'Rochin', b: 'Iezen Kushinatura' });
-      }
-      const curChForDance = getCurrentChapterNum();
-      const danceStatusLine = (window.SchoolDance && curChForDance >= 2)
-        ? window.SchoolDance.getDanceStatusText(curChForDance, state.danceDate)
-        : null;
-      const danceBtnHtml = (curChForDance >= 6 && window.SchoolDance)
-        ? `<div style="margin-top:6px;"><button type="button" class="askout-btn" id="btn-modal-go-dance" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);border-color:#f9a8d4;">✨ GO TO THE OPAL MOON DANCE!</button></div>`
-        : '';
-      if (couplesList.length > 0 || danceStatusLine) {
-        const itemsHtml = couplesList
-          .map((cp) => `<div class="linnet-couple-item">💞 <span><strong>${cp.a}</strong> ♥ <strong>${cp.b}</strong></span></div>`)
-          .join('');
-        const danceHtml = danceStatusLine
-          ? `<div class="linnet-couple-item" style="color:#f9a8d4;"><strong>${danceStatusLine}</strong></div>${danceBtnHtml}`
-          : '';
-        els.linnetCouplesBox.innerHTML = `${danceHtml}${couplesList.length > 0 ? `<strong>COUPLES AROUND LINNET</strong>${itemsHtml}` : ''}`;
-        els.linnetCouplesBox.classList.remove('hidden');
-        const goDanceBtn = document.getElementById('btn-modal-go-dance');
-        if (goDanceBtn) {
-          goDanceBtn.addEventListener('click', () => {
-            if (els.birdModal && els.birdModal.open) els.birdModal.close();
-            if (window.SchoolDance) window.SchoolDance.launchSchoolDance(state.danceDate);
-          });
-        }
-      } else {
-        els.linnetCouplesBox.classList.add('hidden');
-      }
+      els.linnetCouplesBox.innerHTML = '';
+      els.linnetCouplesBox.classList.add('hidden');
     }
 
     const isBoyPov = isBoyCharacter(povId);
@@ -6460,41 +6692,13 @@
         const canSecretDate = !hasCurfewNow && curRomCard >= 8 && isLeaPov && Boolean(state.dating) && state.dating !== entry.id && !state.secretDating && !takenByOther && !askCooling;
         footerHtml = `
           <div class="love-card-footer">
-            ${canMend ? (state.mendCooldownCh && state.mendCooldownCh[`${povId}|${entry.id}`] === getCurrentChapterNum() ? `<button type="button" class="askout-btn" disabled>⏳ MEND NEXT CHAPTER</button>` : `<button type="button" class="askout-btn" data-mend-rel="${entry.id}" style="background:linear-gradient(135deg,#0ea5e9,#10b981);border-color:#6ee7b7;">🤝 MEND RELATIONSHIP</button>`) : ''}
-            ${entry.isDating
-              ? `<button type="button" class="breakup-btn" data-breakup="${entry.id}">💔 BREAK UP</button>`
-              : isSecretDate
-                ? `<button type="button" class="breakup-btn" data-end-secret="${entry.id}">💔 END SECRET DATE</button>`
-                : takenByOther
-                ? `<button type="button" class="askout-btn" disabled>💞 DATING ${takenByOther.shortName.toUpperCase()}</button>`
-                : !canAskOut
-                  ? `<button type="button" class="askout-btn" disabled title="Raise Romance Level to 3+ to ask someone out">🔒 ASK OUT (ROM 3+)</button>`
-                  : askCooling
-                    ? `<button type="button" class="askout-btn" disabled>⏳ ASK NEXT CHAPTER</button>`
-                    : (isLeaPov && state.thinkingAbout && state.thinkingAbout[entry.id])
-                      ? `<button type="button" class="askout-btn" data-answer-yes="${entry.id}">♥ SAY YES TO ${entry.char.name.split(' ')[0].toUpperCase()}</button>`
-                      : `<button type="button" class="askout-btn" data-askout="${entry.id}">${povCurrentPartner ? '♥ ASK OUT (SWITCH)' : '♥ ASK OUT'}</button>`}
-            ${canSecretDate
-              ? `<button type="button" class="askout-btn" data-secret-askout="${entry.id}" style="background:linear-gradient(135deg,#6d28d9,#be185d);border-color:#f472b6;" title="Risky! Secretly date a 2nd person at the same time">🤫 SECRETLY DATE (2ND)</button>`
-              : ''}
-            ${canAskDance
-              ? `<button type="button" class="askout-btn" data-ask-dance="${entry.id}" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);border-color:#f9a8d4;">✨ ASK TO DANCE</button>`
-              : ''}
-            ${canGoOnDate
-              ? (isGroundedNow
-                ? `<button type="button" class="askout-btn" disabled title="Your parents grounded you! Open 🏠 FAMILY to apologize and earn trust back.">🏠 GROUNDED (NO DATES)</button>`
-                : dateCooling
-                  ? `<button type="button" class="askout-btn" disabled>⏳ DATE NEXT CH</button>`
-                  : `<button type="button" class="askout-btn" data-go-date="${entry.id}">♥ GO ON A DATE</button>`)
-              : ''}
+            ${canMend ? (state.mendCooldownCh && state.mendCooldownCh[`${povId}|${entry.id}`] === getCurrentChapterNum() ? `<button type="button" class="askout-btn" disabled>Mend Next Chapter</button>` : `<button type="button" class="askout-btn" data-mend-rel="${entry.id}">Mend Friendship</button>`) : ''}
             <span class="askout-chance">
-              ${entry.isDating
-                ? `Boyfriend & Girlfriend!${state.coupleStyle && COUPLE_STYLES[state.coupleStyle] ? ` • ${COUPLE_STYLES[state.coupleStyle].label}` : ''}`
-                : takenByOther
-                  ? `Taken — dating ${takenByOther.partnerName}`
-                  : (isLeaPov && state.thinkingAbout && state.thinkingAbout[entry.id])
-                    ? 'He asked you out — you’re thinking about it!'
-                    : `Accept chance: ${acceptChance}%`}
+              ${curRomCard === 0
+                ? 'Friends'
+                : (isCrushRel(entry.leaRel) || isCrushRel(entry.boyRel)
+                  ? 'Subtle crush'
+                  : 'Getting to know each other')}
             </span>
           </div>
           ${entry.isDating ? `
@@ -7082,8 +7286,7 @@
   const btnSettingsStart = document.getElementById('btn-settings-start');
   const btnSettingsHud = document.getElementById('btn-settings-hud');
   const btnCloseSettings = document.getElementById('btn-close-settings');
-  const settingsRomSlider = document.getElementById('settings-romance-slider');
-  const settingsRomBadge = document.getElementById('settings-romance-badge');
+  const settingsBtnRomance = document.getElementById('settings-btn-romance');
   const settingsBtnTheme = document.getElementById('settings-btn-theme');
   const settingsBtnSfx = document.getElementById('settings-btn-sfx');
   const settingsBtnCrt = document.getElementById('settings-btn-crt');
@@ -7095,11 +7298,12 @@
 
   function syncSettingsUI() {
     const curRom = getRomanceLevel();
-    if (settingsRomSlider) {
-      settingsRomSlider.value = String(curRom);
-      settingsRomSlider.setAttribute('aria-valuetext', ROMANCE_LEVEL_LABELS[curRom] || `${curRom}/10`);
+    const romOn = curRom > 0;
+    if (settingsBtnRomance) {
+      settingsBtnRomance.textContent = romOn ? 'ON' : 'OFF';
+      settingsBtnRomance.setAttribute('aria-pressed', String(romOn));
+      settingsBtnRomance.classList.toggle('is-off', !romOn);
     }
-    if (settingsRomBadge) settingsRomBadge.textContent = ROMANCE_LEVEL_LABELS[curRom] || `${curRom}/10`;
     if (settingsRomDesc) settingsRomDesc.textContent = ROMANCE_LEVEL_DESCS[curRom] || '';
     if (settingsBtnTheme) {
       const isLight = document.documentElement.dataset.theme === 'light';
@@ -7144,15 +7348,16 @@
       if (e.target === settingsModal) settingsModal.close();
     });
   }
-  if (settingsRomSlider) {
-    settingsRomSlider.addEventListener('input', () => {
-      const v = Math.max(0, Math.min(10, parseInt(settingsRomSlider.value, 10) || 0));
-      syncRomanceLevelUI(v);
+  if (settingsBtnRomance) {
+    settingsBtnRomance.addEventListener('click', () => {
+      window.ArcadeAudio.click();
+      const nextVal = getRomanceLevel() > 0 ? 0 : 2;
+      syncRomanceLevelUI(nextVal);
       syncSettingsUI();
       const inActiveGame = els.titleOverlay && els.titleOverlay.classList.contains('hidden');
       if (inActiveGame || hasSavedGame()) saveState();
       renderLoveChart();
-      // Live-update current stage artwork, mood & choices if player is mid-scene!
+      // Live-update current stage artwork, mood & choices if player is mid-scene
       const curNodeNow = state && state.nodeId && window.STORY_CH1 ? window.STORY_CH1[state.nodeId] : null;
       if (curNodeNow && els.titleOverlay && els.titleOverlay.classList.contains('hidden')) {
         state.mood = sanitizeMoodForRomance(curNodeNow.mood || state.mood);
@@ -7238,6 +7443,31 @@
       }
       if (state && Array.isArray(state.met)) {
         state.met = state.met.filter((x) => x !== cid);
+      }
+      if (state) {
+        if (state.dating === cid) { state.dating = null; state.datingTension = 0; }
+        if (state.secretDating === cid) state.secretDating = null;
+        if (state.danceDate === cid) state.danceDate = null;
+        if (state.povId === cid) state.povId = 'lea';
+        if (typeof state.nodeId === 'string' && state.nodeId.startsWith(`cpov_${cid}_`)) {
+          state.nodeId = 'start';
+          state.chapter = 1;
+        }
+        ['love', 'boyLove', 'leaRel', 'boyRel', 'exes', 'otherDating', 'boyThinking', 'thinkingAbout'].forEach((mapKey) => {
+          if (state[mapKey] && typeof state[mapKey] === 'object') {
+            delete state[mapKey][cid];
+          }
+        });
+        if (state.otherDating && typeof state.otherDating === 'object') {
+          Object.keys(state.otherDating).forEach((k) => {
+            if (state.otherDating[k] && state.otherDating[k].partnerId === cid) delete state.otherDating[k];
+          });
+        }
+        if (state.pairOverrides && typeof state.pairOverrides === 'object') {
+          Object.keys(state.pairOverrides).forEach((k) => {
+            if (k.split('|').includes(cid)) delete state.pairOverrides[k];
+          });
+        }
       }
     });
     if (els.devCharSelect) {
@@ -7417,7 +7647,7 @@
     const isLight = theme === 'light';
     document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
     if (els.btnTheme) {
-      els.btnTheme.textContent = isLight ? '☾ DARK' : '☀ LIGHT';
+      els.btnTheme.textContent = isLight ? 'Dark' : 'Light';
       els.btnTheme.setAttribute('aria-pressed', String(isLight));
     }
     try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (_) {}
@@ -7486,7 +7716,15 @@
         const lines = getAskOutLines(boyId);
         window.ArcadeAudio.fanfare();
         if (state.thinkingAbout) delete state.thinkingAbout[boyId];
+        const prevPartner = state.dating && state.dating !== boyId ? state.dating : null;
+        if (prevPartner && window.CHARACTERS[prevPartner]) {
+          state.exes = { ...(state.exes || {}), [prevPartner]: { byBoy: false, chapter: getCurrentChapterNum() } };
+          state.leaRel = { ...(state.leaRel || {}), [prevPartner]: 'acquaintance' };
+          state.boyRel = { ...(state.boyRel || {}), [prevPartner]: 'wary' };
+        }
         state.dating = boyId;
+        if (state.secretDating === boyId) state.secretDating = null;
+        if (state.otherDating && state.otherDating[boyId]) delete state.otherDating[boyId];
         state.datingTension = 0;
         state.scenesDating = 0;
         state.leaRel = { ...(state.leaRel || {}), [boyId]: 'dating' };
@@ -8193,6 +8431,7 @@
     getSavedProgressSummary,
     hasSavedProgress: hasAnyStoredProgress,
     getActivePovId,
+    getCurrentChapter: getCurrentChapterNum,
     getRomanceLevel,
     getCrushPreference,
     setCrushPreference,
@@ -8257,36 +8496,51 @@
       };
       const relA = relFor(nextA, pair.aToB.rel);
       const relB = relFor(nextB, pair.bToA.rel);
-      state.pairOverrides = { ...(state.pairOverrides || {}) };
-      delete state.pairOverrides[`${idB}|${idA}`];
-      state.pairOverrides[`${idA}|${idB}`] = {
-        aToB: {
-          rel: relA,
-          score: nextA,
-          thought: delta > 0
-            ? `“After that secret moment with ${nameB}, I can’t stop thinking about them…”`
-            : `“Things got super awkward with ${nameB} after we got interrupted.”`,
-        },
-        bToA: {
-          rel: relB,
-          score: nextB,
-          thought: delta > 0
-            ? `“I really like ${nameA}—I hope nobody ruins what we have.”`
-            : `“That interruption totally killed the mood with ${nameA}.”`,
-        },
-      };
-      // If a boy+girl pair reaches 'dating' (>= 68) and neither is currently dating Lea, make them an official Linnet couple!
+      if (idA === 'lea' || idB === 'lea') {
+        const otherId = idA === 'lea' ? idB : idA;
+        const leaScore = idA === 'lea' ? nextA : nextB;
+        const otherScore = idA === 'lea' ? nextB : nextA;
+        const leaRelNext = idA === 'lea' ? relA : relB;
+        const otherRelNext = idA === 'lea' ? relB : relA;
+        state.love = { ...(state.love || {}), [otherId]: leaScore };
+        state.boyLove = { ...(state.boyLove || {}), [otherId]: otherScore };
+        if (state.dating !== otherId) {
+          state.leaRel = { ...(state.leaRel || {}), [otherId]: leaRelNext === 'dating' ? 'big_crush' : leaRelNext };
+          state.boyRel = { ...(state.boyRel || {}), [otherId]: otherRelNext === 'dating' ? 'big_crush' : otherRelNext };
+        }
+      } else {
+        state.pairOverrides = { ...(state.pairOverrides || {}) };
+        delete state.pairOverrides[`${idB}|${idA}`];
+        state.pairOverrides[`${idA}|${idB}`] = {
+          aToB: {
+            rel: relA,
+            score: nextA,
+            thought: delta > 0
+              ? `“After that secret moment with ${nameB}, I can’t stop thinking about them…”`
+              : `“Things got super awkward with ${nameB} after we got interrupted.”`,
+          },
+          bToA: {
+            rel: relB,
+            score: nextB,
+            thought: delta > 0
+              ? `“I really like ${nameA}—I hope nobody ruins what we have.”`
+              : `“That interruption totally killed the mood with ${nameA}.”`,
+          },
+        };
+      }
+      // If a boy+girl pair reaches 'dating' (>= 68) and neither is taken/siblings, make them an official Linnet couple!
       const boys = ['torrence', 'birkz', 'weliem'];
       const girls = ['lea', 'ylera', 'iezen'];
       const boyId = boys.includes(idA) ? idA : (boys.includes(idB) ? idB : null);
       const girlId = girls.includes(idA) ? idA : (girls.includes(idB) ? idB : null);
-      if (delta > 0 && boyId && girlId && nextA >= 68 && nextB >= 68) {
+      const isSiblings = (boyId === 'torrence' && girlId === 'ylera');
+      if (getRomanceLevel() > 0 && !isSiblings && delta > 0 && boyId && girlId && nextA >= 68 && nextB >= 68) {
         if (girlId === 'lea' && getActivePovId() !== 'lea' && !state.dating && (!state.otherDating || !state.otherDating[boyId])) {
           state.dating = boyId;
           state.leaRel = { ...(state.leaRel || {}), [boyId]: 'dating' };
           state.boyRel = { ...(state.boyRel || {}), [boyId]: 'dating' };
           showGossipToast('💞 NEW LINNET COUPLE!', `${nameA} & ${nameB} (NPCs) just started dating!`);
-        } else if (girlId !== 'lea' && state.dating !== boyId) {
+        } else if (girlId !== 'lea' && state.dating !== boyId && (!state.otherDating || !state.otherDating[boyId]) && !getGirlPartnerBoy(girlId)) {
           const gChar = window.CHARACTERS[girlId];
           state.otherDating = {
             ...(state.otherDating || {}),
@@ -8294,7 +8548,7 @@
           };
           showGossipToast('💞 NEW LINNET COUPLE!', `${nameA} & ${nameB} just became official after their secret moment!`);
         }
-      } else if (delta > 0 && (relA === 'crush' || relA === 'big_crush')) {
+      } else if (getRomanceLevel() > 0 && !isSiblings && delta > 0 && (relA === 'crush' || relA === 'big_crush')) {
         showGossipToast('♥ SPARKS FLYING!', `${nameA} & ${nameB} grew closer (${nextA}/100)!`);
       }
       saveState();
@@ -8367,6 +8621,9 @@
 
       if (breakupRe.test(lower) && getPovDatingTargetId(povId) === targetId) {
         handlePovBreakUp(povId, targetId, true);
+        saveState();
+        updateHud();
+        renderLoveChart();
         return { delta: -12, note: `💔 You broke up with ${tName} over the Crystal Bird!` };
       }
 
@@ -8458,7 +8715,7 @@
       }
       const curNode = window.STORY_CH1[state.nodeId];
       if (curNode && els.titleOverlay.classList.contains('hidden')) {
-        renderStageCharacters(curNode.stage, curNode.speaker);
+        renderStageCharacters(resolveStageVisualsForRomance(curNode).stage, curNode.speaker);
       }
       syncStartPageProgressUI();
     },
@@ -8533,33 +8790,35 @@
     },
   };
 
-  // Wire Title Screen Romance Level (0-10) slider + live tier preview
+  // Wire Title Screen Romance Off/On switch
   const romBox = document.getElementById('romance-level-box');
-  const romSlider = document.getElementById('romance-level-slider');
+  const startRomToggleBtns = document.querySelectorAll('#start-romance-toggle [data-rom-toggle]');
   const romBadge = document.getElementById('romance-level-badge');
   const romDesc = document.getElementById('romance-level-desc');
   function syncRomanceLevelUI(lvl) {
-    const clamped = Math.max(0, Math.min(10, Math.round(Number(lvl) || 0)));
-    selectedRomanceLevel = clamped;
-    try { localStorage.setItem(ROMANCE_LEVEL_KEY, String(clamped)); } catch (_) {}
-    if (state) state.romanceLevel = clamped;
-    const labelText = ROMANCE_LEVEL_LABELS[clamped] || `${clamped}/10`;
-    const descText = ROMANCE_LEVEL_DESCS[clamped] || '';
-    if (romSlider) {
-      romSlider.value = String(clamped);
-      romSlider.setAttribute('aria-valuetext', `${labelText} — ${descText}`);
-    }
+    const normalized = Number(lvl) > 0 ? 2 : 0;
+    selectedRomanceLevel = normalized;
+    try { localStorage.setItem(ROMANCE_LEVEL_KEY, String(normalized)); } catch (_) {}
+    if (state) state.romanceLevel = normalized;
+    const labelText = ROMANCE_LEVEL_LABELS[normalized];
+    const descText = ROMANCE_LEVEL_DESCS[normalized];
+    startRomToggleBtns.forEach((btn) => {
+      const isAct = Number(btn.dataset.romToggle) === normalized;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-checked', String(isAct));
+    });
     if (romBadge) romBadge.textContent = labelText;
     if (romDesc) romDesc.textContent = descText;
-    if (romBox) romBox.dataset.romanceTier = getRomanceTierName(clamped);
-    document.body.classList.toggle('romance-max-mode', clamped >= 9);
+    if (romBox) romBox.dataset.romanceTier = getRomanceTierName(normalized);
+    document.body.classList.remove('romance-max-mode');
   }
-  if (romSlider) {
-    syncRomanceLevelUI(selectedRomanceLevel);
-    romSlider.addEventListener('input', () => {
-      syncRomanceLevelUI(romSlider.value);
+  syncRomanceLevelUI(selectedRomanceLevel);
+  startRomToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.ArcadeAudio.click();
+      syncRomanceLevelUI(Number(btn.dataset.romToggle));
     });
-  }
+  });
 
   const btnWardrobeShop = document.getElementById('btn-wardrobe-shop');
   if (btnWardrobeShop) {

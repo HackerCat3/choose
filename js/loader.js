@@ -10,11 +10,11 @@
     'js/story-ch5.js?v=cyoa1',
     'js/story-ch6.js?v=cyoa1',
     'js/story-ch7.js?v=cyoa1',
-    'js/crush-dates.js?v=reset1',
-    'js/romantic-choices.js?v=showdonttell2',
-    'js/romance-scenes.js?v=rompov4',
-    'js/school-dance.js?v=gamble1',
-    'js/extra-moments.js?v=gamble1',
+    'js/crush-dates.js?v=audit1',
+    'js/romantic-choices.js?v=audit1',
+    'js/romance-scenes.js?v=audit1',
+    'js/school-dance.js?v=audit1',
+    'js/extra-moments.js?v=audit1',
   ];
 
   const POV_SCRIPTS = {
@@ -46,7 +46,10 @@
   let gameplayPromise = null;
   function ensureGameplayModules() {
     if (!gameplayPromise) {
-      gameplayPromise = Promise.all(GAMEPLAY_SCRIPTS.map(loadScript));
+      gameplayPromise = Promise.all(GAMEPLAY_SCRIPTS.map(loadScript)).catch((err) => {
+        gameplayPromise = null;
+        throw err;
+      });
     }
     return gameplayPromise;
   }

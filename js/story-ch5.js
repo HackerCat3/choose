@@ -69,6 +69,7 @@ Object.assign(window.STORY_CH1, {
     ],
     speaker: 'weliem',
     text: '“Okay… why are you asking me?” “Because…” Weliem starts, then shakes his head, glancing down the hall. “Meet me and Birkz in the woods. Today.”',
+    timed: { seconds: 10, prompt: 'Weliem is already stepping away — decide before the bell', defaultChoiceIdx: 1 },
     choices: [
       {
         label: 'Flirt—“Is this our first date?”',
@@ -177,7 +178,7 @@ Object.assign(window.STORY_CH1, {
       { id: 'weliem', x: 68, y: 2, scale: 0.96, pose: 'stand', z: 8 },
     ],
     speaker: 'weliem',
-    text: '“Good,” Weliem says, looking visibly relieved. “Don’t tell anyone else until we talk.”',
+    text: '“Good.” Weliem looks visibly relieved. “Don’t tell anyone else until we talk.”',
     next: 'ch5_woods_meeting',
   },
 
@@ -388,7 +389,7 @@ Object.assign(window.STORY_CH1, {
     mood: 'embarrassed',
     stage: [],
     speaker: 'ylera',
-    text: 'You blush and confess you’re completely torn—both Birkz AND Torrence make your heart race! “OOH!!” Ylera gasps, grinning ear-to-ear. “I’m SO telling my brother!” “I can’t stop you—just don’t tell him I told you!” Ylera hops up: “I should go find Torrence!”',
+    text: 'You blush and admit you’re torn between Birkz and Torrence. Ylera gasps, grinning. “I’m definitely telling my brother.” “Don’t tell him I told you!” Ylera stands up already. “I’m going to go find Torrence.”',
     next: 'ch5_fountain_hangout',
   },
 
@@ -456,7 +457,7 @@ Object.assign(window.STORY_CH1, {
     setBoyRel: { torrence: 'crush' },
     stage: [],
     speaker: 'torrence',
-    text: '“See you!” Ylera calls—and mischievously Mists home WITHOUT Torrence! “Ylera!” Torrence shouts, touching her lingering mist. Then he turns back to you, blushing faintly: “Um, Ylera told me about… everything.” Your breath catches. He holds up his Bird, locks eyes with you, and whispers: “And I… agree.” —and Mists away! (CHAPTER 5 COMPLETE!)',
+    text: '“See you!” Ylera mischievously Mists home WITHOUT Torrence! “Ylera!” Torrence touches her lingering mist, then turns back to you, blushing faintly. “Um, Ylera told me about… everything.” Your breath catches. He holds up his Bird and locks eyes with you. “And I… agree.” He Mists away! (CHAPTER 5 COMPLETE!)',
     choices: [
       { label: '▶ Continue to Chapter 6: Secrets of the Techies', next: 'ch6_start' },
       { label: '♥ Open Relationships', action: 'open_love' },
@@ -478,7 +479,7 @@ Object.assign(window.STORY_CH1, {
     setBoyRel: { torrence: 'crush' },
     stage: [],
     speaker: 'torrence',
-    text: '“See you!” Ylera calls—and mischievously Mists home WITHOUT Torrence! “Ylera!” Torrence shouts, touching her lingering mist. Slowly, he looks right at you: “Um, Ylera told me about… everything.” Your breath catches as he holds up his Bird. “For the record…” he says softly before Misting away, “I hope you choose me.” (CHAPTER 5 COMPLETE!)',
+    text: '“See you!” Ylera mischievously Mists home WITHOUT Torrence! “Ylera!” Torrence touches her lingering mist. Slowly, he looks right at you. “Um, Ylera told me about… everything.” Your breath catches as he holds up his Bird. “For the record… I hope you choose me.” He Mists away. (CHAPTER 5 COMPLETE!)',
     choices: [
       { label: '▶ Continue to Chapter 6: Secrets of the Techies', next: 'ch6_start' },
       { label: '♥ Open Relationships', action: 'open_love' },

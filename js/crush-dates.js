@@ -628,30 +628,40 @@
         pov: povId,
         noKissChoice: true,
         markKissTarget: targetId,
-        setFlags: (window.NatureGame.getCoupleStyle && window.NatureGame.getCoupleStyle() === 'loud_proud')
-          ? { loudProudKissedPublic: true, loudProudKissPartner: targetId }
-          : undefined,
+        get setFlags() {
+          return (window.NatureGame && window.NatureGame.getCoupleStyle && window.NatureGame.getCoupleStyle() === 'loud_proud')
+            ? { loudProudKissedPublic: true, loudProudKissPartner: targetId }
+            : undefined;
+        },
         bg: spot.bg,
         locationLabel: `♥ DATE WITH ${name.toUpperCase()} — BREATHLESS KISS`,
         fx: spot.fx,
         sfx: 'fanfare',
         mood: 'in_love',
         stage,
-        lines: (window.NatureGame.getCoupleStyle && window.NatureGame.getCoupleStyle() === 'loud_proud')
-          ? [
+        get lines() {
+          const isLoud = Boolean(window.NatureGame && window.NatureGame.getCoupleStyle && window.NatureGame.getCoupleStyle() === 'loud_proud');
+          if (isLoud) {
+            const cheerId = (povId === 'ylera' || targetId === 'ylera')
+              ? (povId !== 'lea' && targetId !== 'lea' && window.CHARACTERS.lea ? 'lea' : (povId !== 'birkz' && targetId !== 'birkz' ? 'birkz' : 'iezen'))
+              : 'ylera';
+            const cheerName = (window.CHARACTERS[cheerId] && window.CHARACTERS[cheerId].name.split(' ')[0]) || 'Ylera';
+            return [
               { speaker: null, mood: 'in_love', text: `Right out in the open, ${name} gently cradles your face in both hands, pulls you close, and kisses you long, deeply, and fearlessly. ${flair}!` },
-              { speaker: null, mood: 'in_love', text: `Across Bloom, a small crowd of Linnet classmates—and Ylera!—catch sight of the two of you and erupt into cheers and gasps!` },
-              { speaker: 'ylera', mood: 'happy', text: `YES!! LINNET’S OFFICIAL POWER COUPLE!! WAIT TILL EVERYONE HEARS ABOUT THIS!!` },
+              { speaker: null, mood: 'in_love', text: `Across Bloom, a small crowd of Linnet classmates—and ${cheerName}!—catch sight of the two of you and erupt into cheers and gasps!` },
+              { speaker: cheerId, mood: 'happy', text: `YES!! LINNET’S OFFICIAL POWER COUPLE!! WAIT TILL EVERYONE HEARS ABOUT THIS!!` },
               { speaker: targetId, mood: 'in_love', text: `Let them all see, ${caller}! Show it loud, show it proud—I’m crazy about you.` },
               { speaker: null, mood: 'in_love', text: `(Storyline Shifted: Word of your famous Loud & Proud kiss is spreading all across Linnet—friends, rivals, and parents will react to it!)` },
-            ]
-          : [
-              { speaker: null, mood: 'in_love', text: `Time seems to stop as ${name} gently cradles your face in both hands, pulls you close, and kisses you softly, then deeper—long, warm, and breathtaking. ${flair}!` },
-              { speaker: null, mood: 'in_love', text: `Your heart hammers against your ribs as you melt into their arms, the whole world of Nature glowing rose-gold around the two of you.` },
-              { speaker: null, mood: 'in_love', text: `When you finally pull apart, ${name} rests their forehead softly against yours, smiling like they’re completely enchanted.` },
-              { speaker: targetId, mood: 'in_love', text: `Whoa… ${caller}, I never want this date to end. You’re literally everything to me.` },
-              { speaker: povId, mood: 'in_love', text: `Best date ever. Don’t let go of my hand yet, okay?` },
-            ],
+            ];
+          }
+          return [
+            { speaker: null, mood: 'in_love', text: `Time seems to stop as ${name} gently cradles your face in both hands, pulls you close, and kisses you softly, then deeper—long, warm, and breathtaking. ${flair}!` },
+            { speaker: null, mood: 'in_love', text: `Your heart hammers against your ribs as you melt into their arms, the whole world of Nature glowing rose-gold around the two of you.` },
+            { speaker: null, mood: 'in_love', text: `When you finally pull apart, ${name} rests their forehead softly against yours, smiling like they’re completely enchanted.` },
+            { speaker: targetId, mood: 'in_love', text: `Whoa… ${caller}, I never want this date to end. You’re literally everything to me.` },
+            { speaker: povId, mood: 'in_love', text: `Best date ever. Don’t let go of my hand yet, okay?` },
+          ];
+        },
         choices: [
           { label: '▶ Return to Story', action: 'return_from_date' },
           { label: '♥ Open Relationships', action: 'open_love' },
@@ -970,18 +980,19 @@
     if (unseen.length === 0) return false;
 
     const ev = unseen[Math.floor(Math.random() * unseen.length)];
-    const isBoyPov = povId === 'torrence' || povId === 'birkz' || povId === 'weliem';
     const hasMet = (id) => !window.NatureGame || !window.NatureGame.hasMet || window.NatureGame.hasMet(id);
     const partner = window.NatureGame.getDatingTarget ? window.NatureGame.getDatingTarget(povId) : null;
-    const pool = (isBoyPov
-      ? ['lea', 'ylera', 'iezen'].filter((id) => !(povId === 'torrence' && id === 'ylera'))
-      : ['torrence', 'birkz', 'weliem'].filter((id) => !(povId === 'ylera' && id === 'torrence')))
-      .filter((id) => {
-        if (!hasMet(id)) return false;
-        const pInfo = window.NatureGame.getPairInfo ? window.NatureGame.getPairInfo(povId, id) : null;
-        if (pInfo && pInfo.aToB && (pInfo.aToB.rel === 'enemy' || pInfo.aToB.rel === 'wary')) return false;
-        return true;
-      });
+    const eligibleIds = (window.NatureGame.getEligibleCrushIds)
+      ? window.NatureGame.getEligibleCrushIds(povId, { includeExtraBoys: false })
+      : (['torrence', 'birkz', 'weliem'].includes(povId)
+          ? ['lea', 'ylera', 'iezen'].filter((id) => !(povId === 'torrence' && id === 'ylera'))
+          : ['torrence', 'birkz', 'weliem'].filter((id) => !(povId === 'ylera' && id === 'torrence')));
+    const pool = eligibleIds.filter((id) => {
+      if (!hasMet(id)) return false;
+      const pInfo = window.NatureGame.getPairInfo ? window.NatureGame.getPairInfo(povId, id) : null;
+      if (pInfo && pInfo.aToB && (pInfo.aToB.rel === 'enemy' || pInfo.aToB.rel === 'wary')) return false;
+      return true;
+    });
     const targetId = (partner && hasMet(partner)) ? partner : (pool.length ? pool[Math.floor(Math.random() * pool.length)] : null);
     if (!targetId || !window.CHARACTERS[targetId]) return false;
 

@@ -163,11 +163,16 @@
       return { personA: crushFirst[0], personB: crushFirst[1], involvesCrush: true };
     }
     const fallback = otherPairs.length ? otherPairs : allPairs;
-    const chosen = fallback[Math.floor(Math.random() * fallback.length)] || ['weliem', 'iezen'];
+    if (!fallback.length) return null;
+    const chosen = fallback[Math.floor(Math.random() * fallback.length)];
+    // Prefer placing an eligible crush first as personA so romantic options never target a sibling/ineligible character
+    const aElig = crushPool.includes(chosen[0]);
+    const bElig = crushPool.includes(chosen[1]);
+    const ordered = (!aElig && bElig) ? [chosen[1], chosen[0]] : chosen;
     return {
-      personA: chosen[0],
-      personB: chosen[1],
-      involvesCrush: crushPool.includes(chosen[0]) || crushPool.includes(chosen[1]),
+      personA: ordered[0],
+      personB: ordered[1],
+      involvesCrush: aElig || bElig,
     };
   }
 
@@ -535,7 +540,8 @@
         next: 'walkin_told_victim',
       });
     }
-    if (tier === 'high_gear') {
+    const canRomanceA = getEligibleDates(povId).includes(personA);
+    if (tier === 'high_gear' && canRomanceA) {
       walkChoices.push({
         label: `🔥 KICK INTO HIGH GEAR: March straight in, grab ${nameA}’s collar, and kiss ${nameA} right in front of ${nameB}!`,
         major: true,
@@ -550,8 +556,8 @@
         next: 'walkin_high_gear',
       });
     }
-    walkChoices.push(
-      {
+    if (canRomanceA) {
+      walkChoices.push({
         label: `⚔️♥ ROMANTIC BATTLE: Fight ${nameB} for ${nameA}! (HARD — you can LOSE!)`,
         major: true,
         mood: 'in_love',
@@ -561,10 +567,12 @@
         setRel: { [personB]: 'enemy' },
         setBoyRel: { [personB]: 'enemy' },
         next: 'walkin_battle_r1',
-      },
+      });
+    }
+    walkChoices.push(
       {
         label: `💔 Confront ${nameA} right there: “Seriously?! Right in front of me?!”`,
-        major: !victimInfo && tier !== 'high_gear',
+        major: !victimInfo && (!canRomanceA || tier !== 'high_gear'),
         mood: 'angry',
         love: { [personA]: -6, [personB]: -8 },
         boyLove: { [personA]: -4, [personB]: -8 },
@@ -587,16 +595,18 @@
         confidence: 4,
         pairDelta: { a: personA, b: personB, delta: 14 },
         next: 'walkin_secret',
-      },
-      {
+      }
+    );
+    if (canRomanceA) {
+      walkChoices.push({
         label: `♥ Step forward boldly: “Actually ${nameA}, I came looking for YOU.”`,
         mood: 'in_love',
         love: { [personA]: 8, [personB]: -6 },
         boyLove: { [personA]: 10, [personB]: -6 },
         pairDelta: { a: personA, b: personB, delta: -12 },
         next: 'walkin_steal',
-      }
-    );
+      });
+    }
 
     return {
       walkin_start: {
@@ -1013,7 +1023,13 @@
           { speaker: null, mood: 'surprised', text: `Iezen spins on her heel and storms straight out of the hallway, leaving rainclouds sparking behind her!` },
         ],
       },
-    ].filter((sc) => sc.gfId !== povId && sc.boyId !== povId && window.CHARACTERS[sc.gfId] && window.CHARACTERS[sc.boyId]);
+    ].filter((sc) => {
+      if (sc.gfId === povId || sc.boyId === povId) return false;
+      if (!window.CHARACTERS[sc.gfId] || !window.CHARACTERS[sc.boyId]) return false;
+      if (sc.involvesPlayer && window.NatureGame && window.NatureGame.isCrushTargetAllowed && !window.NatureGame.isCrushTargetAllowed(povId, sc.boyId)) return false;
+      if (sc.involvesPlayer && ((povId === 'ylera' && sc.boyId === 'torrence') || (povId === 'torrence' && sc.gfId === 'ylera'))) return false;
+      return true;
+    });
 
     const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
     if (!sc) return false;
@@ -1124,6 +1140,7 @@
     const picked = (currentPartner && Math.random() < 0.55)
       ? pickWalkInPair(povId, currentPartner, null)
       : pickWalkInPair(povId, null, null);
+    if (!picked) return false;
     const nodes = buildWalkInNodes({
       povId,
       caller,
@@ -1164,7 +1181,8 @@
     const povId = window.NatureGame.getActivePovId ? window.NatureGame.getActivePovId() : 'lea';
     const povChar = window.CHARACTERS[povId] || window.CHARACTERS.lea;
     const caller = povChar ? povChar.name.split(' ')[0] : 'Lea';
-    const isBoyPov = ['torrence', 'birkz', 'weliem'].includes(povId);
+    const romLvlNow = (window.NatureGame && window.NatureGame.getRomanceLevel) ? window.NatureGame.getRomanceLevel() : 6;
+    const friendSpeakerId = povId === 'ylera' ? (window.CHARACTERS.lea ? 'lea' : 'birkz') : 'ylera';
     const currentDanceDate = window.NatureGame.getDanceDate ? window.NatureGame.getDanceDate() : null;
 
     if (returnNodeId && window.NatureGame.saveDateReturnNode) {
@@ -1184,11 +1202,11 @@
         sfx: 'chime',
         stage: [
           { id: povId, x: 35, y: 2, scale: 0.94, pose: 'stand', z: 8 },
-          { id: 'ylera', x: 67, y: 2, scale: 0.95, pose: 'stand', z: 7 },
+          { id: friendSpeakerId, x: 67, y: 2, scale: 0.95, pose: 'stand', z: 7 },
         ],
         lines: [
           { speaker: null, mood: 'happy', text: 'Floating silver posters drift right down the Linnet hallway, sparkling with opal dust: “THE OPAL MOON SCHOOL DANCE — COMING SOON!”' },
-          { speaker: 'ylera', mood: 'happy', text: `OMG ${caller.toUpperCase()}!! Did you see the posters?! The Opal Moon Dance is officially happening! Everyone’s going to start asking people out soon!` },
+          { speaker: friendSpeakerId, mood: 'happy', text: `OMG ${caller.toUpperCase()}!! Did you see the posters?! The Opal Moon Dance is officially happening! Everyone’s going to start asking people out soon!` },
           { speaker: null, mood: 'in_love', text: 'Your heart gives a tiny flutter. Between now and Chapter 6, you can ask someone to the dance in ♥ Relationships—or wait to see who asks YOU!' },
         ],
         choices: [
@@ -1226,11 +1244,11 @@
         sfx: 'chime',
         stage: [
           { id: povId, x: 35, y: 2, scale: 0.94, pose: 'stand', z: 8 },
-          { id: 'ylera', x: 67, y: 2, scale: 0.95, pose: 'stand', z: 7 },
+          { id: friendSpeakerId, x: 67, y: 2, scale: 0.95, pose: 'stand', z: 7 },
         ],
         lines: [
           { speaker: null, mood: 'happy', text: 'The entire lunchroom is buzzing—students are hanging up opal star streamers, and people are already whispering about dance dates!' },
-          { speaker: 'ylera', mood: 'happy', text: `Only one week until the Opal Moon Dance, ${caller}! Are you going to ask someone—or make them work up the courage to ask you?!` },
+          { speaker: friendSpeakerId, mood: 'happy', text: `Only one week until the Opal Moon Dance, ${caller}! Are you going to ask someone—or make them work up the courage to ask you?!` },
         ],
         choices: askChoices,
       };
@@ -1238,12 +1256,13 @@
       return true;
     }
 
-    // CHAPTER 4 OR 5: Someone Asks YOU! (Either a known crush OR a totally new mystery boy!)
+    // CHAPTER 4 OR 5: Someone Asks YOU! (Skipped in No-Romance 0/10 mode; respects crush preference & custom boy POVs!)
     if (chNum === 4 || chNum === 5) {
-      // Decide whether a totally new mystery boy asks you OR a known crush asks you!
-      const useMysteryBoy = !isBoyPov && (chNum === 4 ? Math.random() < 0.55 : (!currentDanceDate || Math.random() < 0.6));
+      if (romLvlNow === 0) return false;
+      const mysteryId = chNum === 4 ? 'kaelen' : 'dorian';
+      const mysteryAllowed = !window.NatureGame.isCrushTargetAllowed || window.NatureGame.isCrushTargetAllowed(povId, mysteryId);
+      const useMysteryBoy = mysteryAllowed && (chNum === 4 ? Math.random() < 0.55 : (!currentDanceDate || Math.random() < 0.6));
       if (useMysteryBoy) {
-        const mysteryId = chNum === 4 ? 'kaelen' : 'dorian';
         const mChar = window.CHARACTERS[mysteryId];
         const mName = mChar.name.split(' ')[0];
         const introLines = mysteryId === 'kaelen'
@@ -1779,7 +1798,12 @@
     const buildAfterDatePick = (dateId) => {
       const isSolo = dateId === 'solo';
       const primaryId = isSolo ? eligible[0] : dateId;
-      const rivalId = eligible.find((id) => id !== primaryId) || eligible[0];
+      if (!primaryId) return false;
+      const fallbackRivalPool = ['torrence', 'birkz', 'weliem', 'lea', 'ylera', 'iezen'].filter((id) =>
+        id !== povId && id !== primaryId && window.CHARACTERS[id] &&
+        !((povId === 'torrence' && id === 'ylera') || (povId === 'ylera' && id === 'torrence'))
+      );
+      const rivalId = eligible.find((id) => id !== primaryId) || fallbackRivalPool[0] || primaryId;
       const pChar = window.CHARACTERS[primaryId];
       const rChar = window.CHARACTERS[rivalId];
       const pName = pChar ? pChar.name.split(' ')[0] : primaryId;
@@ -1799,7 +1823,8 @@
       ];
 
       // Two separate walk-in branches so ONLY whoever is actually standing next to you is excluded!
-      const walkPairStay = pickWalkInPair(povId, rivalId, [primaryId]);
+      const walkPairStay = pickWalkInPair(povId, rivalId, [primaryId]) || pickWalkInPair(povId, null, null);
+      if (!walkPairStay) return false;
       const walkNodesStay = buildWalkInNodes({
         povId,
         caller,
@@ -1811,9 +1836,9 @@
         returnToStory: false,
       });
 
-      const walkPairSwitch = (Math.random() < 0.65)
+      const walkPairSwitch = ((Math.random() < 0.65)
         ? pickWalkInPair(povId, primaryId, [rivalId])
-        : pickWalkInPair(povId, null, [rivalId]);
+        : pickWalkInPair(povId, null, [rivalId])) || walkPairStay;
       const walkNodesSwitchRaw = buildWalkInNodes({
         povId,
         caller,
